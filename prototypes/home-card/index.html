@@ -730,7 +730,7 @@
   .fab .fab-badge { position: absolute; top: -10px; right: -10px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #D62C2C; color: #fff;
                     font-size: 11px; line-height: 18px; font-weight: 700; text-align: center; display: none; box-shadow: 0 0 0 2px #fff; }
   .fab-badge-on .fab .fab-badge { display: block; }
-  .fab-on .navbar [aria-label="Асистент"] { display: none; }
+  .fab-on .navbar .js-rea-nav { display: none; }   /* class, not aria-label: labels are translated in ?lang=en */
   /* With the FAB on, content scrolls further so the last widget ends 16 px above the FAB (FAB sits on the background) */
   .phone { --tab-bottom: 26px; }
   .fab-on .sheet, .fab-on .svc-scroll { padding-bottom: calc(var(--tab-bottom) + 62px + 16px + var(--fab-h, 48px) + 16px); }
@@ -1009,7 +1009,7 @@
         <span class="badge-biz">Бізнес</span>
       </button>
       <div class="nav-right">
-        <button class="glass icon-btn" aria-label="Асистент"><img src="assets/nav-star.svg" width="24" height="24" alt=""></button>
+        <button class="glass icon-btn js-rea-nav" aria-label="Асистент"><img src="assets/nav-star.svg" width="24" height="24" alt=""></button>
         <div class="glass btn-group">
           <button aria-label="QR-код"><img src="assets/nav-qr.svg" width="24" height="24" alt=""></button>
           <button aria-label="Сповіщення"><img src="assets/nav-bell.svg" width="24" height="24" alt=""></button>
@@ -2220,7 +2220,7 @@
       document.getElementById('reaInput').blur();
     }
   }
-  document.querySelector('.navbar [aria-label="Асистент"]').addEventListener('click', () => openRea(true));
+  document.querySelector('.navbar .js-rea-nav').addEventListener('click', () => openRea(true));
   document.getElementById('reaBack').addEventListener('click', () => openRea(false));
   document.getElementById('reaDim').addEventListener('click', () => openRea(false));
   document.getElementById('reaStart').addEventListener('click', () => {
