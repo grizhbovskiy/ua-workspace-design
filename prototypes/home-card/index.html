@@ -984,6 +984,7 @@
     if (q.get('platform') === 'android') document.documentElement.classList.add('android');
     if (q.get('theme') === 'dark') document.documentElement.classList.add('theme-dark'); })();
 </script>
+<script src="i18n-en.js"></script>
 </head>
 <body>
 <div class="phone" id="phone">
@@ -1327,6 +1328,7 @@
 
 <div class="controls" aria-label="Налаштування прототипу">
   <div class="sw-row"><span class="c-ttl" style="margin:0">Платформа</span><div class="seg2" id="platSeg" style="width:140px"><button data-v="ios">iOS</button><button data-v="android">Android</button></div></div>
+  <div class="sw-row"><span class="c-ttl" style="margin:0">Мова</span><div class="seg2" id="langSeg" style="width:140px"><button data-v="uk">UA</button><button data-v="en">EN</button></div></div>
   <div class="sw-row"><span class="c-ttl" style="margin:0">Тема</span><div class="seg2" id="themeSeg" style="width:140px"><button data-v="light">Світла</button><button data-v="dark">Темна</button></div></div>
   <label>Видима смуга <input id="peek" type="range" min="64" max="110" step="1" value="81"></label>
   <span class="c-ttl" style="margin:0">Прихований баланс (подвійний тап)</span>
@@ -1374,6 +1376,12 @@
   function setTheme(t) { rootCl.toggle('theme-dark', t === 'dark'); syncPlatformQS(); render(); }
   document.querySelectorAll('#platSeg button').forEach((b) => b.addEventListener('click', () => setPlatform(b.dataset.v)));
   document.querySelectorAll('#themeSeg button').forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.v)));
+  // Language: the English version is the same prototype with ?lang=en (reloads the page)
+  const langNow = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'uk';
+  document.querySelectorAll('#langSeg button').forEach((b) => {
+    b.classList.toggle('on', b.dataset.v === langNow);
+    b.addEventListener('click', () => { if (b.dataset.v === langNow) return; const q = new URLSearchParams(location.search); if (b.dataset.v === 'en') q.set('lang', 'en'); else q.delete('lang'); location.search = q.toString(); });
+  });
   setPlatform(rootCl.contains('android') ? 'android' : 'ios');
   const track = document.getElementById('track');
   const dotsWrap = document.getElementById('dots');
@@ -2145,8 +2153,13 @@
     { k: ['привіт', 'добрий', 'вітаю', 'доброго', 'хай'], a: 'Добрий день! Чим можу допомогти? Наприклад, підкажу, як перевипустити картку, змінити PIN чи подивитися ліміти.' }
   ];
   const REA_DEFAULT = 'Дякую за запитання! Я ще вчуся відповідати на таке. Спробуйте запитати про перевипуск картки, PIN, ліміти, курс валют або кешбек — або я з’єднаю вас з оператором.';
+  // English keywords for the same topics (English prototype, ?lang=en)
+  const REA_KB_EN = [['reissue', 'replace', 'new card'], ['block', 'lost', 'stolen', 'freeze'], ['limit'], ['pin', 'password'],
+    ['rate', 'exchange', 'currency', 'dollar', 'euro'], ['cashback', 'bonus'], ['credit', '100 days', 'installment'], ['fop', 'business', 'entrepreneur'],
+    ['thank'], ['hello', 'hi ', 'hey', 'good morning', 'good afternoon']];
+  REA_KB.forEach((x, i) => { x.k = x.k.concat(REA_KB_EN[i] || []); });
   const reaAnswer = (q) => {
-    const t = q.toLowerCase();
+    const t = q.toLowerCase() + ' ';
     // Greeting + question in one message: answer the question, not the greeting
     const hit = REA_KB.slice(0, -1).find((x) => x.k.some((k) => t.includes(k))) || REA_KB[REA_KB.length - 1].k.some((k) => t.includes(k)) && REA_KB[REA_KB.length - 1];
     return hit ? hit.a : REA_DEFAULT;
@@ -2158,6 +2171,7 @@
   const reaScrollEnd = () => { reaMsgs.scrollTop = reaMsgs.scrollHeight; };
   // "Зачекайте, я думаю…", then the answer streams in word by word with a blinking caret (LLM-style)
   function reaSay(text, done, think) {
+    if (window.trEN) text = window.trEN(text);   // English mode: translate before streaming
     clearTimeout(reaTimer);
     const typing = document.createElement('div'); typing.className = 'rea-think';
     typing.innerHTML = '<img src="assets/rea-ai.svg" alt=""><span>Зачекайте, я думаю…</span>';

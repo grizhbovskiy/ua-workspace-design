@@ -474,3 +474,15 @@ Mobbin MCP підключений для референсів (може бути
 
 - **What changed:** the section header «Пропозиції для вас» with «Показати всі» above the offer banners is removed for every card.
 - **Spacing:** the banner carousel now follows the operations widget with the same 16 px gap as between other widgets.
+
+## 18. English version (`?lang=en`)
+
+- **How it works:** the same prototype opened with `?lang=en` is in English. In the control panel, **Мова UA / EN** switches between the two by reloading the page, and it combines with `?platform=android` and `?theme=dark`.
+- **Implementation:** `prototypes/home-card/i18n-en.js` holds a dictionary of all UI strings plus patterns for dynamic text («“X” is hidden from home», «Hidden: N accounts», «Used • A of B», card aria-labels, …). A MutationObserver translates static and dynamically rendered text and the `aria-label` / `title` / `placeholder` / `alt` attributes.
+  - Rea's answers are translated before they stream in.
+  - Rea also understands English keywords (block, lost, reissue, PIN, limit, rate, cashback, credit, FOP, thanks, hello).
+- **Naming:**
+  - Райфкарта → Raifcard, Фішка → Fishka, «100 днів» → “100 Days”, ФОП → FOP.
+  - Currency amounts keep the Ukrainian format (`8 412,50 ₴`).
+  - Text baked into card images (e.g. “100 днів” on the card art) stays as is.
+- **Checking:** an automated walk-through covers Home (all cards), scroll, details, menu, All accounts, Services, Profile, FOP and the Rea chat. It finds no Cyrillic text left in the DOM or in attributes.
