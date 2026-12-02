@@ -498,3 +498,6 @@ Mobbin MCP підключений для референсів (може бути
 - **What hides:** double tap on the home balance now also hides every account balance in «Усі рахунки», using the same emoji set. This includes accounts without cards and accounts hidden from home.
 - **What stays:** the “Тільки для вас” credit-limit offer stays visible, because it is a product term, not the client's money.
 - **Restore:** a second double tap brings all amounts back.
+- **Hidden balance, full scope:**
+  - Hidden: home balance; the credit card label «Використано • A з B ₴», which keeps its word and shows emoji instead of the amounts; the min-payment sum; the last operation; all balances in «Усі рахунки».
+  - Visible: card numbers, IBAN, product limits, exchange rates and utility bills in «Послуги».

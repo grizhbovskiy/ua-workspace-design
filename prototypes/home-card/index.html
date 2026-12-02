@@ -126,6 +126,11 @@
   /* Balance (Caption 1 + Headline 1 / Headline 3) */
   .balance { position: absolute; left: 0; right: 0; top: calc(131px + var(--shift)); text-align: center; color: #fff; transition: opacity .22s, transform .4s var(--ease); }
   .balance .label { font-size: 14px; line-height: 24px; transition: opacity .15s, transform .25s var(--ease); }
+  /* Hidden balance: a label that carries amounts (credit card «Використано • …») keeps its words, amounts become emoji */
+  .balance .label-hid { display: none; align-items: center; justify-content: center; gap: 4px; }
+  .label-hid .emo { display: inline-flex; font-size: 14px; }
+  .bal-hidden.lbl-amt #balLabel { display: none; }
+  .bal-hidden.lbl-amt #balLabelHid { display: flex; }
   .balance .label.swap { opacity: 0; transform: translateY(4px); }
   .amount { margin-top: 4px; height: 44px; display: flex; justify-content: center; align-items: baseline; font-weight: 700; white-space: nowrap; }
   .amount .int, .amount .comma { font-size: 40px; line-height: 44px; letter-spacing: -.2px; }
@@ -1029,7 +1034,7 @@
   <div class="navbg" aria-hidden="true"></div>
   <div class="scroller" id="scroller"><div class="page">
   <div class="balance" id="balance" aria-label="Власні кошти 8 412,50 гривень">
-    <div class="label" id="balLabel" aria-hidden="true">Власні кошти</div>
+    <div class="label" id="balLabel" aria-hidden="true">Власні кошти</div><div class="label label-hid" id="balLabelHid" aria-hidden="true"></div>
     <div class="bal-flag js-emo" aria-hidden="true"></div>
     <div class="amount" aria-hidden="true"><span class="int" id="balInt">8 412</span><span class="comma">,</span><span class="dec" id="balDec">50</span><span class="cur" id="balCur">₴</span></div>
   </div>
@@ -1507,6 +1512,13 @@
   const balDec = document.getElementById('balDec');
   const balLabel = document.getElementById('balLabel');
   let shownBal = null, balKey = null, balRaf = null;
+  // Emoji for the hidden state, safe to call before the emoji sets are initialised (filled later by setEmo)
+  function emoNow() { try { return emoImgs(emoSet); } catch (e) { return ''; } }
+  function syncBalLabelHid(label) {
+    const has = / • .*\d/.test(label);
+    phone.classList.toggle('lbl-amt', has);
+    document.getElementById('balLabelHid').innerHTML = has ? '<span>' + label.split(' • ')[0] + '</span><span>•</span><span class="emo js-emo">' + emoNow() + '</span>' : '';
+  }
   function fmt(v) {
     const parts = Math.abs(v).toFixed(2).split('.');
     return [parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' '), parts[1]];
@@ -1519,6 +1531,7 @@
     balKey = key;
     const f = fmt(c.value);
     document.getElementById('balance').setAttribute('aria-label', c.label + ' ' + f[0] + ',' + f[1] + (c.cur === '€' ? ' євро' : ' гривень'));
+    syncBalLabelHid(c.label);
     if (shownBal === null) { shownBal = c.value; balLabel.textContent = c.label; paint(c.value); return; }
     if (balLabel.textContent !== c.label) {
       balLabel.classList.add('swap');

@@ -129,7 +129,7 @@
     'Свайп або точки — гортати картки. Тап по картці — відкрити; у «Райфкарти» до рахунку є ще «Фішка». Аватар — профіль і перемикання на ФОП. «CVV» — перевернути. Утримуйте картку на головній або номер у деталях — скопіювати. Esc — назад.':
       'Swipe or dots — browse cards. Tap a card — open it; the Raifcard account also has a Fishka card. Avatar — profile and switching to FOP. “CVV” — flip. Hold a card on Home or the number in details — copy. Esc — back.',
     'Головна — картка в кишені': 'Home — card in your pocket',
-    'Оплатити': 'Pay', 'США': 'USA', 'ЄС': 'EU', 'Бізнес-профіль': 'Business profile'
+    'Використано': 'Used', 'Оплатити': 'Pay', 'США': 'USA', 'ЄС': 'EU', 'Бізнес-профіль': 'Business profile'
   };
   const PAT = [
     [/^«(.+)» приховано на головній$/, (m) => '“' + t1(m[1]) + '” is hidden from home'],
