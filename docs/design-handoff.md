@@ -469,3 +469,8 @@ Mobbin MCP підключений для референсів (може бути
 - **Behaviour:** tapping «Головна» while on home, or «Послуги» while on services, smoothly scrolls that screen back to the top. This follows the usual iOS and Android convention.
 - **Card details:** when details are open on home, the tap does nothing.
 - **Other tabs:** switching between tabs works as before.
+
+## 17. Home: no «Пропозиції для вас» header
+
+- **What changed:** the section header «Пропозиції для вас» with «Показати всі» above the offer banners is removed for every card.
+- **Spacing:** the banner carousel now follows the operations widget with the same 16 px gap as between other widgets.
