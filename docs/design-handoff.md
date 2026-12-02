@@ -453,3 +453,13 @@ Mobbin MCP підключений для референсів (може бути
   - In «Усі рахунки» the account stays in its currency group at full opacity, with only a «Приховано на головній» label (eye-off icon) in DS Meaning / Info: `#118DB8` light, `#47C5E9` dark. It is not draggable.
   - Its ⋯ menu then shows **Показати на головній** with the open-eye icon. This puts the account back on home at its previous position, before the ghost offer.
 - **Closing the menu:** tap outside, Esc, or scrolling the list.
+
+## 15. Home: long press on a card copies its number
+
+- **Gesture:** on home, with the carousel closed, hold the current card for 500 ms.
+  - The card dims slightly while held, flashes on copy, and gives a haptic tick on Android.
+  - It copies the full card number, e.g. `4149 6093 2718 0451`, and shows the toast «Номер картки скопійовано».
+- **Current account:** copies the IBAN without spaces and shows «IBAN скопійовано».
+- **Ghost offer:** nothing is copied.
+- **Gesture conflicts:** moving more than 8 px cancels the hold, so swiping the cards still works. A short tap still opens card details. The iOS callout menu is suppressed.
+- **Card details:** the existing «hold the number to copy» stays as is.

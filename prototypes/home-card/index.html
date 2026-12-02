@@ -400,6 +400,11 @@
   /* FOP banner on top of All accounts: same component and style as the home carousel */
   .bn-rail.aa-bn { padding: 8px 16px; cursor: default; overflow: hidden; transition: height .4s var(--ease), padding .4s var(--ease), opacity .3s; }
   .bn-rail.aa-bn .bn { width: 100%; max-width: none; }
+  /* Home: long press on a card copies its number */
+  .card { -webkit-touch-callout: none; }
+  .card.holding { filter: brightness(.94); transition: filter .5s ease; }
+  .card.copied { animation: cardCopied .35s var(--spring); }
+  @keyframes cardCopied { 0% { filter: brightness(1.12); } 100% { filter: none; } }
   .aa-w { padding: 8px 16px; }
   /* Drag & drop reorder (long press on an account) */
   .aa-w[data-di] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
@@ -1346,7 +1351,7 @@
   <div class="c-ttl">Гост-продукт <small>(«100 днів», останній слайд)</small></div>
   <div class="bn-colors" id="ghColors"></div>
   <div class="bn-styles" data-target="ghost"></div>
-  <p>Свайп або точки — гортати картки. Тап по картці — відкрити; у «Райфкарти» до рахунку є ще «Фішка». Аватар — профіль і перемикання на ФОП. «CVV» — перевернути. Утримуйте номер — скопіювати. Esc — назад.</p>
+  <p>Свайп або точки — гортати картки. Тап по картці — відкрити; у «Райфкарти» до рахунку є ще «Фішка». Аватар — профіль і перемикання на ФОП. «CVV» — перевернути. Утримуйте картку на головній або номер у деталях — скопіювати. Esc — назад.</p>
 </div>
 
 <script>
@@ -1776,6 +1781,27 @@
       });
       ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => pan.addEventListener(ev, cancel));
       pan.addEventListener('contextmenu', (e) => e.preventDefault());
+    });
+    // Home (closed state): long press on the current card copies its full number (IBAN for a current account)
+    cards.forEach((el) => {
+      let t = null, x0 = 0, y0 = 0;
+      const stop = () => { clearTimeout(t); t = null; el.classList.remove('holding'); };
+      el.addEventListener('pointerdown', (e) => {
+        if (state.open || el !== currentEl() || e.button > 0) return;
+        const c = cur(); if (c.ghost || !c.pan) return;
+        x0 = e.clientX; y0 = e.clientY; longPressed = false;
+        el.classList.add('holding');
+        t = setTimeout(() => {
+          t = null; longPressed = true; el.classList.remove('holding');
+          el.classList.remove('copied'); void el.offsetWidth; el.classList.add('copied');
+          if (navigator.vibrate) navigator.vibrate(15);
+          const isAcct = c.kind === 'account';
+          copy(isAcct ? (c.iban || c.pan.join('')).replace(/\s/g, '') : c.pan.join(' '), isAcct ? 'IBAN скопійовано' : 'Номер картки скопійовано');
+        }, 500);
+      });
+      el.addEventListener('pointermove', (e) => { if (t && Math.hypot(e.clientX - x0, e.clientY - y0) > 8) stop(); });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => el.addEventListener(ev, stop));
+      el.addEventListener('contextmenu', (e) => { if (!state.open) e.preventDefault(); });
     });
     cards.concat(extraEl ? [extraEl] : []).forEach((el) => el.addEventListener('click', (e) => {
       const i = cards.indexOf(el);
