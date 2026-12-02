@@ -486,3 +486,8 @@ Mobbin MCP підключений для референсів (може бути
   - Currency amounts keep the Ukrainian format (`8 412,50 ₴`).
   - Text baked into card images (e.g. “100 днів” on the card art) stays as is.
 - **Checking:** an automated walk-through covers Home (all cards), scroll, details, menu, All accounts, Services, Profile, FOP and the Rea chat. It finds no Cyrillic text left in the DOM or in attributes.
+
+## 19. Lighter dimming on card art
+
+- **Front of Фішка and АТБ:** the black overlay is lighter, 30% instead of 45%. The number, name and date get a soft text shadow so white text stays readable.
+- **Unchanged:** the ghost card keeps 45%, and card backs keep their own 60% dimming.

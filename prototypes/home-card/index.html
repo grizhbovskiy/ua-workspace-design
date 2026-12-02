@@ -245,7 +245,10 @@
 
   /* Card skins */
   .bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .shade { position: absolute; inset: 0; background: rgba(0,0,0,.45); }
+  /* Card art dimming: lighter (.3), white text keeps contrast via a soft shadow; ghost card stays darker */
+  .shade { position: absolute; inset: 0; background: rgba(0,0,0,.3); }
+  .ghost-card .shade { background: rgba(0,0,0,.45); }
+  .side:has(> .shade) :is(.pan, .c-head, .c-bottom) { text-shadow: 0 1px 3px rgba(0,0,0,.45), 0 0 1px rgba(0,0,0,.3); }
   .back-side .shade { background: rgba(0,0,0,.6); }
   .light .side { color: #fff; }
   .light .sub { color: rgba(255,255,255,.78); }
