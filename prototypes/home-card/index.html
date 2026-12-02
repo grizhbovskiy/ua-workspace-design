@@ -441,6 +441,8 @@
   .aa-card .tx span { font-size: 12px; line-height: 20px; color: var(--tint-secondary); }
   .aa-ribbon { display: inline-flex; margin-left: 16px; padding: 0 12px; background: #118DB8; color: #fff; font-size: 14px; line-height: 24px; border-radius: 0 0 8px 8px; }
   .aa-ghost .aa-amt { color: var(--tint-tertiary); }
+  .bal-hidden .aa-amt:not(.keep) > .n, .bal-hidden .aa-amt:not(.keep) > .c { display: none; }
+  .bal-hidden .aa-amt:not(.keep) > .emo { display: flex; font-size: 22px; line-height: 30px; gap: 2px; animation: flagPop .45s var(--spring); }
   .aa-ghost .aa-acc::before { display: none; }
   .aa-ghost .sep { height: 2px; background: var(--surface-background); }
   /* All accounts (concept 1489:92797): ⋯ per account, ★ on accounts with several cards, "+ Нова картка до рахунку" */
@@ -2263,7 +2265,9 @@
   // ===== All accounts list, built from the same data as the home carousel =====
   const CARD_FIELDS = ['key', 'skin', 'img', 'shade', 'backColor', 'name', 'pan', 'date', 'cvv', 'curTag'];
   const miniOf = (c) => 'assets/' + (c.key === 'fishka' ? 'mini-fishka.png' : (c.skin || '').startsWith('yellow') ? 'mini-raif-ua.png' : c.img);
-  const money = (v, cur) => { const f = fmt(v); return '<div class="aa-amt"><span class="n"><span class="i">' + f[0] + ',</span><span class="d">' + f[1] + '</span></span><span class="c">' + (cur || '₴') + '</span></div>'; };
+  // Account balances hide with the home balance (double tap); a credit limit offer (keep) is product terms, not the client's money
+  const money = (v, cur, keep) => { const f = fmt(v); return '<div class="aa-amt' + (keep ? ' keep' : '') + '"><span class="n"><span class="i">' + f[0] + ',</span><span class="d">' + f[1] + '</span></span><span class="c">' + (cur || '₴') + '</span>' +
+    (keep ? '' : '<span class="emo js-emo" aria-hidden="true">' + emoImgs(emoSet) + '</span>') + '</div>'; };
   const maskIban = (t) => (t || '').replace('****', '***');
   function cardRow(acc, card, i, isMain, multiCard) {
     return '<div class="aa-card" data-i="' + i + '">' +
@@ -2328,7 +2332,7 @@
     return [acc].map((acc) => {
       if (acc.ghost) {
         return '<div class="aa-w aa-ghost"><div class="wr" data-ghost="1"><span class="aa-ribbon">Тільки для вас</span>' +
-          '<div class="aa-acc"><div class="tx">' + money(acc.value) + '<div class="cap">Доступний кредитний ліміт</div></div></div>' +
+          '<div class="aa-acc"><div class="tx">' + money(acc.value, '₴', true) + '<div class="cap">Доступний кредитний ліміт</div></div></div>' +
           '<div class="sep"></div><div class="aa-card"><img class="mini" src="assets/card-100.png" alt="" style="filter:brightness(.55)"><span class="tx"><b>Відкрийте кредитну картку</b><span>«100 днів» · пільговий період до 100 днів</span></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></div></div></div>';
       }
       const isAcct = acc.kind === 'account';

@@ -492,3 +492,9 @@ Mobbin MCP підключений для референсів (може бути
 - **Front of Фішка and АТБ:** the black overlay is lighter, 30% instead of 45%. The number, name and date get a soft text shadow so white text stays readable.
 - **Unchanged:** the ghost card keeps 45%, and card backs keep their own 60% dimming.
 - **Fix:** the FAB ↔ navbar ✦ switch now uses a class (`.js-rea-nav`) instead of the Ukrainian `aria-label`. In the English version the label is translated, so the ✦ stayed visible together with the FAB. Now they are mutually exclusive in both languages.
+
+## 20. Hidden balance also covers «Усі рахунки»
+
+- **What hides:** double tap on the home balance now also hides every account balance in «Усі рахунки», using the same emoji set. This includes accounts without cards and accounts hidden from home.
+- **What stays:** the “Тільки для вас” credit-limit offer stays visible, because it is a product term, not the client's money.
+- **Restore:** a second double tap brings all amounts back.
