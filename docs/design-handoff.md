@@ -463,3 +463,9 @@ Mobbin MCP підключений для референсів (може бути
 - **Ghost offer:** nothing is copied.
 - **Gesture conflicts:** moving more than 8 px cancels the hold, so swiping the cards still works. A short tap still opens card details. The iOS callout menu is suppressed.
 - **Card details:** the existing «hold the number to copy» stays as is.
+
+## 16. Tab bar: tap the active tab to scroll to top
+
+- **Behaviour:** tapping «Головна» while on home, or «Послуги» while on services, smoothly scrolls that screen back to the top. This follows the usual iOS and Android convention.
+- **Card details:** when details are open on home, the tap does nothing.
+- **Other tabs:** switching between tabs works as before.

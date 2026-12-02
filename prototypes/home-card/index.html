@@ -2096,7 +2096,12 @@
   window.addEventListener('resize', () => placeInd(tabIdx, false));
   function setTab(i) {
     const toSvc = i === 3;
-    if (i === tabIdx) return;
+    if (i === tabIdx) {
+      // Tapping the active tab again scrolls its screen back to the top (iOS / Android convention)
+      const sc = i === 3 ? svcScroll : i === 0 && !state.open ? document.getElementById('scroller') : null;
+      if (sc && sc.scrollTop > 0) sc.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     if (i !== 0 && !toSvc) { toast('Розділ ще не зібрано в прототипі'); return; }
     tabIdx = i;
     placeInd(i, true);
