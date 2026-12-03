@@ -116,6 +116,15 @@
   .ends .d { font-size: 16px; line-height: 24px; font-weight: 500; }
   .over { display: flex; justify-content: space-between; padding: 12px 16px 14px; font-size: 14px; line-height: 20px; color: var(--t2); }
   .over b { font-weight: 500; color: var(--t1); }
+  .over small { display: block; font-size: 12px; line-height: 16px; color: var(--t3); }
+  .note { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--t2); }
+
+  /* Pill alternatives section */
+  .section-h { font-size: 24px; line-height: 30px; margin: 72px 0 8px; }
+  .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(390px, 1fr)); gap: 40px 32px; }
+  .popt { display: flex; flex-direction: column; gap: 12px; }
+  .popt .stack { width: 390px; background: var(--bg); border-radius: 24px; padding: 16px 0 0; }
+  .popt .stack .lbl { margin: 0 16px 8px; font-size: 12px; line-height: 16px; color: var(--t3); }
 
   /* A: dots */
   .dots { position: relative; height: 24px; display: flex; align-items: center; justify-content: space-between; }
@@ -211,6 +220,10 @@
   </div>
 
   <div class="grid" id="grid"></div>
+
+  <h2 class="section-h">Альтернативи плашці «Без переплат»</h2>
+  <p class="lead">Той самий віджет (варіант B), змінюється лише те, як ми кажемо «без переплат». Зверху 5 платежів без комісії, знизу 24 платежі з комісією.</p>
+  <div class="pgrid" id="pills"></div>
 </main>
 
 <script>
@@ -382,7 +395,37 @@
     document.querySelectorAll('.js-timer').forEach((el) => { el.textContent = t; });
   }, 1000);
 
+  const PILL_OPTS = [
+    { id: 'p0', name: 'Зараз · Плашка', desc: 'Кольоровий бейдж під сумою. Схоже на ПУМБ, і рядок «Переплата» з\'являється тільки з комісією: віджет стрибає по висоті.' },
+    { id: 'p1', name: '1 · Текстом під сумою', desc: 'Без фону, звичайний підпис другого рівня. Найтихіше рішення, але «без переплат» легко пропустити.' },
+    { id: 'p2', name: '2 · Переплата 0,00 ₴', rec: true, desc: 'Замість обіцянки показуємо цифру. Рядок «Переплата» є завжди: 0,00 ₴ без комісії, 600,00 ₴ з комісією. Висота не змінюється, нічого не стрибає.' },
+    { id: 'p3', name: '3 · Разом до сплати', desc: 'Підсумок унизу віджета: скільки клієнт заплатить загалом і що це стільки ж, скільки коштує товар.' },
+  ];
+
+  function pillWidget(o, p) {
+    if (o === 'p0') return planWidget('b', p);
+    const head = (sub = '') => `<div class="plan-top"><div class="col"><div class="cap">${pays(p.n)} по</div>${moneyM(p.monthly, true)}${sub}</div><button class="btn-s" type="button">Змінити</button></div>`;
+    let top = head(), bottom = '';
+    if (o === 'p1') top = head(`<div class="note">${p.fee ? `включно з комісією ${p.fee}\u00A0₴` : 'Без переплат і комісій'}</div>`);
+    if (o === 'p2') bottom = `<div class="divider"></div><div class="over"><span>Переплата</span><b>${moneyStr(p.overpay)}</b></div>`;
+    if (o === 'p3') bottom = `<div class="divider"></div><div class="over"><span>Разом до сплати<small>${p.fee ? `ціна товару + комісія ${moneyStr(p.overpay)}` : 'стільки ж, скільки коштує товар'}</small></span><b>${moneyStr(TOTAL + p.overpay)}</b></div>`;
+    return `<section class="widget">${top}<div class="divider"></div><div class="sched">${SCHED.b(p)}</div>${bottom}</section>`;
+  }
+
+  function renderPills() {
+    document.getElementById('pills').innerHTML = PILL_OPTS.map((o) => `
+      <article class="popt" data-p="${o.id}">
+        <div class="v-head"><h2>${o.name}</h2>${o.rec ? '<span class="v-tag rec">Рекомендую</span>' : ''}</div>
+        <p class="v-desc">${o.desc}</p>
+        <div class="stack">
+          <div class="lbl">5 платежів</div>${pillWidget(o.id, plan(5))}
+          <div class="lbl">24 платежі</div>${pillWidget(o.id, plan(24))}
+        </div>
+      </article>`).join('');
+  }
+
   render();
+  renderPills();
 })();
 </script>
 </body>
