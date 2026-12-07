@@ -27,7 +27,7 @@
     --tint-action: #0077A4;
     --border-regular: rgba(156, 150, 127, .24);
     --elevation-1: 0 1px 1px 0 rgba(43, 45, 52, .2);
-    --header: #7E97B8;
+    --header: #076B99;   /* DS Foundation · Bg / Accent 3 (Solid) */
     /* Geometry */
     --card-w: 320px;
     --card-gap: 12px;
@@ -124,6 +124,16 @@
   .nav-title { position: absolute; left: 60px; right: 60px; text-align: center; font-size: 17px; line-height: 22px; font-weight: 500; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   /* Balance (Caption 1 + Headline 1 / Headline 3) */
+  /* Header on a light account background (Accent Primary-Strong): dark text and icons, Mono CTA instead of yellow on yellow */
+  .hdr-light .balance { color: #2B2D34; }
+  .hdr-light:not(.on-svc):not(.aa-open):not(.rea-open):not(.pr-on) .status { filter: brightness(0); opacity: .85; }
+  .hdr-light .navbar .glass img { filter: brightness(0); opacity: .85; }
+  .hdr-light .navbar .glass { background: rgba(255,255,255,.38); }
+  .hdr-light .navbar .nav-detail .glass svg { stroke: #2B2D34; }
+  .hdr-light .navbar .nav-detail .glass svg:not([fill="none"]) { fill: #2B2D34; stroke: none; }
+  .hdr-light .nav-title { color: #2B2D34; }
+  .hdr-light .activate-pill { background: #2B2D34; color: #FFFFFF; }
+  html.theme-dark .hdr-light .activate-pill { color: #FFFFFF; }
   .balance { position: absolute; left: 0; right: 0; top: calc(131px + var(--shift)); text-align: center; color: #fff; transition: opacity .22s, transform .4s var(--ease); }
   .balance .label { font-size: 14px; line-height: 24px; transition: opacity .15s, transform .25s var(--ease); }
   /* Hidden balance: a label that carries amounts (credit card «Використано • …») keeps its words, amounts become emoji */
@@ -1403,41 +1413,41 @@
   const PROFILES = {
     personal: [
       { key: 'raif', skin: 'yellow', name: 'Райфкарта', pan: ['4149', '6093', '2718', '0451'], date: '07/29', cvv: '482',
-        bg: '#7E97B8', label: 'Власні кошти', value: 8412.50,
+        bg: '#076B99', label: 'Власні кошти', value: 8412.50,
         tx: { name: 'Glovo', cat: 'Доставка їжі', amount: '-385,00 ₴', bg: '#FFC244', mark: 'glovo', fg: '#00A082', fs: 13 },
         title: 'UA67 **** 04519', iban: 'UA67 3808 0500 0000 0026 2049 0451 9',
         extra: { key: 'fishka', skin: 'red light', img: 'card-fishka.png', shade: true, backColor: '#F4323F', name: 'Фішка', pan: ['4149', '6093', '5520', '1736'], date: '02/30', cvv: '315' } },
       { key: 'd100', skin: 'by light', img: 'card-100.png', name: '100 днів', pan: ['4149', '4997', '1062', '8835'], date: '10/28', cvv: '907',
-        bg: '#534E6B', label: 'Використано • 12 750,00 з 50 000,00 ₴', value: 37250.00, credit: '50 000 ₴', minPay: '1 250,00 ₴',
+        bg: '#464ED1', label: 'Використано • 12 750,00 з 50 000,00 ₴', value: 37250.00, credit: '50 000 ₴', minPay: '1 250,00 ₴',
         tx: { name: 'Decathlon', cat: 'Спорттовари', amount: '-3 299,00 ₴', bg: '#0082C3', mark: 'DECATHLON', fg: '#FFFFFF', fs: 6.5 },
         title: 'UA21 **** 88350', iban: 'UA21 3808 0500 0000 0026 2511 8835 0' },
       { key: 'atb', skin: 'atb light', img: 'card-atb.png', shade: true, name: 'Картка АТБ', pan: ['4149', '3105', '7744', '6012'], date: '12/30', cvv: '238',
-        bg: '#4FA07E', label: 'Власні кошти', value: 0, activate: true,
+        bg: '#2C7257', label: 'Власні кошти', value: 0, activate: true,
         tx: { name: 'Bolt', cat: 'Таксі', amount: '-214,00 ₴', bg: '#34D186', mark: 'Bolt', fg: '#FFFFFF', fs: 14 },
         title: 'UA94 **** 60127', iban: 'UA94 3808 0500 0000 0026 2733 6012 7' },
       { key: 'cur', kind: 'account', skin: 'acct blue', img: 'card-current-blue.png', name: 'Поточний рахунок', faceLabel: 'Особистий рахунок · UAH', mask: 'UA58 •••• •••• 72214',
         pan: ['UA58', '3808', '0500', '0000', '0026', '2058', '7221', '4'],
-        bg: '#6C8FBF', label: 'Залишок на рахунку', value: 23870.15,
+        bg: '#616368', label: 'Залишок на рахунку', value: 23870.15,
         tx: { name: 'Переказ на рахунок', cat: 'Поповнення', amount: '+5 000,00 ₴', logo: 'ic-bank.svg', bg: '#EEE8CD' },
         title: 'UA58 **** 72214', iban: 'UA58 3808 0500 0000 0026 2058 7221 4' },
       // Currency card (Figma App 2026 5742:119115): own quick actions — transfer, exchange, all payments
       { key: 'eur', skin: 'yellow', name: 'Райфкарта', curTag: 'EUR', pan: ['6759', '1204', '3318', '9866'], date: '11/28', cvv: '614', cur: '€', qa: 'fx',
-        bg: '#6B86A8', label: 'Власні кошти', value: 1200,
+        bg: '#9F422B', label: 'Власні кошти', value: 1200,
         tx: { name: 'Westside Market', cat: '12.02.26 Кафе та ресторани', amount: '-50,00 €', logo: 'tx-restaurant.svg', bg: '#E9E1FC' },
         title: 'UA73 **** 98662', iban: 'UA73 3808 0500 0000 0026 2073 9866 2' },
       // Ghost product: pre-approved "100 днів" credit card, not opened yet (blank darkened card, approved limit, open-card CTA)
       { key: 'ghost', ghost: true, skin: 'by light', img: 'card-100.png', shade: true, name: '100 днів', pan: ['4149', '4997', '2210', '5731'], date: '11/29', cvv: '000',
-        bg: '#5A72AA', label: 'Пільговий період до 100 днів', value: 200000,
+        bg: '#FFD403', label: 'Пільговий період до 100 днів', value: 200000,
         title: 'Кредитна картка «100 днів»', iban: '' }
     ],
     business: [
       { key: 'fop', kind: 'account', skin: 'acct light', img: 'card-fop-account.png', name: 'ФОП рахунок', mask: 'UA12 •••• •••• 33556',
         pan: ['UA12', '3808', '0500', '0000', '0026', '0071', '3355', '6'],
-        bg: '#5D6B82', label: 'Залишок на рахунку', value: 126540.80,
+        bg: '#A42D6F', label: 'Залишок на рахунку', value: 126540.80,
         tx: { name: 'Нова пошта', cat: 'Доставка відправлень', amount: '-1 120,00 ₴', logo: 'm-novaposhta.png', bg: '#FFFFFF' },
         title: 'UA12 **** 33556', iban: 'UA12 3808 0500 0000 0026 0071 3355 6' },
       { key: 'biz', skin: 'biz light', img: 'card-business.png', name: 'Бізнес картка', pan: ['4149', '8820', '6417', '9530'], date: '05/29', cvv: '661',
-        bg: '#7B7466', label: 'Власні кошти', value: 48215.30,
+        bg: '#076B99', label: 'Власні кошти', value: 48215.30,
         tx: { name: 'Uber', cat: 'Таксі', amount: '-486,00 ₴', bg: '#000000', mark: 'Uber', fg: '#FFFFFF', fs: 13 },
         title: 'UA35 **** 71904', iban: 'UA35 3808 0500 0000 0026 0094 7190 4' }
     ]
@@ -1550,6 +1560,12 @@
   }
 
   // Dark theme: product header colours are pulled 30% towards Dark / Surface / Background (#2B2D34), hue kept
+  // Light account backgrounds (ghost = Accent Primary-Strong) switch header text, icons and status bar to Fg / Default
+  function isLightBg(h) {
+    if (!/^#[0-9a-f]{6}$/i.test(h)) return false;
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.55;
+  }
   function hdrBg(h) {
     if (!document.documentElement.classList.contains('theme-dark') || !/^#[0-9a-f]{6}$/i.test(h)) return h;
     const B = [43, 45, 52];
@@ -1571,6 +1587,7 @@
     const slot = state.sub ? state.idx + 1 : state.idx;
     track.style.transform = 'translateX(' + (-STEP * slot) + 'px)';
     phone.style.background = hdrBg(c.bg);
+    phone.classList.toggle('hdr-light', isLightBg(hdrBg(c.bg)));
     document.documentElement.style.setProperty('--header', hdrBg(c.bg));
     if (!phone.classList.contains('on-svc')) document.getElementById('themeColor').setAttribute('content', hdrBg(c.bg));
     cards.concat(extraEl ? [extraEl] : []).forEach((el) => {
