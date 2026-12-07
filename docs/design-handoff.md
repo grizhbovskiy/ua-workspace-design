@@ -504,19 +504,22 @@ Mobbin MCP підключений для референсів (може бути
 
 ## 21. Account backgrounds from DS Foundation (Beta)
 
-Header backgrounds now use DS Foundation → Semantic Background → Accent, Solid style (Figma `FfSKs4PIDotdS1NCH9D8bb`, node 8831:26161).
+Header backgrounds use DS Foundation → Semantic Background → Accent, Solid style. Light values come from Figma `FfSKs4PIDotdS1NCH9D8bb` node 8831:26161, dark values from node 8889:23674.
 
-| Account | Token | Value |
-|---|---|---|
-| Райфкарта | Bg / Accent 3 | `#076B99` |
-| 100 днів | Bg / Accent 4 | `#464ED1` |
-| Картка АТБ | Bg / Accent 2 | `#2C7257` |
-| Поточний рахунок | Bg / Accent 6 | `#616368` |
-| Райфкарта EUR | Bg / Accent 1 | `#9F422B` |
-| Ghost «100 днів» | Bg / Accent Primary-Strong | `#FFD403` |
-| ФОП рахунок | Bg / Accent 5 | `#A42D6F` |
-| Бізнес картка | Bg / Accent 3 | `#076B99` |
+| Account | Token | Light | Dark |
+|---|---|---|---|
+| Райфкарта | Bg / Accent 3 | `#076B99` | `#71C8FF` |
+| 100 днів | Bg / Accent 4 | `#464ED1` | `#A9B9FF` |
+| Картка АТБ | Bg / Accent 2 | `#2C7257` | `#67D6AA` |
+| Поточний рахунок | Bg / Accent 1 | `#9F422B` | `#FFA28A` |
+| Райфкарта EUR | Bg / Accent 6 | `#616368` | `#C5BCB1` |
+| Ghost «100 днів» | Bg / Accent Primary-Strong | `#FFD403` | `#FFD403` |
+| ФОП рахунок | Bg / Accent 5 | `#A42D6F` | `#FF98C8` |
+| Бізнес картка | Bg / Accent 3 | `#076B99` | `#71C8FF` |
 
-- **Light backgrounds** (luminance > 0.55, i.e. the yellow ghost) switch the header to dark: the balance and title use Fg / Default `#2B2D34`, and the status bar and navbar icons turn dark. The yellow CTA pill becomes Mono (`#2B2D34`, white text) so it is not yellow on yellow.
-- **Swipe:** the colour blend between accounts is unchanged.
-- **Dark theme:** each accent is still pulled 30% towards `#2B2D34`.
+- **Light backgrounds** (luminance > 0.55) switch the header to dark content. That covers the ghost in both themes and every accent in the dark theme.
+  - The balance and labels use `#2B2D34`, and the status bar and navbar icons turn dark.
+  - The min-payment pill turns dark-on-light.
+  - The yellow CTA pill becomes Mono (`#2B2D34`, white text).
+- **Dark theme:** the previous 30% darkening is removed; each token uses its own DS dark value.
+- **Swipe:** the colour blend between accounts works as before.
