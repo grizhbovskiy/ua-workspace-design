@@ -513,7 +513,7 @@ Header backgrounds use DS Foundation → Semantic Background → Accent, Solid s
 | Картка АТБ | Bg / Accent 2 | `#2C7257` | `#67D6AA` |
 | Поточний рахунок | Bg / Accent 1 | `#9F422B` | `#FFA28A` |
 | Райфкарта EUR | Bg / Accent 6 | `#616368` | `#C5BCB1` |
-| Ghost «100 днів» | Bg / Accent Primary-Strong | `#FFD403` | `#FFD403` |
+| Ghost «100 днів» | Bg / Accent 5 (was Accent Primary-Strong: the yellow Accent pill disappeared on the yellow header) | `#A42D6F` | `#FF98C8` |
 | ФОП рахунок | Bg / Accent 5 | `#A42D6F` | `#FF98C8` |
 | Бізнес картка | Bg / Accent 3 | `#076B99` | `#71C8FF` |
 
