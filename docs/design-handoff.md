@@ -523,3 +523,18 @@ Header backgrounds use DS Foundation → Semantic Background → Accent, Solid s
   - The yellow CTA pill becomes Mono (`#2B2D34`, white text).
 - **Dark theme:** the previous 30% darkening is removed; each token uses its own DS dark value.
 - **Swipe:** the colour blend between accounts works as before.
+
+## 22. Min-payment pill = UDS RB Mobile 4.0.0 Pill (Intent Default · Style Subtle · Size Medium)
+
+Spec source: Figma `p3YK7z6mIPbU19vCed4neu`, node 11872:438842.
+
+- **Geometry:** 32 px tall, core padding 4/8 (the 1 px inside stroke is included), label padding 2/4, radius 999, icon 16.
+- **Text:** Caption Regular 14/20, letter-spacing 0.2.
+
+| Token | Light | Dark |
+|---|---|---|
+| Fill: Bg / Mono-Subtle | `#2B2D33` @ 10% | `#FFFFFF` @ 10% |
+| Stroke: Border / Weak | `#2B2D33` @ 20% | `#FFFFFF` @ 30% |
+| Text and icon: Fg / Default | `#2B2D33` | `#FFFFFF` @ 98% |
+
+- **Which column applies:** on a dark account header the dark-mode values are used; on a light header (the ghost, and every accent in the dark theme) the light-mode values are used.
