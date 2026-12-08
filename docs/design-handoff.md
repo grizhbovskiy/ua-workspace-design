@@ -538,3 +538,7 @@ Spec source: Figma `p3YK7z6mIPbU19vCed4neu`, node 11872:438842.
 | Text and icon: Fg / Default | `#2B2D33` | `#FFFFFF` @ 98% |
 
 - **Which column applies:** on a dark account header the dark-mode values are used; on a light header (the ghost, and every accent in the dark theme) the light-mode values are used.
+- **Activation / ghost pills** («Активувати картку» on АТБ, «Відкрити кредитну картку» on the ghost) use UDS 4.0 Pill · Intent Accent · Style Subtle · Size Medium.
+  - Tokens: fill Bg / Accent Primary `#FEE600`; text and icon Fg / On Accent Primary `#2B2D33`; stroke Border / Weak (white @ 30% on a dark header, `#2B2D33` @ 20% on a light header).
+  - Box: the same 32 px box as the min-payment pill (padding 4/8, label 2/4, Caption 14/20, icon 16).
+  - The previous Mono override on the ghost is removed.

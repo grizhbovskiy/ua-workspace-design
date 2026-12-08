@@ -132,8 +132,7 @@
   .hdr-light .navbar .nav-detail .glass svg { stroke: #2B2D34; }
   .hdr-light .navbar .nav-detail .glass svg:not([fill="none"]) { fill: #2B2D34; stroke: none; }
   .hdr-light .nav-title { color: #2B2D34; }
-  .hdr-light .activate-pill { background: #2B2D34; color: #FFFFFF; }
-  html.theme-dark .hdr-light .activate-pill { color: #FFFFFF; }
+  .hdr-light .activate-pill { border-color: rgba(43,45,51,.20); }   /* Border / Weak, light-mode value on a light header */
   .hdr-light .minpay-pill { color: #2B2D33; background: rgba(43,45,51,.10); border-color: rgba(43,45,51,.20); }
   .hdr-light .minpay-pill img:not(.pl-flag) { filter: brightness(0); opacity: .85; }
   .balance { position: absolute; left: 0; right: 0; top: calc(131px + var(--shift)); text-align: center; color: #fff; transition: opacity .22s, transform .4s var(--ease); }
@@ -167,9 +166,11 @@
 
   /* Activate card pill (shown for a card that needs activation) */
   /* UDS Pill: Size=Large, Intent=Accent, Style=Subtle (3.6.0, 25005:12958) */
-  .activate-pill { position: absolute; left: 50%; top: calc(211px + var(--shift)); transform: translateX(-50%); display: flex; align-items: center; padding: 8px 12px; border-radius: 100px; background: var(--surface-accent); border: 1px solid rgba(156,150,127,.32); color: var(--tint-primary); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .25s; }
+  /* UDS RB Mobile 4.0.0 Pill · Intent Accent · Style Subtle · Size Medium: Bg/Accent Primary, Border/Weak, Fg/On Accent Primary; same 32px box as the min-payment pill */
+  .activate-pill { position: absolute; left: 50%; top: calc(211px + var(--shift)); transform: translateX(-50%); display: flex; align-items: center; padding: 3px 7px; border-radius: 999px; background: #FEE600; border: 1px solid rgba(255,255,255,.30); color: #2B2D33; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .25s; }
   .activate-pill svg { flex: none; }
-  .activate-pill .pl-label { padding: 0 4px; font-size: 14px; line-height: 24px; font-weight: 400; }
+  .activate-pill .pl-label { padding: 2px 4px; font-size: 14px; line-height: 20px; letter-spacing: .2px; font-weight: 400; }
+  .activate-pill svg { width: 16px; height: 16px; }
   .needs-activation:not(.open) .activate-pill { opacity: 1; pointer-events: auto; }
   /* Pill (UDS RB Mobile 3.6.0): Intent Default · Size Medium · State Default · Style Subtle · leading icon card-credit (outlined) */
   .minpay-pill { position: absolute; left: 50%; top: calc(211px + var(--shift)); transform: translateX(-50%); display: flex; align-items: center; padding: 3px 7px; border-radius: 999px;   /* 4/8 incl. the 1px inside stroke → 32px tall */
