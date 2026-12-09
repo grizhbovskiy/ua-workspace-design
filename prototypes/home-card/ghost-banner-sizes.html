@@ -20,6 +20,7 @@
   .stack { display: grid; gap: 16px; }
   .gh { position: relative; border-radius: 16px; padding: 16px; background: linear-gradient(74deg, var(--t1) 0%, var(--t2) 100%); color: var(--tx); box-shadow: inset 0 0 0 1px var(--br); }
   button { border: 0; background: none; padding: 0; font: inherit; }
+  .cap { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .gh .x { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; display: grid; place-items: center; }
   .gh .x img { width: 16px; height: 16px; filter: var(--x); opacity: .8; }
   .pill { display: inline-block; padding: 4px 8px; border-radius: 99px; background: linear-gradient(90deg, #F8ED81, #FFF05C); color: #2B2D33; font-size: 11px; line-height: 12px; font-weight: 500; }
@@ -52,8 +53,8 @@
 <template id="tpl">
   <div class="col"><h3>L · Hero</h3><p class="spec">Головна, слайд гост-продукту. Ілюстрація 104 справа, заголовок 20/24, CTA на всю ширину 44. ≈220 px</p>
     <div class="stack">
-      <div class="gh L"><button class="x" aria-label="Закрити"><img src="assets/clear-ring.svg" alt=""></button><span class="pill">Схвалено для вас</span><div class="ttl">До 100 днів без відсотків</div><div class="cap">Користуйтесь коштами під 0% до 100 днів, якщо вноситимете мінімальний платіж</div><div class="art"><img src="assets/ghost-card-100.png" alt=""></div><div class="act"><span class="btn">Відкрити картку</span></div></div>
-      <div class="gh L"><button class="x" aria-label="Закрити"><img src="assets/clear-ring.svg" alt=""></button><span class="pill">Схвалено для вас</span><div class="ttl">До 100 днів без відсотків</div><div class="cap">Користуйтесь коштами під 0% до 100 днів, якщо вноситимете мінімальний платіж</div><div class="art"><img src="assets/ghost-card-100.png" alt=""></div><div class="act"><span class="lnk">Іншим разом</span><span class="btn">Відкрити картку</span></div></div>
+      <div class="gh L"><button class="x" aria-label="Закрити"><img src="assets/clear-ring.svg" alt=""></button><span class="pill">Схвалено для вас</span><div class="ttl">До 100 днів без відсотків</div><div class="cap">Ваш ліміт до 200&nbsp;000&nbsp;₴ уже схвалено</div><div class="art"><img src="assets/ghost-card-100.png" alt=""></div><div class="act"><span class="btn">Відкрити картку</span></div></div>
+      <div class="gh L"><button class="x" aria-label="Закрити"><img src="assets/clear-ring.svg" alt=""></button><span class="pill">Схвалено для вас</span><div class="ttl">До 100 днів без відсотків</div><div class="cap">Ваш ліміт до 200&nbsp;000&nbsp;₴ уже схвалено</div><div class="art"><img src="assets/ghost-card-100.png" alt=""></div><div class="act"><span class="lnk">Іншим разом</span><span class="btn">Відкрити картку</span></div></div>
     </div></div>
   <div class="col"><h3>M · Inline (референс ПУМБ)</h3><p class="spec">Усі рахунки, Кредити, Послуги. Ілюстрація 72 зліва, заголовок 18/22, дії справа внизу 40. ≈170 px</p>
     <div class="stack">

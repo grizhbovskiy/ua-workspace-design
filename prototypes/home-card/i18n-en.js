@@ -130,6 +130,7 @@
       'Swipe or dots — browse cards. Tap a card — open it; the Raifcard account also has a Fishka card. Avatar — profile and switching to FOP. “CVV” — flip. Hold a card on Home or the number in details — copy. Esc — back.',
     'Головна — картка в кишені': 'Home — card in your pocket',
     '100 днів Premium': '100 Days Premium', 'Електроніка': 'Electronics',
+    'Ваш ліміт до 200 000 ₴ уже схвалено': 'Your limit of up to ₴200,000 is approved',
     'Покупки онлайн': 'Online shopping', 'Швидкі дії · темна тема': 'Quick actions · dark theme', 'Чорні': 'Black', 'Чорна плитка #15161A, білий значок (v4)': 'Black tile #15161A, white glyph (v4)', 'Жовті': 'Yellow', 'Тональні': 'Tonal', 'Колір рахунку': 'Account colour', 'Контур': 'Outline',
     'Surface / Accent — як у v2': 'Surface / Accent — as in v2', 'Нейтральна плитка + жовті деталі (рекомендую)': 'Neutral tile + yellow details (recommended)', 'Плитка в кольорі рахунку': 'Tile in the account colour', 'Прозора плитка з тонким контуром': 'Transparent tile with a hairline border', 'Використано': 'Used', 'Оплатити': 'Pay', 'США': 'USA', 'ЄС': 'EU', 'Бізнес-профіль': 'Business profile'
   };

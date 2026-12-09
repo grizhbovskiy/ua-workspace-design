@@ -642,3 +642,5 @@ The prototypes themselves live in `v2-app.html`, `v3-app.html` and `v4-app.html`
   - art `card-100-premium.png`: the 100-days art recoloured to a grey band `#A8A19A`, a white «100 днів» pattern and a cream body `#EFEBE5`;
   - dark text and Visa.
 - **Card shadow (v2–v4), made deeper** so light cards such as «100 днів Premium» separate from grey or light headers: `0 1px 2px rgba(20,21,26,.18), 0 10px 24px -4px rgba(20,21,26,.34)`. The current-account card uses the same depth as a `drop-shadow`.
+- **Ghost banner caption:** at most 2 lines (CSS line-clamp). The new copy is «Ваш ліміт до 200 000 ₴ уже схвалено» (EN: “Your limit of up to ₴200,000 is approved”). The title already carries the 0% for 100 days.
+- **Ghost banner size board:** `prototypes/home-card/ghost-banner-sizes.html` shows the scalable L / M / S sizes, each with 1 or 2 actions, in light and dark.
