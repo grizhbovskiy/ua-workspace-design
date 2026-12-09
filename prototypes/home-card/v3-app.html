@@ -279,6 +279,10 @@
   .red .deco { position: absolute; width: 240px; height: 240px; right: -90px; bottom: -120px; border-radius: 50%; border: 28px solid rgba(255,255,255,.12); }
   .red .deco2 { position: absolute; width: 120px; height: 120px; left: -40px; top: 90px; border-radius: 50%; background: rgba(255,255,255,.08); }
   .by .side { background: var(--surface-inverted); }
+  /* Premium «100 днів»: grey band + cream body art, dark text and Visa */
+  .prem .side { background: #EFEBE5; color: #2B2D33; }
+  .prem .band, .prem .art2 { display: none; }
+  .prem .sub { color: rgba(43,45,51,.72); }
   .by .band { position: absolute; left: 0; right: 0; bottom: 0; height: 62px; background: var(--surface-accent); }
   .by .front .c-bottom .date, .by .pan, .by .cvv-big { color: var(--tint-primary); }
   .by .pan.pressing { background: rgba(43,45,52,.08); }
@@ -1481,8 +1485,13 @@
         bg: '#616368', label: 'Використано • 12 750,00 з 50 000,00 ₴', value: 37250.00, credit: '50 000 ₴', minPay: '1 250,00 ₴',
         tx: { name: 'Decathlon', cat: 'Спорттовари', amount: '-3 299,00 ₴', bg: '#0082C3', mark: 'DECATHLON', fg: '#FFFFFF', fs: 6.5 },
         title: 'UA21 **** 88350', iban: 'UA21 3808 0500 0000 0026 2511 8835 0' },
+      // Premium credit card «100 днів Premium» (Raiffeisen Premium Banking): same credit background as «100 днів»
+      { key: 'd100p', skin: 'by prem', img: 'card-100-premium.png', name: '100 днів Premium', pan: ['4149', '4997', '3305', '2178'], date: '05/30', cvv: '552',
+        bg: '#616368', label: 'Використано • 8 400,00 з 150 000,00 ₴', value: 141600.00, credit: '150 000 ₴', minPay: '840,00 ₴',
+        tx: { name: 'Rozetka', cat: 'Електроніка', amount: '-8 400,00 ₴', bg: '#00A046', mark: 'ROZETKA', fg: '#FFFFFF', fs: 6.5 },
+        title: 'UA36 **** 21785', iban: 'UA36 3808 0500 0000 0026 2036 2178 5' },
       { key: 'atb', skin: 'atb light', img: 'card-atb.png', shade: true, name: 'Картка АТБ', pan: ['4149', '3105', '7744', '6012'], date: '12/30', cvv: '238',
-        bg: '#095255', label: 'Власні кошти', value: 0, activate: true,
+        bg: '#2C7257', label: 'Власні кошти', value: 0, activate: true,
         tx: { name: 'Bolt', cat: 'Таксі', amount: '-214,00 ₴', bg: '#34D186', mark: 'Bolt', fg: '#FFFFFF', fs: 14 },
         title: 'UA94 **** 60127', iban: 'UA94 3808 0500 0000 0026 2733 6012 7' },
       { key: 'cur', kind: 'account', skin: 'acct blue', img: 'card-current-blue-v2.png', name: 'Поточний рахунок', faceLabel: 'Особистий рахунок · UAH', mask: 'UA58 •••• •••• 72214',
@@ -1496,7 +1505,7 @@
         tx: { name: 'Westside Market', cat: '12.02.26 Кафе та ресторани', amount: '-50,00 €', logo: 'tx-restaurant.svg', bg: '#E9E1FC' },
         title: 'UA73 **** 98662', iban: 'UA73 3808 0500 0000 0026 2073 9866 2' },
       { key: 'usd', skin: 'yellow', name: 'Райфкарта', curTag: 'USD', pan: ['6759', '1204', '4471', '2093'], date: '09/29', cvv: '271', cur: '$', qa: 'fx',
-        bg: '#2C7257', label: 'Власні кошти', value: 1850.40,
+        bg: '#095255', label: 'Власні кошти', value: 1850.40,
         tx: { name: 'Amazon', cat: '08.02.26 Покупки онлайн', amount: '-64,99 $', bg: '#232F3E', mark: 'amazon', fg: '#FF9900', fs: 11 },
         title: 'UA61 **** 20934', iban: 'UA61 3808 0500 0000 0026 2061 2093 4' },
       // Ghost product: pre-approved "100 днів" credit card, not opened yet (blank darkened card, approved limit, open-card CTA)

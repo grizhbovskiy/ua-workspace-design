@@ -632,3 +632,12 @@ raw.githack caches branch URLs for a long time, so pushes showed up late, while 
 3. If the API is unavailable, it falls back to the branch URL.
 
 The prototypes themselves live in `v2-app.html`, `v3-app.html` and `v4-app.html`.
+
+### v2–v4 update
+
+- **Райфкарта USD:** Interactive-Strong `#095255`.
+- **Картка АТБ:** Accent 2 `#2C7257`.
+- **New «100 днів Premium» credit card** (Raiffeisen Premium Banking), placed after «100 днів»:
+  - background Accent 6, the same as the other credit cards;
+  - art `card-100-premium.png`: the 100-days art recoloured to a grey band `#A8A19A`, a white «100 днів» pattern and a cream body `#EFEBE5`;
+  - dark text and Visa.
