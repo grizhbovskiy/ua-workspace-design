@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghost banner sizes</title>
+<style>
+  /* Scalable promo banner for the ghost product: L / M / S, 1 or 2 actions, light + dark.
+     Tokens: bg = Accent 3-Subtle → white (dark: Accent 3-Subtle dark → widget surface), primary button = Mono, secondary = text Tint/Action */
+  @font-face { font-family: 'Amalia'; src: local('Amalia Regular'), url('fonts/Amalia-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Amalia'; src: local('Amalia Medium'), url('fonts/Amalia-Medium.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Amalia'; src: local('Amalia Bold'), url('fonts/Amalia-Bold.ttf'); font-weight: 700; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px; font-family: 'Amalia', -apple-system, system-ui, sans-serif; background: #E9E6E0; color: #2B2D33; }
+  h1 { margin: 0 0 4px; font-size: 22px; } .lead { margin: 0 0 24px; color: #505258; font-size: 14px; }
+  .theme { display: grid; grid-template-columns: repeat(3, 390px); gap: 24px; align-items: start; padding: 24px; border-radius: 24px; margin-bottom: 24px; }
+  .theme.light { background: #F8F6F2; --t1: #BDE4FF; --t2: #EBF7FF; --br: #B4D7F0; --tx: #2B2D33; --tx2: #505258; --btn: #2B2D33; --btnTx: #FFFFFF; --link: #0077A4; --x: invert(0); }
+  .theme.dark { background: #2B2D34; --t1: #153E57; --t2: #2A3943; --br: rgba(255,255,255,.08); --tx: #F9F9F9; --tx2: #D5D5D6; --btn: #EAEAEB; --btnTx: #2B2D33; --link: #FEE600; --x: invert(1); }
+  .col h3 { margin: 0 0 4px; font-size: 15px; color: var(--tx); } .col p.spec { margin: 0 0 12px; font-size: 12px; line-height: 16px; color: var(--tx2); }
+  .stack { display: grid; gap: 16px; }
+  .gh { position: relative; border-radius: 16px; padding: 16px; background: linear-gradient(74deg, var(--t1) 0%, var(--t2) 100%); color: var(--tx); box-shadow: inset 0 0 0 1px var(--br); }
+  button { border: 0; background: none; padding: 0; font: inherit; }
+  .gh .x { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; display: grid; place-items: center; }
+  .gh .x img { width: 16px; height: 16px; filter: var(--x); opacity: .8; }
+  .pill { display: inline-block; padding: 4px 8px; border-radius: 99px; background: linear-gradient(90deg, #F8ED81, #FFF05C); color: #2B2D33; font-size: 11px; line-height: 12px; font-weight: 500; }
+  .ttl { font-weight: 700; letter-spacing: -.2px; } .cap { color: var(--tx2); }
+  .btn { height: 40px; padding: 0 20px; border-radius: 99px; background: var(--btn); color: var(--btnTx); font-size: 15px; line-height: 40px; font-weight: 500; text-align: center; white-space: nowrap; }
+  .lnk { height: 40px; padding: 0 12px; color: var(--link); font-size: 15px; line-height: 40px; font-weight: 500; white-space: nowrap; }
+  /* L — hero (home, ghost slide): text left, art right, full-width CTA */
+  .L { display: grid; grid-template-columns: minmax(0,1fr) 104px; grid-template-areas: "pill art" "ttl art" "cap art" "act act"; column-gap: 12px; }
+  .L .pill { grid-area: pill; justify-self: start; } .L .ttl { grid-area: ttl; margin-top: 8px; font-size: 20px; line-height: 24px; padding-right: 8px; }
+  .L .cap { grid-area: cap; margin-top: 4px; font-size: 13px; line-height: 18px; } .L .art { grid-area: art; width: 104px; align-self: center; margin-top: 18px; }
+  .L .act { grid-area: act; display: flex; gap: 8px; margin-top: 14px; } .L .act .btn { flex: 1; height: 44px; line-height: 44px; } .L .act .lnk { flex: 1; text-align: center; height: 44px; line-height: 44px; }
+  /* M — inline (PUMB reference): art left, text right, actions row bottom-right */
+  .M { display: grid; grid-template-columns: 72px minmax(0,1fr); grid-template-areas: "art txt" "act act"; column-gap: 14px; }
+  .M .art { grid-area: art; width: 72px; align-self: start; margin-top: 4px; } .M .txt { grid-area: txt; padding-right: 16px; }
+  .M .ttl { margin-top: 6px; font-size: 18px; line-height: 22px; } .M .cap { margin-top: 4px; font-size: 13px; line-height: 18px; }
+  .M .act { grid-area: act; display: flex; justify-content: flex-end; gap: 4px; margin-top: 12px; }
+  /* S — compact (lists, other sections): one row, chevron or small button */
+  .S { display: grid; grid-template-columns: 48px minmax(0,1fr) auto; align-items: center; column-gap: 12px; padding: 12px 12px 12px 14px; }
+  .S .art { width: 48px; } .S .ttl { font-size: 15px; line-height: 20px; } .S .cap { font-size: 12px; line-height: 16px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .S .btn { height: 32px; line-height: 32px; padding: 0 14px; font-size: 14px; } .S .chev { width: 24px; height: 24px; color: var(--tx2); }
+  .S.two { grid-template-columns: 48px minmax(0,1fr); grid-template-areas: "art txt" "act act"; } .S.two .art { grid-area: art; } .S.two .txt { grid-area: txt; }
+  .S.two .act { grid-area: act; display: flex; justify-content: flex-end; gap: 4px; margin-top: 8px; } .S.two .lnk { height: 32px; line-height: 32px; font-size: 14px; }
+  .art img { width: 100%; display: block; }
+</style>
+</head>
+<body>
+<h1>Банер гост-продукту · розміри L / M / S</h1>
+<p class="lead">Один компонент, три розміри. Ширина — за контейнером (тут 358 = екран 390 − 2×16), висота — за вмістом. Слоти: ілюстрація · плашка · заголовок · текст · дії (0/1/2) · закрити.</p>
+<div id="themes"></div>
+<template id="tpl">
+  <div class="col"><h3>L · Hero</h3><p class="spec">Головна, слайд гост-продукту. Ілюстрація 104 справа, заголовок 20/24, CTA на всю ширину 44. ≈220 px</p>
+    <div class="stack">
+      <div class="gh L"><button class="x" aria-label="Закрити"><img src="assets/clear-ring.svg" alt=""></button><span class="pill">Схвалено для вас</span><div class="ttl">До 100 днів без відсотків</div><div class="cap">Користуйтесь коштами під 0% до 100 днів, якщо вноситимете мінімальний платіж</div><div class="art"><img src="assets/ghost-card-100.png" alt=""></div><div class="act"><span class="btn">Відкрити картку</span></div></div>
+      <div class="gh L"><button class="x" aria-label="Закрити"><img src="assets/clear-ring.svg" alt=""></button><span class="pill">Схвалено для вас</span><div class="ttl">До 100 днів без відсотків</div><div class="cap">Користуйтесь коштами під 0% до 100 днів, якщо вноситимете мінімальний платіж</div><div class="art"><img src="assets/ghost-card-100.png" alt=""></div><div class="act"><span class="lnk">Іншим разом</span><span class="btn">Відкрити картку</span></div></div>
+    </div></div>
+  <div class="col"><h3>M · Inline (референс ПУМБ)</h3><p class="spec">Усі рахунки, Кредити, Послуги. Ілюстрація 72 зліва, заголовок 18/22, дії справа внизу 40. ≈170 px</p>
+    <div class="stack">
+      <div class="gh M"><button class="x" aria-label="Закрити"><img src="assets/clear-ring.svg" alt=""></button><div class="art"><img src="assets/ghost-card-100.png" alt=""></div><div class="txt"><span class="pill">Схвалено для вас</span><div class="ttl">До 100 днів без відсотків</div><div class="cap">Кредитна картка з лімітом до 200&nbsp;000&nbsp;₴</div></div><div class="act"><span class="btn">Відкрити картку</span></div></div>
+      <div class="gh M"><button class="x" aria-label="Закрити"><img src="assets/clear-ring.svg" alt=""></button><div class="art"><img src="assets/ghost-card-100.png" alt=""></div><div class="txt"><span class="pill">Схвалено для вас</span><div class="ttl">До 100 днів без відсотків</div><div class="cap">Кредитна картка з лімітом до 200&nbsp;000&nbsp;₴</div></div><div class="act"><span class="lnk">Іншим разом</span><span class="btn">Відкрити картку</span></div></div>
+    </div></div>
+  <div class="col"><h3>S · Compact</h3><p class="spec">Списки, профіль, після операції. Ілюстрація 48, заголовок 15/20, один рядок тексту, шеврон або мала кнопка 32. ≈62–102 px</p>
+    <div class="stack">
+      <div class="gh S"><div class="art"><img src="assets/ghost-card-100.png" alt=""></div><div class="txt"><div class="ttl">100 днів без відсотків</div><div class="cap">Схвалено ліміт до 200&nbsp;000&nbsp;₴</div></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></div>
+      <div class="gh S"><div class="art"><img src="assets/ghost-card-100.png" alt=""></div><div class="txt"><div class="ttl">100 днів без відсотків</div><div class="cap">Схвалено ліміт до 200&nbsp;000&nbsp;₴</div></div><span class="btn">Відкрити</span></div>
+      <div class="gh S two"><div class="art"><img src="assets/ghost-card-100.png" alt=""></div><div class="txt"><div class="ttl">100 днів без відсотків</div><div class="cap">Схвалено ліміт до 200&nbsp;000&nbsp;₴</div></div><div class="act"><span class="lnk">Іншим разом</span><span class="btn">Відкрити</span></div></div>
+    </div></div>
+</template>
+<script>
+  ['light', 'dark'].forEach(function (t) {
+    var w = document.createElement('div'); w.className = 'theme ' + t; w.id = 'theme-' + t;
+    w.appendChild(document.getElementById('tpl').content.cloneNode(true));
+    document.getElementById('themes').appendChild(w);
+  });
+</script>
+</body>
+</html>
