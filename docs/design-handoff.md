@@ -552,6 +552,7 @@ Three versions are kept side by side. v1 is not changed any more.
 | v1 | `prototypes/home-card/index.html` | https://is.gd/myraif3_prototype |
 | v2 | `prototypes/home-card/v2.html` | https://is.gd/myraif3_prototype_v2 |
 | v3 | `prototypes/home-card/v3.html` | https://is.gd/myraif3_prototype_v3 |
+| v4 | `prototypes/home-card/v4.html` | https://is.gd/myraif3_prototype_v4 |
 
 ### v2 changes
 
@@ -562,7 +563,7 @@ Three versions are kept side by side. v1 is not changed any more.
 
   | Account | Token | Value |
   |---|---|---|
-  | Райфкарта | Accent 1 | `#9F422B` |
+  | Райфкарта | Accent 3 | `#076B99` (corrected from Accent 1) |
   | 100 днів | Accent 6 | `#616368` |
   | Ghost | Accent 6 | `#616368` |
   | Райфкарта EUR | Accent 4 | `#464ED1` |
@@ -606,3 +607,12 @@ v3 is v2 plus a «Швидкі дії · темна тема» switch in the pan
 | Контур | Transparent tile, hairline border, white glyph |
 
 The variant can also be set with `?qa=yellow|tonal|account|outline`.
+
+### v4
+
+v4 is v3 with **Чорні** quick actions in the dark theme as the default.
+
+- **Tile:** DS Foundation dark Surface / Neutral / Background `#15161A`.
+- **Glyph:** white with yellow details.
+- **Why:** the tiles are darker than the sheet (`#35373C`) while widgets are lighter (`#404248`), so tiles and widgets no longer merge. The «Тональні» tiles (`#4A4C52`) sat too close to the widget surface.
+- **Other variants:** still available in the panel.
