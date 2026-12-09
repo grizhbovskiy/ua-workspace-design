@@ -215,7 +215,7 @@
   .flipper { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3, .7, .2, 1.05); }
   .flipped .card.current .flipper { transform: rotateY(180deg); }
   .side { position: absolute; inset: 0; border-radius: 16px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-          box-shadow: 0 1.35px 4.05px rgba(43,45,52,.15), 0 .68px .68px rgba(43,45,52,.15); }
+          box-shadow: 0 1px 2px rgba(20,21,26,.18), 0 10px 24px -4px rgba(20,21,26,.34); }   /* deeper shadow: light cards stay separated from light/grey headers */
   .back-side { transform: rotateY(180deg); }
   /* UDS Theme: Light.Utility.Border.Gradient Primary (1px gradient stroke) */
   .side::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 5;
@@ -293,7 +293,7 @@
   .acct .side, .biz .side { background: #141518; }
   .acct .c-bottom .lbl { font-size: 14px; line-height: 20px; }
   /* Account art has a cut (transparent) corner: no fill, ring or box shadow behind it; shadow follows the PNG alpha */
-  .card.acct .side { background: transparent; box-shadow: none; overflow: visible; filter: drop-shadow(0 .68px .68px rgba(43,45,52,.15)) drop-shadow(0 1.35px 2px rgba(43,45,52,.12)); }
+  .card.acct .side { background: transparent; box-shadow: none; overflow: visible; filter: drop-shadow(0 1px 1px rgba(20,21,26,.14)) drop-shadow(0 5px 9px rgba(20,21,26,.22)); }
   .card.acct .side::after { display: none; }
   .card.acct .bgimg { border-radius: 16px; }
   .acct.blue .side { color: var(--tint-primary); }

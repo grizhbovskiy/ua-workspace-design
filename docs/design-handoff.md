@@ -641,3 +641,4 @@ The prototypes themselves live in `v2-app.html`, `v3-app.html` and `v4-app.html`
   - background Accent 6, the same as the other credit cards;
   - art `card-100-premium.png`: the 100-days art recoloured to a grey band `#A8A19A`, a white «100 днів» pattern and a cream body `#EFEBE5`;
   - dark text and Visa.
+- **Card shadow (v2–v4), made deeper** so light cards such as «100 днів Premium» separate from grey or light headers: `0 1px 2px rgba(20,21,26,.18), 0 10px 24px -4px rgba(20,21,26,.34)`. The current-account card uses the same depth as a `drop-shadow`.
