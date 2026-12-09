@@ -542,3 +542,67 @@ Spec source: Figma `p3YK7z6mIPbU19vCed4neu`, node 11872:438842.
   - Tokens: fill Bg / Accent Primary `#FEE600`; text and icon Fg / On Accent Primary `#2B2D33`; stroke Border / Weak (white @ 30% on a dark header, `#2B2D33` @ 20% on a light header).
   - Box: the same 32 px box as the min-payment pill (padding 4/8, label 2/4, Caption 14/20, icon 16).
   - The previous Mono override on the ghost is removed.
+
+## 23. Prototype versions (v1 / v2 / v3)
+
+Three versions are kept side by side. v1 is not changed any more.
+
+| Version | File | Short link |
+|---|---|---|
+| v1 | `prototypes/home-card/index.html` | https://is.gd/myraif3_prototype |
+| v2 | `prototypes/home-card/v2.html` | https://is.gd/myraif3_prototype_v2 |
+| v3 | `prototypes/home-card/v3.html` | https://is.gd/myraif3_prototype_v3 |
+
+### v2 changes
+
+**Cards and colours**
+
+- **Card stack:** the back card (Райфкарта stack) is 278 px by default, and the gap between cards is 16 px. Both sliders remain in the panel.
+- **Account colours** (DS Foundation, Solid):
+
+  | Account | Token | Value |
+  |---|---|---|
+  | Райфкарта | Accent 1 | `#9F422B` |
+  | 100 днів | Accent 6 | `#616368` |
+  | Ghost | Accent 6 | `#616368` |
+  | Райфкарта EUR | Accent 4 | `#464ED1` |
+  | **New** Райфкарта USD (1 850,40 $) | Accent 2 | `#2C7257` |
+  | Картка АТБ | Interactive-Strong | `#095255` |
+  | Поточний рахунок | Interactive | `#007176` |
+
+- **Dark theme headers:** the same colours, darkened 30% towards `#2B2D34`.
+- **Current account art:** the folded corner is redrawn smaller and subtler (`card-current-blue-v2.png`).
+- **Category squircle glyphs:** use Infographic NN/500.
+
+  | Palette | Light | Dark |
+  |---|---|---|
+  | 09 (bank) | `#8F8574` | `#534E45` |
+  | 04 (restaurant) | `#8B74CA` | `#583E93` |
+
+**Banners**
+
+- **Styles:** only L1 and «Темний» are left in the panel.
+- **L1 gradient:** Accent *-Subtle on the left, fading towards white on the right.
+- **Colours per placement:**
+
+  | Placement | Colours |
+  |---|---|
+  | Home | FOP Accent 4 Subtle, credit Accent 5 Subtle, deposit Accent 2 Subtle |
+  | «Усі рахунки» | Accent 3 / 4 / 2 / 1 / 5 Subtle |
+  | Ghost | Accent 3 / 4 Subtle |
+
+- **Dark theme:** banners use the dark Accent *-Subtle values fading into the widget surface. Their text turns light; the yellow pills keep dark text.
+- **Ghost banner layout:** text on the left, card art on the right, full-width CTA below. It is about 200 px tall, so the CTA stays visible on a 375×667 phone. Its close button now matches the other banners.
+
+### v3
+
+v3 is v2 plus a «Швидкі дії · темна тема» switch in the panel. It only affects the dark theme.
+
+| Option | Look |
+|---|---|
+| Жовті | Surface / Accent tiles, as in v2 |
+| Тональні (default) | Neutral `#4A4C52` tile with the light-theme glyph: white with yellow details |
+| Колір рахунку | Tile in the account's header colour, white glyph |
+| Контур | Transparent tile, hairline border, white glyph |
+
+The variant can also be set with `?qa=yellow|tonal|account|outline`.
