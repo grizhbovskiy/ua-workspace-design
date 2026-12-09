@@ -550,9 +550,9 @@ Three versions are kept side by side. v1 is not changed any more.
 | Version | File | Short link |
 |---|---|---|
 | v1 | `prototypes/home-card/index.html` | https://is.gd/myraif3_prototype |
-| v2 | `prototypes/home-card/v2-app.html` (opened via the `v2.html` launcher) | https://is.gd/myraif3_prototype_v2 |
-| v3 | `prototypes/home-card/v3-app.html` (via `v3.html`) | https://is.gd/myraif3_prototype_v3 |
-| v4 | `prototypes/home-card/v4-app.html` (via `v4.html`) | https://is.gd/myraif3_prototype_v4 |
+| v2 | `prototypes/home-card/v2-app.html` (opened via the `v2.html` launcher) | https://is.gd/myraif3_v2 |
+| v3 | `prototypes/home-card/v3-app.html` (via `v3.html`) | https://is.gd/myraif3_v3 |
+| v4 | `prototypes/home-card/v4-app.html` (via `v4.html`) | https://is.gd/myraif3_v4 |
 
 ### v2 changes
 
