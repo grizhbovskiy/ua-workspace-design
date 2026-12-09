@@ -616,3 +616,9 @@ v4 is v3 with **Чорні** quick actions in the dark theme as the default.
 - **Glyph:** white with yellow details.
 - **Why:** the tiles are darker than the sheet (`#35373C`) while widgets are lighter (`#404248`), so tiles and widgets no longer merge. The «Тональні» tiles (`#4A4C52`) sat too close to the widget surface.
 - **Other variants:** still available in the panel.
+
+### Snackbar (v2–v4)
+
+- **Look:** a compact white pill centred at the top, sized to its text. It has radius 999, padding 10/20, a 22 px green check, Medium 15/20 text in `#2B2D33` and a soft shadow.
+- **Dark theme:** it stays white.
+- **Copy:** follows the guide: say what happened to what, e.g. «Номер картки скопійовано».
