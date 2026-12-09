@@ -550,9 +550,9 @@ Three versions are kept side by side. v1 is not changed any more.
 | Version | File | Short link |
 |---|---|---|
 | v1 | `prototypes/home-card/index.html` | https://is.gd/myraif3_prototype |
-| v2 | `prototypes/home-card/v2.html` | https://is.gd/myraif3_prototype_v2 |
-| v3 | `prototypes/home-card/v3.html` | https://is.gd/myraif3_prototype_v3 |
-| v4 | `prototypes/home-card/v4.html` | https://is.gd/myraif3_prototype_v4 |
+| v2 | `prototypes/home-card/v2-app.html` (opened via the `v2.html` launcher) | https://is.gd/myraif3_prototype_v2 |
+| v3 | `prototypes/home-card/v3-app.html` (via `v3.html`) | https://is.gd/myraif3_prototype_v3 |
+| v4 | `prototypes/home-card/v4-app.html` (via `v4.html`) | https://is.gd/myraif3_prototype_v4 |
 
 ### v2 changes
 
@@ -622,3 +622,13 @@ v4 is v3 with **Чорні** quick actions in the dark theme as the default.
 - **Look:** a compact white pill centred at the top, sized to its text. It has radius 999, padding 10/20, a 22 px green check, Medium 15/20 text in `#2B2D33` and a soft shadow.
 - **Dark theme:** it stays white.
 - **Copy:** follows the guide: say what happened to what, e.g. «Номер картки скопійовано».
+
+### Why the v2–v4 links go through a launcher
+
+raw.githack caches branch URLs for a long time, so pushes showed up late, while commit URLs are always fresh. Because of that, `v2.html`, `v3.html` and `v4.html` are now small launcher pages:
+
+1. The launcher asks the GitHub API for the head commit of the branch.
+2. It redirects to `https://raw.githack.com/…/<sha>/prototypes/home-card/vN-app.html`, keeping `?query#hash`.
+3. If the API is unavailable, it falls back to the branch URL.
+
+The prototypes themselves live in `v2-app.html`, `v3-app.html` and `v4-app.html`.
