@@ -644,3 +644,60 @@ The prototypes themselves live in `v2-app.html`, `v3-app.html` and `v4-app.html`
 - **Card shadow (v2–v4), made deeper** so light cards such as «100 днів Premium» separate from grey or light headers: `0 1px 2px rgba(20,21,26,.18), 0 10px 24px -4px rgba(20,21,26,.34)`. The current-account card uses the same depth as a `drop-shadow`.
 - **Ghost banner caption:** at most 2 lines (CSS line-clamp). The new copy is «Ваш ліміт до 200 000 ₴ уже схвалено» (EN: “Your limit of up to ₴200,000 is approved”). The title already carries the 0% for 100 days.
 - **Ghost banner size board:** `prototypes/home-card/ghost-banner-sizes.html` shows the scalable L / M / S sizes, each with 1 or 2 actions, in light and dark.
+
+## 24. v2–v4: DS 2026 banners, card details colours, client segments
+
+### Card details: coloured icons
+In «Деталі картки» (all profiles), the rows from «Обслуговування пакету» to «Номер підтвердження оплат» now use the same pattern as the «Послуги» screen:
+- a solid Infographic squircle (`sv-sq-*.svg`) with a white 16 px glyph (`dt-*-w.svg`);
+- colours: premium → purple, Apple Pay → grey, lock → red, card settings → blue, PIN → orange, credit → green, add card → blue, suitcase → brown, office → green, notifications → orange, mobile → purple.
+
+«Рахунок» and «Ліміти по рахунку» keep their own squircles.
+
+### Home banners · DS 2026 (Figma `1680:47620`)
+This is the new default home banner style, «DS 2026» in the panel. The old L1 and Темний styles stay available.
+
+| Property | Value |
+|---|---|
+| Size | 130 px tall, padding 16/8/16/16, gap 12, radius 16 |
+| Background | diagonal gradient from the banner's accent-subtle colour to white at 70% |
+| Border | 1 px `#2B2D33` at 20% |
+| Shadow | `0 2px 6px`, `0 1px 4px` at 15% and `0 0 1px` at 20% |
+| Text | pill 24 px (14/20), title 16/24 Bold, caption 12/20 Fg / Weak |
+| Art | 3D illustration, 88 px |
+
+| Banner | Gradient token | Art | Appearance |
+|---|---|---|---|
+| ФОП | Accent 4-Subtle `#D4DCFF` | `bn3d-fop.png` | Neutral, yellow pill |
+| Кредитка | Warning-Subtle `#FFD6A8` | `bn3d-credit.png` | Neutral, yellow pill |
+| Депозит | Accent 2-Subtle `#B2EED2` | `bn3d-safe.png` | Surface Accent, black pill |
+
+**Pill switch (panel → «Пілюля», `?pill=auto|y|k`):**
+- **Як у Figma** follows each banner's Appearance.
+- **Жовта** is Appearance Neutral (Intent Accent renders yellow).
+- **Чорна** is Surface Accent on every banner (Intent Accent renders `#2B2D33` with white text).
+
+In the dark theme the black pill becomes light.
+
+### Ghost banner · DS 2026 (Figma `1697:126607`)
+- **Layout:** black pill, title 18/28 Bold, caption 14/20 (max 2 lines), 3D card art 110 px on the right, full-width dark button 40 px (radius 12), same gradient, border and shadow as the banners.
+- **Content:** comes from the ghost product itself (`gh` in `PROFILES`), so each ghost card has its own banner, CTA text, flow toast and «Усі рахунки» row.
+- **Defaults:** the panel's ghost colour applies to the «100 днів» banner. The Райфкарта ghost has its own Accent 4-Subtle.
+
+### Client segments (panel → «Клієнт», `?seg=std|nac|closed`)
+These only change the personal profile. ФОП is unchanged.
+
+- **NAC (New Active Customer):**
+  - only the yellow Райфкарта, balance 0, quick actions;
+  - «Завершіть налаштування (0/4)» (Figma `878:149787`): a horizontal rail of four 170×145 tiles (Apple Wallet, внесіть кошти, перша операція, поповніть мобільний) plus «Показати більше». Tapping a tile marks it done (green check, counter goes up);
+  - empty transaction history (Figma `896:56137`): a 44 px mint circle with a dashed clock and «Тут будуть показані ваші нещодавні операції.»;
+  - offer banners are hidden.
+- **Закрив рахунки** (closed all accounts): two ghost products.
+  - **Райфкарта:** yellow card with no number, «Власні кошти 0,00 ₴», a «Відкрити картку» pill and a ghost banner «Відкрийте Райфкарту».
+  - **«100 днів»:** the pre-approved credit card with the updated ghost banner.
+
+### New assets
+- `bn3d-fop.png`, `bn3d-credit.png`, `bn3d-safe.png`, `gh3d-card100.png`: 3D illustrations exported from Figma.
+- `nac-wallet.png`, `nac-topup.png`, `nac-first.png`, `nac-mobile.png`: setup-tile illustrations at 3×.
+- `tx-empty.svg`: the empty-history icon.
+- `dt-*-w.svg`: white card-details glyphs.

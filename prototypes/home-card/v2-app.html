@@ -690,6 +690,74 @@
   .bn-dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(43,45,52,.2); transition: width .3s var(--ease), background .3s; }
   .bn-dots i.on { width: 16px; background: var(--tint-primary); }
 
+  /* ===== Offer banner · DS 2026 (Figma 1680:47620): accent-subtle → white 70% diagonal, 3D art 88, pill yellow / black ===== */
+  .bn .ill3d, .gh .gh-art3d { display: none; }
+  .bn-rail[data-v="fig"] { padding-bottom: 10px; }
+  .bn-rail[data-v="fig"] .bn, .bn-rail.aa-bn[data-v="fig"] .bn { height: 130px; align-items: center; gap: 12px; padding: 16px 8px 16px 16px; color: var(--tint-primary);
+        background: linear-gradient(118deg, var(--g) 0%, rgba(255,255,255,.7) 100%), var(--surface-background);
+        box-shadow: 0 2px 6px rgba(43,45,51,.15), 0 1px 4px rgba(43,45,51,.15), 0 0 1px rgba(43,45,51,.2); }
+  .bn-rail[data-v="fig"] .bn::after { border: 1px solid rgba(43,45,51,.2); }
+  .bn-rail[data-v="fig"] .bn-t { gap: 4px; align-self: center; }
+  .bn-rail[data-v="fig"] .bn-pill { height: 24px; padding: 2px 8px; font-size: 14px; line-height: 20px; font-weight: 400; background: #FEE600; color: #2B2D33; }
+  .bn-rail[data-v="fig"] .bn-ttl { font-size: 16px; line-height: 24px; font-weight: 700; }
+  .bn-rail[data-v="fig"] .bn-cap { font-size: 12px; line-height: 20px; margin: 0; color: var(--tint-secondary); }
+  .bn-rail[data-v="fig"] .bn-art { flex: 0 0 88px; height: 88px; margin: 0 22px 0 0; align-self: center; }
+  .bn-rail[data-v="fig"] .bn-art .ill2d { display: none; }
+  .bn-rail[data-v="fig"] .bn-art .ill3d { display: block; object-fit: contain; }
+  .bn-rail[data-v="fig"] .bn-x, .gh-wrap[data-v="fig"] .gh-x { top: 4px; right: 4px; width: 32px; height: 32px; }
+  .bn-rail[data-v="fig"] .bn-x img, .gh-wrap[data-v="fig"] .gh-x img { width: 18px; height: 18px; filter: none; opacity: .55; }
+  /* Ghost product banner · DS 2026 (Figma 1697:126607) */
+  .gh-wrap[data-v="fig"] .gh { grid-template-columns: minmax(0, 1fr) 110px; grid-template-areas: "pill art" "ttl art" "cap art" "btn btn"; column-gap: 8px; padding: 16px;
+        background: linear-gradient(118deg, var(--g) 0%, rgba(255,255,255,.7) 100%), var(--surface-background);
+        box-shadow: 0 2px 6px rgba(43,45,51,.15), 0 1px 4px rgba(43,45,51,.15), 0 0 1px rgba(43,45,51,.2); }
+  .gh-wrap[data-v="fig"] .gh::after { border: 1px solid rgba(43,45,51,.2); }
+  .gh-wrap[data-v="fig"] .gh-pill { height: 24px; padding: 2px 8px; font-size: 14px; line-height: 20px; font-weight: 400; background: #FEE600; color: #2B2D33; }
+  .gh-wrap[data-v="fig"] .gh-ttl { margin-top: 6px; font-size: 18px; line-height: 28px; font-weight: 700; letter-spacing: 0; }
+  .gh-wrap[data-v="fig"] .gh-cap { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--tint-secondary); }
+  .gh-wrap[data-v="fig"] .gh-card { display: none; }
+  .gh-wrap[data-v="fig"] .gh-art3d { display: block; grid-area: art; width: 110px; height: 110px; object-fit: contain; align-self: center; margin-top: 14px; -webkit-user-drag: none; }
+  .gh-wrap[data-v="fig"] .gh[data-tilt] .gh-art3d { width: 96px; height: auto; margin: 22px 6px 0 8px; transform: rotate(-16deg); filter: drop-shadow(0 6px 8px rgba(43,45,51,.22)); }
+  .gh-wrap[data-v="fig"] .gh-btn { margin-top: 12px; height: 40px; line-height: 40px; border-radius: 12px; background: #2B2D33; color: #FFFFFF; font-size: 16px; }
+  .gh[data-tilt] .gh-card { transform: rotate(-12deg); width: 92px; }
+  /* Pill colour = Appearance of the banner: Neutral → yellow (Intent Accent), Surface Accent → black. "Auto" follows each banner in Figma */
+  :is(.bn-rail, .gh-wrap):not([data-v="dark"])[data-pill="k"] :is(.bn-pill, .gh-pill),
+  :is(.bn-rail, .gh-wrap):not([data-v="dark"])[data-pill="auto"] [data-acc] :is(.bn-pill, .gh-pill) { background: #2B2D33; color: #FFFFFF; }
+  :is(.bn-rail, .gh-wrap):not([data-v="dark"])[data-pill="y"] :is(.bn-pill, .gh-pill) { background: #FEE600; color: #2B2D33; }
+  html.theme-dark :is(.bn-rail, .gh-wrap)[data-v="fig"] :is(.bn, .gh) { background: linear-gradient(118deg, var(--gd) 0%, rgba(255,255,255,.04) 100%), var(--surface-baseline); }
+  html.theme-dark :is(.bn-rail, .gh-wrap)[data-v="fig"] :is(.bn, .gh)::after { border-color: rgba(255,255,255,.1); }
+  html.theme-dark :is(.bn-rail, .gh-wrap)[data-v="fig"] :is(.bn-x, .gh-x) img { filter: brightness(0) invert(1); opacity: .6; }
+  html.theme-dark :is(.bn-rail, .gh-wrap):not([data-v="dark"])[data-pill="k"] :is(.bn-pill, .gh-pill),
+  html.theme-dark :is(.bn-rail, .gh-wrap):not([data-v="dark"])[data-pill="auto"] [data-acc] :is(.bn-pill, .gh-pill) { background: #F9F9F9; color: #2B2D33; }
+  html.theme-dark .gh-wrap[data-v="fig"] .gh-btn { background: #F9F9F9; color: #2B2D33; }
+  .controls .pill-row .seg2 { width: 168px; }
+
+  /* ===== NAC (New Active Customer): empty history + «Завершіть налаштування» (Figma 896:56137, 878:149787) ===== */
+  .nac-only { display: none; }
+  .is-nac .nac-only { display: block; }
+  .is-nac .tx-widget, .is-nac #bnWrap { display: none; }
+  .tx-empty { display: flex; align-items: center; gap: 16px; padding: 16px; }
+  .tx-empty img { flex: none; }
+  .tx-empty span { font-size: 14px; line-height: 24px; color: var(--tint-secondary); }
+  .setup { padding: 16px 0 8px; }
+  .setup h3 { margin: 0; padding: 0 16px; font-size: 20px; line-height: 26px; font-weight: 700; color: var(--tint-primary); }
+  .setup h3 span { font-variant-numeric: tabular-nums; }
+  .setup p { margin: 4px 0 0; padding: 0 16px; font-size: 12px; line-height: 20px; color: var(--tint-secondary); }
+  .su-rail { display: flex; gap: 8px; padding: 12px 16px 8px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding: 0 16px; }
+  .su-rail::-webkit-scrollbar { display: none; }
+  .su-tile { position: relative; flex: none; width: 170px; height: 145px; padding: 8px; border-radius: 16px; background: var(--surface-baseline); box-shadow: var(--elevation-1);
+        display: flex; flex-direction: column; justify-content: space-between; text-align: left; scroll-snap-align: start; transition: transform .2s var(--ease); }
+  .su-tile:active { transform: scale(.97); }
+  .su-tile b { padding: 8px 8px 0; font-size: 14px; line-height: 18px; font-weight: 500; color: var(--tint-primary); }
+  .su-tile img { width: 154px; height: auto; -webkit-user-drag: none; transition: opacity .3s; }
+  .su-tile .ck { position: absolute; top: 10px; right: 10px; width: 22px; height: 22px; border-radius: 11px; background: #2DBE60; display: flex; align-items: center; justify-content: center;
+        transform: scale(0); transition: transform .35s var(--spring); }
+  .su-tile.done .ck { transform: scale(1); }
+  .su-tile.done img { opacity: .45; }
+  .su-tile.done b { color: var(--tint-tertiary); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .su-more { align-items: center; justify-content: center; gap: 8px; width: 120px; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--tint-action); }
+  .su-more i { width: 40px; height: 40px; border-radius: 20px; background: var(--surface-background); display: flex; align-items: center; justify-content: center; }
+  html.theme-dark .su-tile img { filter: brightness(.92); }
+
   /* Table cell (rates) */
   .trow { display: flex; align-items: center; min-height: 56px; }
   .trow .flag { width: 32px; height: 20px; margin: 0 16px; flex: none; object-fit: cover; }
@@ -883,7 +951,7 @@
   .controls .c-val { margin-top: -6px; font-size: 12px; color: var(--tint-tertiary); text-align: right; }
   .controls .c-link { align-self: flex-start; font-size: 13px; color: var(--tint-action); padding: 2px 0; }
   .controls .c-ttl small { font-weight: 400; color: var(--tint-tertiary); }
-  .bn-styles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+  .bn-styles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
   .bn-styles button { display: grid; justify-items: center; gap: 4px; padding: 6px 2px; border-radius: 10px; font-size: 11px; line-height: 13px; color: var(--tint-secondary); }
   .bn-styles button:hover { background: rgba(43,45,52,.05); }
   .bn-styles button.on { background: rgba(43,45,52,.08); box-shadow: inset 0 0 0 1.5px var(--tint-primary); color: var(--tint-primary); font-weight: 500; }
@@ -1117,9 +1185,25 @@
         <button class="w-btn">Всі операції</button>
       </div></div>
 
-      <div class="gh-wrap" id="ghostWrap" data-v="l1">
+      <section class="setup nac-only" id="setup" aria-label="Завершіть налаштування">
+        <h3>Завершіть налаштування <span id="suCount">(0/4)</span></h3>
+        <p>Виконайте кілька простих кроків, аби скористатися усіма можливостями MyRaif.</p>
+        <div class="su-rail" id="suRail">
+          <button class="su-tile" data-step="wallet"><b>Додайте картку в Apple&nbsp;Wallet</b><img src="assets/nac-wallet.png" alt=""><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg></span></button>
+          <button class="su-tile" data-step="topup"><b>Внесіть кошти на рахунок</b><img src="assets/nac-topup.png" alt=""><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg></span></button>
+          <button class="su-tile" data-step="first"><b>Зробіть першу операцію</b><img src="assets/nac-first.png" alt=""><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg></span></button>
+          <button class="su-tile" data-step="mobile"><b>Поповніть мобільний</b><img src="assets/nac-mobile.png" alt=""><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg></span></button>
+          <button class="su-tile su-more" data-step="more"><i><img src="assets/dt-go-right.svg" width="20" height="20" alt="" style="width:20px"></i>Показати більше</button>
+        </div>
+      </section>
+
+      <div class="widget nac-only"><div class="w-wrap">
+        <div class="tx-empty"><img src="assets/tx-empty.svg" width="44" height="44" alt=""><span>Тут будуть показані ваші нещодавні операції.</span></div>
+      </div></div>
+
+      <div class="gh-wrap" id="ghostWrap" data-v="fig" data-pill="auto">
         <div class="gh" id="ghost" role="button" tabindex="0">
-          <img class="gh-card" src="assets/ghost-card-100.png" alt="Кредитна картка «100 днів»">
+          <img class="gh-card" src="assets/ghost-card-100.png" alt="Кредитна картка «100 днів»"><img class="gh-art3d" src="assets/gh3d-card100.png" alt="" draggable="false">
           <span class="gh-pill">Схвалено для вас</span>
           <div class="gh-ttl">До 100 днів без відсотків</div>
           <div class="gh-cap">Ваш ліміт до 200&nbsp;000&nbsp;₴ уже схвалено</div>
@@ -1129,7 +1213,7 @@
       </div>
 
       <div class="bn-wrap" id="bnWrap">
-        <div class="bn-rail" id="bnRail" data-v="l1"></div>
+        <div class="bn-rail" id="bnRail" data-v="fig" data-pill="auto"></div>
         <div class="bn-dots" id="bnDots" aria-hidden="true"></div>
       </div>
 
@@ -1178,23 +1262,23 @@
       </div></div>
 
       <div class="widget"><div class="w-wrap dl">
-        <button class="dl-row"><span class="sq32"><img src="assets/dt-sq.svg" width="32" height="32" alt=""><img src="assets/dt-premium.svg" width="16" height="16" alt=""></span><span class="dm"><span class="dt"><b>Обслуговування пакету</b></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></span></button>
-        <button class="dl-row card-only"><span class="sq32"><img src="assets/dt-sq.svg" width="32" height="32" alt=""><img src="assets/dt-apple.svg" width="16" height="16" alt=""></span><span class="dm"><span class="dt"><b>Налаштувати Apple Pay</b><span>Картку не підключено</span></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></span></button>
-        <button class="dl-row card-only"><span class="sq32"><img src="assets/dt-sq.svg" width="32" height="32" alt=""><img src="assets/dt-locked.svg" width="16" height="16" alt=""></span><span class="dm"><span class="dt"><b>Заблокувати картку</b><span>Ви завжди зможете її розблокувати</span></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></span></button>
-        <button class="dl-row card-only"><span class="sq32"><img src="assets/dt-sq.svg" width="32" height="32" alt=""><img src="assets/dt-card-settings.svg" width="16" height="16" alt=""></span><span class="dm"><span class="dt"><b>Перевипустити картку</b></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></span></button>
-        <button class="dl-row card-only"><span class="sq32"><img src="assets/dt-sq.svg" width="32" height="32" alt=""><img src="assets/dt-card-pin.svg" width="16" height="16" alt=""></span><span class="dm"><span class="dt"><b>Налаштувати PIN</b></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></span></button>
-        <button class="dl-row only-credit"><span class="sq32"><img src="assets/dt-sq.svg" width="32" height="32" alt=""><img src="assets/dt-card-credit.svg" width="16" height="16" alt=""></span><span class="dm"><span class="dt"><b>Змінити кредитний ліміт</b><span id="credLimit">Поточний ліміт 50 000 ₴</span></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></span></button>
+        <button class="dl-row"><span class="sq32"><img src="assets/sv-sq-purple.svg" width="32" height="32" alt=""><img src="assets/dt-premium-w.svg" width="16" height="16" alt=""></span><span class="dm"><span class="dt"><b>Обслуговування пакету</b></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></span></button>
+        <button class="dl-row card-only"><span class="sq32"><img src="assets/sv-sq-grey.svg" width="32" height="32" alt=""><img src="assets/dt-apple-w.svg" width="16" height="16" alt=""></span><span class="dm"><span class="dt"><b>Налаштувати Apple Pay</b><span>Картку не підключено</span></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></span></button>
+        <button class="dl-row card-only"><span class="sq32"><img src="assets/sv-sq-red.svg" width="32" height="32" alt=""><img src="assets/dt-locked-w.svg" width="16" height="16" alt=""></span><span class="dm"><span class="dt"><b>Заблокувати картку</b><span>Ви завжди зможете її розблокувати</span></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></span></button>
+        <button class="dl-row card-only"><span class="sq32"><img src="assets/sv-sq-blue.svg" width="32" height="32" alt=""><img src="assets/dt-card-settings-w.svg" width="16" height="16" alt=""></span><span class="dm"><span class="dt"><b>Перевипустити картку</b></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></span></button>
+        <button class="dl-row card-only"><span class="sq32"><img src="assets/sv-sq-orange.svg" width="32" height="32" alt=""><img src="assets/dt-card-pin-w.svg" width="16" height="16" alt=""></span><span class="dm"><span class="dt"><b>Налаштувати PIN</b></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></span></button>
+        <button class="dl-row only-credit"><span class="sq32"><img src="assets/sv-sq-green.svg" width="32" height="32" alt=""><img src="assets/dt-card-credit-w.svg" width="16" height="16" alt=""></span><span class="dm"><span class="dt"><b>Змінити кредитний ліміт</b><span id="credLimit">Поточний ліміт 50 000 ₴</span></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></span></button>
       </div></div>
 
       <div class="widget"><div class="w-wrap dl">
-        <button class="dl-row"><span class="sq32"><img src="assets/dt-sq.svg" width="32" height="32" alt=""><img src="assets/dt-card-add.svg" width="16" height="16" alt=""></span><span class="dm"><span class="dt"><b>Додаткова картка до рахунку</b></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></span></button>
-        <button class="dl-row"><span class="sq32"><img src="assets/dt-sq.svg" width="32" height="32" alt=""><img src="assets/dt-suitcase.svg" width="16" height="16" alt=""></span><span class="dm"><span class="dt"><b>Заява на зарплату</b><span>Отримувати зарплату на цей рахунок</span></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></span></button>
+        <button class="dl-row"><span class="sq32"><img src="assets/sv-sq-blue.svg" width="32" height="32" alt=""><img src="assets/dt-card-add-w.svg" width="16" height="16" alt=""></span><span class="dm"><span class="dt"><b>Додаткова картка до рахунку</b></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></span></button>
+        <button class="dl-row"><span class="sq32"><img src="assets/sv-sq-brown.svg" width="32" height="32" alt=""><img src="assets/dt-suitcase-w.svg" width="16" height="16" alt=""></span><span class="dm"><span class="dt"><b>Заява на зарплату</b><span>Отримувати зарплату на цей рахунок</span></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></span></button>
       </div></div>
 
       <div class="widget"><div class="w-wrap dl">
-        <button class="dl-row card-only"><span class="sq32"><img src="assets/dt-sq.svg" width="32" height="32" alt=""><img src="assets/dt-office.svg" width="16" height="16" alt=""></span><span class="dm"><span class="dt"><b>Перекази за номером телефону</b><span>Картку не підключено</span></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></span></button>
-        <button class="dl-row"><span class="sq32"><img src="assets/dt-sq.svg" width="32" height="32" alt=""><img src="assets/dt-bell.svg" width="16" height="16" alt=""></span><span class="dm"><span class="dt"><b>SMS-інформування</b></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></span></button>
-        <button class="dl-row"><span class="sq32"><img src="assets/dt-sq.svg" width="32" height="32" alt=""><img src="assets/dt-mobile.svg" width="16" height="16" alt=""></span><span class="dm"><span class="dt"><b>Номер підтвердження оплат</b><span>+380 63 721 73 91</span></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></span></button>
+        <button class="dl-row card-only"><span class="sq32"><img src="assets/sv-sq-green.svg" width="32" height="32" alt=""><img src="assets/dt-office-w.svg" width="16" height="16" alt=""></span><span class="dm"><span class="dt"><b>Перекази за номером телефону</b><span>Картку не підключено</span></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></span></button>
+        <button class="dl-row"><span class="sq32"><img src="assets/sv-sq-orange.svg" width="32" height="32" alt=""><img src="assets/dt-bell-w.svg" width="16" height="16" alt=""></span><span class="dm"><span class="dt"><b>SMS-інформування</b></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></span></button>
+        <button class="dl-row"><span class="sq32"><img src="assets/sv-sq-purple.svg" width="32" height="32" alt=""><img src="assets/dt-mobile-w.svg" width="16" height="16" alt=""></span><span class="dm"><span class="dt"><b>Номер підтвердження оплат</b><span>+380 63 721 73 91</span></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></span></button>
       </div></div>
 
       <div class="widget"><div class="w-wrap dl">
@@ -1378,6 +1462,8 @@
 <div class="controls" aria-label="Налаштування прототипу">
   <div class="sw-row"><span class="c-ttl" style="margin:0">Платформа</span><div class="seg2" id="platSeg" style="width:140px"><button data-v="ios">iOS</button><button data-v="android">Android</button></div></div>
   <div class="sw-row"><span class="c-ttl" style="margin:0">Мова</span><div class="seg2" id="langSeg" style="width:140px"><button data-v="uk">UA</button><button data-v="en">EN</button></div></div>
+  <span class="c-ttl" style="margin:0">Клієнт <small>(особистий профіль)</small></span>
+  <div class="seg2" id="segSeg"><button data-v="std">Звичайний</button><button data-v="nac">NAC</button><button data-v="closed">Закрив рахунки</button></div>
   <div class="sw-row"><span class="c-ttl" style="margin:0">Тема</span><div class="seg2" id="themeSeg" style="width:140px"><button data-v="light">Світла</button><button data-v="dark">Темна</button></div></div>
   <label>Видима смуга <input id="peek" type="range" min="64" max="110" step="1" value="81"></label>
   <span class="c-ttl" style="margin:0">Прихований баланс (подвійний тап)</span>
@@ -1395,10 +1481,12 @@
   <button class="c-link" id="reaReset">Чат Реї: показати інтро знову</button>
   <div class="c-ttl">Банери на головній</div>
   <div class="bn-styles" data-target="home"></div>
+  <div class="sw-row pill-row"><span>Пілюля</span><div class="seg2" id="pillSeg"><button data-v="auto">Як у Figma</button><button data-v="y">Жовта</button><button data-v="k">Чорна</button></div></div>
+  <p class="bn-note" id="pillNote"></p>
   <div class="c-ttl">Банери в інших розділах <small>(Усі рахунки)</small></div>
   <div class="bn-colors" id="bnColors"></div>
   <div class="bn-styles" data-target="other"></div>
-  <div class="c-ttl">Гост-продукт <small>(«100 днів», останній слайд)</small></div>
+  <div class="c-ttl">Гост-продукт <small>(«100 днів»; колір — для кредитки)</small></div>
   <div class="bn-colors" id="ghColors"></div>
   <div class="bn-styles" data-target="ghost"></div>
   <p>Свайп або точки — гортати картки. Тап по картці — відкрити; у «Райфкарти» до рахунку є ще «Фішка». Аватар — профіль і перемикання на ФОП. «CVV» — перевернути. Утримуйте картку на головній або номер у деталях — скопіювати. Esc — назад.</p>
@@ -1476,7 +1564,9 @@
       // Ghost product: pre-approved "100 днів" credit card, not opened yet (blank darkened card, approved limit, open-card CTA)
       { key: 'ghost', ghost: true, skin: 'by light', img: 'card-100.png', shade: true, name: '100 днів', pan: ['4149', '4997', '2210', '5731'], date: '11/29', cvv: '000',
         bg: '#616368', label: 'Пільговий період до 100 днів', value: 200000,
-        title: 'Кредитна картка «100 днів»', iban: '' }
+        title: 'Кредитна картка «100 днів»', iban: '',
+        gh: { pill: 'Схвалено для вас', t: 'До 100 днів без відсотків', c: 'Ваш ліміт до 200&nbsp;000&nbsp;₴ уже схвалено', btn: 'Відкрити картку', art: 'ghost-card-100.png', art3d: 'gh3d-card100.png', alt: 'Кредитна картка «100 днів»', acc: true,
+          cta: 'Відкрити кредитну картку', flow: 'Оформлення кредитної картки «100 днів» — наступний крок', aaCap: 'Доступний кредитний ліміт', aaT: 'Відкрийте кредитну картку', aaS: '«100 днів» · пільговий період до 100 днів', mini: 'card-100.png', miniDim: true } }
     ],
     business: [
       { key: 'fop', kind: 'account', skin: 'acct light', img: 'card-fop-account.png', name: 'ФОП рахунок', mask: 'UA12 •••• •••• 33556',
@@ -1488,12 +1578,30 @@
         bg: '#076B99', label: 'Власні кошти', value: 48215.30,
         tx: { name: 'Uber', cat: 'Таксі', amount: '-486,00 ₴', bg: '#000000', mark: 'Uber', fg: '#FFFFFF', fs: 13 },
         title: 'UA35 **** 71904', iban: 'UA35 3808 0500 0000 0026 0094 7190 4' }
+    ],
+    // Prototype-only client segments (switch in the controls panel). They replace the personal profile's list.
+    // NAC — New Active Customer: only the yellow card, zero balance, empty history and the onboarding checklist
+    nac: [
+      { key: 'nraif', nac: true, skin: 'yellow', name: 'Райфкарта', pan: ['4149', '6093', '8823', '1047'], date: '12/31', cvv: '529',
+        bg: '#076B99', label: 'Власні кошти', value: 0,
+        title: 'UA44 **** 10473', iban: 'UA44 3808 0500 0000 0026 2044 1047 3' }
+    ],
+    // Client who closed all accounts: two ghost products — the yellow debit card and the pre-approved «100 днів»
+    closed: [
+      { key: 'gyel', ghost: true, skin: 'yellow', name: 'Райфкарта', pan: ['4149', '6093', '0000', '0000'], date: '12/31', cvv: '000',
+        bg: '#076B99', label: 'Власні кошти', value: 0, title: 'Райфкарта', iban: '',
+        gh: { pill: 'Безкоштовно', t: 'Відкрийте Райфкарту', c: 'Оформлення онлайн за кілька хвилин', btn: 'Відкрити картку', art: 'mini-raif-ua.png', art3d: 'mini-raif-ua.png', tilt: true, alt: 'Райфкарта', acc: true, g: '#D4DCFF', gd: '#282E7D',
+          cta: 'Відкрити картку', flow: 'Відкриття Райфкарти — наступний крок', aaCap: 'Власні кошти', aaT: 'Відкрийте Райфкарту', aaS: 'Дебетова картка · обслуговування 0 ₴', mini: 'mini-raif-ua.png' } },
+      { key: 'gcred', ghost: true, skin: 'by light', img: 'card-100.png', shade: true, name: '100 днів', pan: ['4149', '4997', '2210', '5731'], date: '11/29', cvv: '000',
+        bg: '#616368', label: 'Пільговий період до 100 днів', value: 200000, title: 'Кредитна картка «100 днів»', iban: '',
+        gh: { pill: 'Схвалено для вас', t: 'До 100 днів без відсотків', c: 'Ваш ліміт до 200&nbsp;000&nbsp;₴ уже схвалено', btn: 'Відкрити картку', art: 'ghost-card-100.png', art3d: 'gh3d-card100.png', alt: 'Кредитна картка «100 днів»', acc: true,
+          cta: 'Відкрити кредитну картку', flow: 'Оформлення кредитної картки «100 днів» — наступний крок', aaCap: 'Доступний кредитний ліміт', aaT: 'Відкрийте кредитну картку', aaS: '«100 днів» · пільговий період до 100 днів', mini: 'card-100.png', miniDim: true } }
     ]
   };
 
-  const state = { profile: 'personal', idx: 0, sub: 0, open: false, flipped: false, activated: {} };
+  const state = { profile: 'personal', seg: 'std', idx: 0, sub: 0, open: false, flipped: false, activated: {} };
   let cards = [], extraEl = null, toastTimer;
-  const list = () => PROFILES[state.profile];
+  const list = () => PROFILES[state.profile === 'personal' && state.seg !== 'std' ? state.seg : state.profile];
   const cur = () => list()[state.idx];
   const multi = () => state.open && !!cur().extra;
   const currentEl = () => (state.sub ? extraEl : cards[state.idx]);
@@ -1617,6 +1725,8 @@
     phone.classList.toggle('multi', multi());
     phone.classList.toggle('needs-activation', (!!c.activate && !state.activated[c.key]) || !!c.ghost);
     phone.classList.toggle('is-ghost', !!c.ghost);
+    phone.classList.toggle('is-nac', !!c.nac);
+    if (c.ghost) renderGhost(c);
     phone.classList.toggle('is-credit', !!c.credit);
     phone.classList.toggle('has-minpay', !!c.minPay);
     if (c.minPay) { document.getElementById('minPayText').textContent = 'Мінімальний платіж •'; document.getElementById('minPaySum').textContent = c.minPay; }
@@ -1665,7 +1775,7 @@
       document.getElementById('txAmount').textContent = c.tx.amount;
     }
     if (c.credit) document.getElementById('credLimit').textContent = 'Поточний ліміт ' + c.credit;
-    document.getElementById('activateText').textContent = c.ghost ? 'Відкрити кредитну картку' : 'Активувати картку';
+    document.getElementById('activateText').textContent = c.ghost ? (c.gh ? c.gh.cta : 'Відкрити картку') : 'Активувати картку';
     document.getElementById('balCur').textContent = c.cur || '₴';
     // Quick actions depend on the card: currency cards get transfer / exchange / all payments
     const qaSet = c.qa || 'uah';
@@ -1780,7 +1890,25 @@
         '<button><span class="qa-dark"><img src="assets/qa2-exch.svg" width="28" height="28" alt=""></span><span class="lbl">Обміняти<br>валюту</span></button>' +
         '<button><span class="qa-dark"><img src="assets/qa2-wallet.svg" width="28" height="28" alt=""></span><span class="lbl">Усі<br>платежі</span></button>'
   };
-  const ghostFlow = () => toast('Оформлення кредитної картки «100 днів» — наступний крок');
+  const ghostFlow = () => toast(cur().gh ? cur().gh.flow : 'Відкриття продукту — наступний крок');
+  // Ghost product banner content comes from the ghost item (c.gh); colours: own (c.gh.g) or the panel's ghost colour
+  function renderGhost(c) {
+    const g = c.gh, el = document.getElementById('ghost'), wrap = document.getElementById('ghostWrap');
+    if (!g || !el) return;
+    if (el.dataset.key !== c.key) {
+      el.dataset.key = c.key;
+      el.querySelector('.gh-card').src = 'assets/' + g.art; el.querySelector('.gh-card').alt = g.alt;
+      el.querySelector('.gh-art3d').src = 'assets/' + g.art3d; el.querySelector('.gh-art3d').alt = g.alt;
+      el.querySelector('.gh-pill').innerHTML = g.pill; el.querySelector('.gh-ttl').innerHTML = g.t;
+      el.querySelector('.gh-cap').innerHTML = g.c; el.querySelector('.gh-btn').innerHTML = g.btn;
+      el.toggleAttribute('data-acc', !!g.acc); el.toggleAttribute('data-tilt', !!g.tilt);
+    }
+    const own = g.g ? { g: g.g, gd: g.gd } : { g: el.dataset.pg || '#BDE4FF', gd: el.dataset.pgd || '#153E57' };
+    el.style.setProperty('--g', own.g); el.style.setProperty('--gd', own.gd);
+    const gone = (wrap.dataset.dismissed || '').split(',').includes(c.key);
+    wrap.style.height = gone ? '0px' : ''; wrap.style.opacity = gone ? '0' : '';
+  }
+
   function activate() {
     const c = cur();
     if (c.ghost) { ghostFlow(); return; }
@@ -2068,13 +2196,16 @@
   utRail.addEventListener('pointercancel', utEnd);
   // ---------- Offer banners carousel (same swipe mechanics as utilities) ----------
   const BANNERS = [
-    { pill: 'Підвищений кешбек', t: 'Відкрити ФОП-рахунок', c: 'Отримайте до 400 ₴ кешбеку', ill: 'bn-briefcase.svg',
+    { pill: 'Підвищений кешбек', t: 'Відкрити ФОП-рахунок', c: 'Отримайте до 400 ₴ кешбеку', ill: 'bn-briefcase.svg', art3d: 'bn3d-fop.png',
+      g: '#D4DCFF', gd: '#2E3366',   // Bg / Accent 4-Subtle
       k: { c3: '#464ED1', t1: '#D4DCFF', t2: '#F2F4FF', br: '#C6CEEF', glow: 'rgba(43,45,52,.25)', t1d: '#282E7D', t2d: '#303453' },
       bg: 'radial-gradient(110px 110px at 84% 55%, rgba(255,255,255,.20), transparent 70%), linear-gradient(74.4deg, #2D3F51 0%, #5D6B82 55%, #7E97B8 100%)' },
-    { pill: '0% до 100 днів', t: 'До 100 днів без %<br>з новою кредиткою', c: 'Оформіть онлайн за 5 хвилин', ill: 'bn-credit-cards.svg',
+    { pill: '0% до 100 днів', t: 'До 100 днів без % з новою кредиткою', c: 'Оформіть онлайн за 5 хвилин', ill: 'bn-credit-cards.svg', art3d: 'bn3d-credit.png',
+      g: '#FFD6A8', gd: '#5A3B1C',   // Bg / Warning-Subtle
       k: { c3: '#A42D6F', t1: '#FFCEE3', t2: '#FFF0F7', br: '#EEC1D5', glow: 'rgba(43,45,52,.25)', t1d: '#631842', t2d: '#452C3E' },
       bg: 'radial-gradient(110px 110px at 84% 55%, rgba(255,255,255,.18), transparent 70%), linear-gradient(74.4deg, #2E2A40 0%, #534E6B 55%, #8B84A8 100%)' },
-    { pill: 'Новинка', t: 'Депозит до 15% річних', c: 'Відкривається за хвилину', ill: 'bn-piggy.svg',
+    { pill: 'Новинка', t: 'Депозит до 15% річних', c: 'Відкривається за хвилину', ill: 'bn-piggy.svg', art3d: 'bn3d-safe.png', acc: true,
+      g: '#B2EED2', gd: '#234235',   // Bg / Accent 2-Subtle, Appearance: Surface Accent → black pill
       k: { c3: '#2C7257', t1: '#B2EED2', t2: '#E8FAF2', br: '#A7DFC5', glow: 'rgba(43,45,52,.25)', t1d: '#234235', t2d: '#2F3B3A' },
       bg: 'radial-gradient(110px 110px at 84% 55%, rgba(255,255,255,.18), transparent 70%), linear-gradient(74.4deg, #1E3D33 0%, #3E7F64 55%, #7DBFA2 100%)' }
   ];
@@ -2088,9 +2219,9 @@
   }
   function renderBanners() {
     bnRail.innerHTML = '<div class="bn-track">' + BANNERS.map((b, k) =>
-      '<div class="bn" data-k="' + k + '" style="--dark:' + b.bg + ';' + Object.entries(b.k).map(([n, v]) => '--' + n + ':' + v).join(';') + '"><div class="bn-t"><span class="bn-pill">' + b.pill + '</span>' +
+      '<div class="bn" data-k="' + k + '"' + (b.acc ? ' data-acc' : '') + ' style="--dark:' + b.bg + ';--g:' + b.g + ';--gd:' + b.gd + ';' + Object.entries(b.k).map(([n, v]) => '--' + n + ':' + v).join(';') + '"><div class="bn-t"><span class="bn-pill">' + b.pill + '</span>' +
       '<div class="bn-ttl">' + b.t + '</div><div class="bn-cap">' + b.c + '</div></div>' +
-      '<div class="bn-art"><img src="assets/' + b.ill + '" alt="" draggable="false"></div>' +
+      '<div class="bn-art"><img class="ill2d" src="assets/' + b.ill + '" alt="" draggable="false"><img class="ill3d" src="assets/' + b.art3d + '" alt="" draggable="false"></div>' +
       '<button class="bn-x" aria-label="Закрити пропозицію"><img src="assets/clear-ring.svg" width="16" height="16" alt=""></button></div>').join('') + '</div>';
     bn.n = BANNERS.length;
     document.getElementById('bnDots').innerHTML = bn.n > 1 ? BANNERS.map(() => '<i></i>').join('') : '';
@@ -2103,6 +2234,7 @@
     if (e.target.closest('.gh-x')) {
       ghostWrap.style.height = ghostWrap.offsetHeight + 'px'; ghostWrap.offsetHeight;
       ghostWrap.style.height = '0px'; ghostWrap.style.opacity = '0';
+      ghostWrap.dataset.dismissed = (ghostWrap.dataset.dismissed || '') + ',' + cur().key;
       toast('Пропозицію приховано');
       return;
     }
@@ -2400,8 +2532,8 @@
     return [acc].map((acc) => {
       if (acc.ghost) {
         return '<div class="aa-w aa-ghost"><div class="wr" data-ghost="1"><span class="aa-ribbon">Тільки для вас</span>' +
-          '<div class="aa-acc"><div class="tx">' + money(acc.value, '₴', true) + '<div class="cap">Доступний кредитний ліміт</div></div></div>' +
-          '<div class="sep"></div><div class="aa-card"><img class="mini" src="assets/card-100.png" alt="" style="filter:brightness(.55)"><span class="tx"><b>Відкрийте кредитну картку</b><span>«100 днів» · пільговий період до 100 днів</span></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></div></div></div>';
+          '<div class="aa-acc"><div class="tx">' + money(acc.value, '₴', true) + '<div class="cap">' + acc.gh.aaCap + '</div></div></div>' +
+          '<div class="sep"></div><div class="aa-card"><img class="mini" src="assets/' + acc.gh.mini + '" alt=""' + (acc.gh.miniDim ? ' style="filter:brightness(.55)"' : '') + '><span class="tx"><b>' + acc.gh.aaT + '</b><span>' + acc.gh.aaS + '</span></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></div></div></div>';
       }
       const isAcct = acc.kind === 'account';
       // Account caption keeps the account's product name even after its main card is swapped
@@ -2457,7 +2589,7 @@
     if (e.target.closest('[data-h]')) { toast('Рахунок приховано на головній — поверніть через ⋯'); return; }
     if (e.target.closest('[data-x]')) { toast('Рахунок без картки — наступний крок'); return; }
     if (e.target.closest('.aa-add')) { toast('Нова картка до рахунку — наступний крок'); return; }
-    if (e.target.closest('[data-ghost]')) { showAll(false); setTimeout(() => go(list().findIndex((x) => x.ghost)), 300); return; }
+    const gw = e.target.closest('[data-ghost]'); if (gw) { const gi = Array.from(aaListEl.querySelectorAll('[data-ghost]')).indexOf(gw); showAll(false); setTimeout(() => go(list().map((x, i) => x.ghost ? i : -1).filter((i) => i >= 0)[gi] || 0), 300); return; }
     const row = e.target.closest('[data-i]');
     if (row) { const i = +row.dataset.i; showAll(false); setTimeout(() => go(i), 300); }
   });
@@ -2628,6 +2760,7 @@
   const bnDark = (c) => 'radial-gradient(110px 110px at 84% 55%, rgba(255,255,255,.20), transparent 70%), linear-gradient(74.4deg, ' + c.d[0] + ' 0%, ' + c.d[1] + ' 55%, ' + c.d[2] + ' 100%)';
   // Mini previews of each style, drawn in the given colour
   const BN_STYLES = [
+    { v: 'fig', n: 'DS 2026', d: 'Figma · Offer banner', sw: (c) => '--br:rgba(43,45,51,.2);background:linear-gradient(118deg,' + c.k.t1 + ',#fff)' },
     { v: 'l1', n: 'L1', d: 'Світла пастель', sw: (c) => '--br:' + c.k.br + ';background:linear-gradient(74.4deg,' + c.k.t1 + ',' + c.k.t2 + ')' },
     { v: 'dark', n: 'Темний', d: 'Темний градієнт', sw: (c) => 'background:linear-gradient(74.4deg,' + c.d.join(',') + ')' }
   ];
@@ -2638,16 +2771,16 @@
   function setBannerColor(id) {
     const c = BN_COLORS.find((x) => x.id === id); if (!c) return;
     const el = aaBn.querySelector('.bn');
-    if (el) { el.style.setProperty('--dark', bnDark(c)); Object.entries(c.k).forEach(([n, v]) => el.style.setProperty('--' + n, v)); }
+    if (el) { el.style.setProperty('--dark', bnDark(c)); Object.entries(c.k).forEach(([n, v]) => el.style.setProperty('--' + n, v)); el.style.setProperty('--g', c.k.t1); el.style.setProperty('--gd', c.k.t1d); }
     document.querySelectorAll('#bnColors button').forEach((b) => b.classList.toggle('on', b.dataset.c === id));
     document.querySelector('#bnColors span').textContent = c.n;
     drawStyleButtons(document.querySelector('.bn-styles[data-target="other"]'), c);
     try { localStorage.setItem('rbua2-banner-color-other', id); } catch (e) {}
   }
   const BN_TARGETS = {
-    home:  { rails: () => [bnRail], key: 'rbua2-banner-style', param: 'banner', def: 'l1' },
+    home:  { rails: () => [bnRail], key: 'rbua2-banner-style-26', param: 'banner', def: 'fig' },
     other: { rails: () => [aaBn], key: 'rbua2-banner-style-other', param: 'banner2', def: 'l1' },
-    ghost: { rails: () => [ghostWrap], key: 'rbua2-ghost-style', param: 'ghost', def: 'l1' }
+    ghost: { rails: () => [ghostWrap], key: 'rbua2-ghost-style-26', param: 'ghost', def: 'fig' }
   };
   // Colour sets for the ghost product banner
   const GH_COLORS = [
@@ -2659,6 +2792,8 @@
     const el = document.getElementById('ghost');
     el.style.setProperty('--c1', c.d[0]); el.style.setProperty('--c2', c.d[1]);
     Object.entries(c.k).forEach(([n, v]) => el.style.setProperty('--' + n, v));
+    el.dataset.pg = c.k.t1; el.dataset.pgd = c.k.t1d;
+    if (cur().ghost) renderGhost(cur());
     document.querySelectorAll('#ghColors button').forEach((b) => b.classList.toggle('on', b.dataset.c === id));
     document.querySelector('#ghColors span').textContent = c.n;
     drawStyleButtons(document.querySelector('.bn-styles[data-target="ghost"]'), c);
@@ -2694,6 +2829,43 @@
     let v = bnQS.get(c.param);
     if (!v) { try { v = localStorage.getItem(c.key); } catch (e) {} }
     setBannerStyle(t, BN_STYLES.some((x) => x.v === v) ? v : c.def);
+  });
+
+  // Pill colour (= banner Appearance): auto (as in Figma), Neutral → yellow, Surface Accent → black. ?pill=auto|y|k
+  const PILL_NOTE = { auto: 'Neutral → жовта, Surface Accent → чорна (депозит, гост)', y: 'Appearance: Neutral — Intent Accent', k: 'Appearance: Surface Accent — усі банери' };
+  function setPill(v) {
+    [bnRail, aaBn, ghostWrap].forEach((r) => { r.dataset.pill = v; });
+    document.querySelectorAll('#pillSeg button').forEach((b) => b.classList.toggle('on', b.dataset.v === v));
+    document.getElementById('pillNote').textContent = PILL_NOTE[v];
+    try { localStorage.setItem('rbua2-pill', v); } catch (e) {}
+  }
+  document.querySelectorAll('#pillSeg button').forEach((b) => b.addEventListener('click', () => setPill(b.dataset.v)));
+  let pillV = bnQS.get('pill');
+  if (!pillV) { try { pillV = localStorage.getItem('rbua2-pill'); } catch (e) {} }
+  setPill(PILL_NOTE[pillV] ? pillV : 'auto');
+  // Client segment of the personal profile: regular / NAC / closed all accounts. ?seg=std|nac|closed
+  function setSeg(v, silent) {
+    state.seg = v;
+    document.querySelectorAll('#segSeg button').forEach((b) => b.classList.toggle('on', b.dataset.v === v));
+    try { localStorage.setItem('rbua2-seg', v); } catch (e) {}
+    const q = new URLSearchParams(location.search);
+    if (v === 'std') q.delete('seg'); else q.set('seg', v);
+    const qs = q.toString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+    switchProfile('personal');
+    if (!silent) toast(v === 'nac' ? 'Новий клієнт (NAC)' : v === 'closed' ? 'Клієнт закрив усі рахунки' : 'Звичайний клієнт');
+  }
+  document.querySelectorAll('#segSeg button').forEach((b) => b.addEventListener('click', () => { if (b.dataset.v !== state.seg || state.profile !== 'personal') setSeg(b.dataset.v); }));
+  let segV = bnQS.get('seg');
+  if (!segV) { try { segV = localStorage.getItem('rbua2-seg'); } catch (e) {} }
+  if (segV === 'nac' || segV === 'closed') setSeg(segV, true); else document.querySelector('#segSeg button[data-v="std"]').classList.add('on');
+  // NAC onboarding checklist: tap a step to mark it done (prototype), counter (n/4)
+  document.getElementById('suRail').addEventListener('click', (e) => {
+    const t = e.target.closest('.su-tile'); if (!t) return;
+    if (t.dataset.step === 'more') { toast('Усі кроки налаштування — наступний крок прототипу'); return; }
+    t.classList.toggle('done');
+    const n = document.querySelectorAll('#suRail .su-tile.done').length;
+    document.getElementById('suCount').textContent = '(' + n + '/4)';
+    if (t.classList.contains('done')) toast(n === 4 ? 'Налаштування завершено' : 'Крок виконано');
   });
 
   // Live status-bar clock (iOS format H:MM, no leading zero), updates on the minute
