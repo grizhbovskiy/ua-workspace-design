@@ -765,19 +765,22 @@
   .setup p { margin: 4px 0 0; padding: 0 16px; font-size: 12px; line-height: 20px; color: var(--tint-secondary); }
   .su-rail { display: flex; gap: 8px; padding: 12px 16px 8px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding: 0 16px; }
   .su-rail::-webkit-scrollbar { display: none; }
-  .su-tile { position: relative; flex: none; width: 170px; height: 145px; padding: 8px; border-radius: 16px; background: var(--surface-baseline); box-shadow: var(--elevation-1);
-        display: flex; flex-direction: column; justify-content: space-between; text-align: left; scroll-snap-align: start; transition: transform .2s var(--ease); }
-  .su-tile:active { transform: scale(.97); }
-  .su-tile b { padding: 8px 8px 0; font-size: 14px; line-height: 18px; font-weight: 500; color: var(--tint-primary); }
-  .su-tile img { width: 154px; height: auto; -webkit-user-drag: none; transition: opacity .3s; }
-  .su-tile .ck { position: absolute; top: 10px; right: 10px; width: 22px; height: 22px; border-radius: 11px; background: #2DBE60; display: flex; align-items: center; justify-content: center;
-        transform: scale(0); transition: transform .35s var(--spring); }
-  .su-tile.done .ck { transform: scale(1); }
-  .su-tile.done img { opacity: .45; }
-  .su-tile.done b { color: var(--tint-tertiary); text-decoration: line-through; text-decoration-thickness: 1px; }
-  .su-more { align-items: center; justify-content: center; gap: 8px; width: 120px; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--tint-action); }
-  .su-more i { width: 40px; height: 40px; border-radius: 20px; background: var(--surface-background); display: flex; align-items: center; justify-content: center; }
-  html.theme-dark .su-tile img { filter: brightness(.92); }
+  /* Setup tiles are informational (not tappable): title top-left, animated 3D art bottom-right */
+  .su-rail { cursor: grab; -webkit-user-select: none; user-select: none; }
+  .su-rail.drag { cursor: grabbing; scroll-snap-type: none; }
+  .su-tile { position: relative; flex: none; width: 170px; height: 145px; border-radius: 16px; background: var(--surface-baseline); box-shadow: var(--elevation-1);
+        overflow: hidden; text-align: left; scroll-snap-align: start; }
+  .su-tile b { position: absolute; left: 16px; top: 16px; right: 16px; font-size: 14px; line-height: 18px; font-weight: 500; color: var(--tint-primary); }
+  .su-tile .su-art { position: absolute; right: 2px; bottom: 0; width: 96px; height: 96px; }
+  /* «Показати більше»: yellow arrow button, label and caption, centred */
+  .su-more { width: 136px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; cursor: pointer;
+        background: linear-gradient(160deg, var(--surface-baseline) 0%, color-mix(in srgb, var(--surface-accent) 14%, var(--surface-baseline)) 100%); transition: transform .2s var(--ease); }
+  .su-more:active { transform: scale(.97); }
+  .su-more b { position: static; margin-top: 8px; font-size: 14px; line-height: 18px; }
+  .su-more-c { font-size: 12px; line-height: 16px; color: var(--tint-secondary); padding: 0 12px; }
+  .su-more-ic { width: 48px; height: 48px; border-radius: 24px; background: var(--surface-accent); display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 4px 10px -4px rgba(43,45,51,.35); transition: transform .3s var(--spring); }
+  .su-more:hover .su-more-ic { transform: translateX(3px); }
 
   /* Table cell (rates) */
   .trow { display: flex; align-items: center; min-height: 56px; }
@@ -1214,11 +1217,11 @@
         <h3>Завершіть налаштування <span id="suCount">(0/4)</span></h3>
         <p>Виконайте кілька простих кроків, аби скористатися усіма можливостями MyRaif.</p>
         <div class="su-rail" id="suRail">
-          <button class="su-tile" data-step="wallet"><b>Додайте картку в Apple&nbsp;Wallet</b><img src="assets/nac-wallet.png" alt=""><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg></span></button>
-          <button class="su-tile" data-step="topup"><b>Внесіть кошти на рахунок</b><img src="assets/nac-topup.png" alt=""><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg></span></button>
-          <button class="su-tile" data-step="first"><b>Зробіть першу операцію</b><img src="assets/nac-first.png" alt=""><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg></span></button>
-          <button class="su-tile" data-step="mobile"><b>Поповніть мобільний</b><img src="assets/nac-mobile.png" alt=""><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg></span></button>
-          <button class="su-tile su-more" data-step="more"><i><img src="assets/dt-go-right.svg" width="20" height="20" alt="" style="width:20px"></i>Показати більше</button>
+          <div class="su-tile" data-art="nac3d-wallet.png"><b>Додайте картку в Apple&nbsp;Wallet</b></div>
+          <div class="su-tile" data-art="nac3d-topup.png"><b>Внесіть кошти на рахунок</b></div>
+          <div class="su-tile" data-art="nac3d-first.png"><b>Зробіть першу операцію</b></div>
+          <div class="su-tile" data-art="nac3d-mobile.png"><b>Поповніть мобільний</b></div>
+          <button class="su-tile su-more" data-step="more"><span class="su-more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2D33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><b>Показати більше</b><span class="su-more-c">Усі кроки налаштування</span></button>
         </div>
       </section>
 
@@ -1611,8 +1614,8 @@
     closed: [
       { key: 'gyel', ghost: true, skin: 'yellow', shade: true, name: 'Райфкарта', pan: ['4149', '6093', '0000', '0000'], date: '12/31', cvv: '000',
         bg: '#076B99', label: 'Власні кошти', value: 0, title: 'Райфкарта', iban: '',
-        gh: { pill: 'Безкоштовно', t: 'Відкрийте Райфкарту', c: 'Оформлення онлайн за кілька хвилин', btn: 'Відкрити картку', art: 'mini-raif-ua.png', art3d: 'mini-raif-ua.png', tilt: true, alt: 'Райфкарта', acc: true, g: '#D4DCFF', gd: '#282E7D',
-          cta: 'Відкрити картку', flow: 'Відкриття Райфкарти — наступний крок', aaCap: 'Власні кошти', aaT: 'Відкрийте Райфкарту', aaS: 'Дебетова картка · обслуговування 0 ₴', mini: 'mini-raif-ua.png' } },
+        gh: { pill: 'Безкоштовно', t: 'Відкрийте Райфкарту', c: 'Оформлення онлайн за кілька хвилин', btn: 'Відкрити картку', art: 'gh3d-raif.png', art3d: 'gh3d-raif.png', alt: 'Райфкарта', acc: true, g: '#D4DCFF', gd: '#282E7D',
+          cta: 'Відкрити картку', flow: 'Відкриття Райфкарти — наступний крок', aaCap: 'Власні кошти', aaT: 'Відкрийте Райфкарту', aaS: 'Дебетова картка · обслуговування 0 ₴', mini: 'mini-raif-ua.png', miniDim: true } },
       { key: 'gcred', ghost: true, skin: 'by light', img: 'card-100.png', shade: true, name: '100 днів', pan: ['4149', '4997', '2210', '5731'], date: '11/29', cvv: '000',
         bg: '#616368', label: 'Пільговий період до 100 днів', value: 200000, title: 'Кредитна картка «100 днів»', iban: '',
         gh: { pill: 'Схвалено для вас', t: 'До 100 днів без відсотків', c: 'Ваш ліміт до 200&nbsp;000&nbsp;₴ уже схвалено', btn: 'Відкрити картку', art: 'ghost-card-100.png', art3d: 'gh3d-card100.png', alt: 'Кредитна картка «100 днів»', acc: true,
@@ -1634,9 +1637,8 @@
   function decor(c) {
     const sk = c.skin.split(' ')[0];
     let h = '';
-    if (c.img) h += '<img class="bgimg" src="assets/' + c.img + '" alt="">';
+    if (c.img || sk === 'yellow') h += '<img class="bgimg" src="assets/' + (c.img || 'card-raif-yellow.png') + '" alt="">';
     if (c.shade) h += '<div class="shade"></div>';
-    if (sk === 'yellow') h += '<img class="graphic" src="assets/card-graphic.svg" width="196" height="233" alt="">';
     return h;
   }
   function cardHTML(c) {
@@ -2217,8 +2219,9 @@
   utRail.addEventListener('pointercancel', utEnd);
 
   // Animated 3D art (DS 2026 banners): base image + separate splash strokes (bounce) + safe coin (hops into the slot)
-  var ANI = {"fop": {"base": "ani-fop-base.png", "ar": 1.0, "l": [["ani-fop-d1.png", 61.36, 9.47, 9.47, "0% 100%", "d"], ["ani-fop-d2.png", 66.67, 13.64, 13.26, "0% 100%", "d"], ["ani-fop-d3.png", 70.08, 22.35, 12.88, "0% 100%", "d"], ["ani-fop-d4.png", 79.17, 51.14, 8.33, "0% 0%", "d"], ["ani-fop-d5.png", 82.58, 56.44, 10.61, "0% 0%", "d"]]}, "credit": {"base": "ani-credit-base.png", "ar": 1.0, "l": [["ani-credit-d1.png", 68.94, 12.88, 10.98, "0% 100%", "d"], ["ani-credit-d2.png", 74.24, 17.8, 14.39, "0% 100%", "d"], ["ani-credit-d3.png", 77.65, 27.65, 13.26, "0% 100%", "d"]]}, "safe": {"base": "ani-safe-base.png", "ar": 1.0954, "l": [["ani-safe-d1.png", 60.61, 7.47, 12.12, "0% 100%", "d"], ["ani-safe-d2.png", 64.77, 14.52, 15.15, "0% 100%", "d"], ["ani-safe-d3.png", 67.05, 25.31, 14.77, "0% 100%", "d"], ["ani-safe-coin.png", 38.64, 14.11, 25.0, "50% 100%", "coin", "0 0, 100% 0, 100% 86.6%, 0 99.8%"]]}, "card100": {"base": "ani-card100-base.png", "ar": 1.0, "l": [["ani-card100-d1.png", 71.59, 8.33, 13.26, "0% 100%", "d"], ["ani-card100-d2.png", 77.65, 15.53, 17.05, "0% 100%", "d"], ["ani-card100-d3.png", 81.06, 27.27, 16.29, "0% 100%", "d"]]}};
-  var ANI_OF = { 'bn3d-fop.png': 'fop', 'bn3d-credit.png': 'credit', 'bn3d-safe.png': 'safe', 'gh3d-card100.png': 'card100' };
+  var ANI = {"fop": {"base": "ani-fop-base.png", "ar": 1.0, "l": [["ani-fop-d1.png", 61.36, 9.47, 9.47, "0% 100%", "d"], ["ani-fop-d2.png", 66.67, 13.64, 13.26, "0% 100%", "d"], ["ani-fop-d3.png", 70.08, 22.35, 12.88, "0% 100%", "d"], ["ani-fop-d4.png", 79.17, 51.14, 8.33, "0% 0%", "d"], ["ani-fop-d5.png", 82.58, 56.44, 10.61, "0% 0%", "d"]]}, "credit": {"base": "ani-credit-base.png", "ar": 1.0, "l": [["ani-credit-d1.png", 68.94, 12.88, 10.98, "0% 100%", "d"], ["ani-credit-d2.png", 74.24, 17.8, 14.39, "0% 100%", "d"], ["ani-credit-d3.png", 77.65, 27.65, 13.26, "0% 100%", "d"]]}, "safe": {"base": "ani-safe-base.png", "ar": 1.0954, "l": [["ani-safe-d1.png", 60.61, 7.47, 12.12, "0% 100%", "d"], ["ani-safe-d2.png", 64.77, 14.52, 15.15, "0% 100%", "d"], ["ani-safe-d3.png", 67.05, 25.31, 14.77, "0% 100%", "d"], ["ani-safe-coin.png", 38.64, 14.11, 25.0, "50% 100%", "coin", "0 0, 100% 0, 100% 86.6%, 0 99.8%"]]}, "card100": {"base": "ani-card100-base.png", "ar": 1.0, "l": [["ani-card100-d1.png", 71.59, 8.33, 13.26, "0% 100%", "d"], ["ani-card100-d2.png", 77.65, 15.53, 17.05, "0% 100%", "d"], ["ani-card100-d3.png", 81.06, 27.27, 16.29, "0% 100%", "d"]]}, "nwallet": {"base": "ani-nwallet-base.png", "ar": 1.0, "l": [["ani-nwallet-d1.png", 58.33, 5.68, 11.36, "0% 100%", "d"], ["ani-nwallet-d2.png", 63.64, 13.26, 15.15, "0% 100%", "d"], ["ani-nwallet-d3.png", 65.53, 26.52, 13.26, "0% 100%", "d"]]}, "ntopup": {"base": "ani-ntopup-base.png", "ar": 1.0, "l": [["ani-ntopup-d1.png", 58.71, 5.68, 10.61, "0% 100%", "d"], ["ani-ntopup-d2.png", 63.64, 12.5, 14.02, "0% 100%", "d"], ["ani-ntopup-d3.png", 65.91, 24.24, 12.5, "0% 100%", "d"]]}, "nfirst": {"base": "ani-nfirst-base.png", "ar": 1.0, "l": [["ani-nfirst-d1.png", 54.92, 5.68, 11.36, "0% 100%", "d"], ["ani-nfirst-d2.png", 60.23, 13.26, 15.15, "0% 100%", "d"], ["ani-nfirst-d3.png", 62.12, 26.89, 13.64, "0% 100%", "d"]]}, "nmobile": {"base": "ani-nmobile-base.png", "ar": 1.0, "l": [["ani-nmobile-d1.png", 64.39, 6.44, 12.5, "0% 100%", "d"], ["ani-nmobile-d2.png", 69.32, 15.91, 17.42, "0% 100%", "d"], ["ani-nmobile-d3.png", 71.59, 30.68, 14.39, "0% 100%", "d"]]}, "raif": {"base": "ani-raif-base.png", "ar": 1.0, "l": [["ani-raif-d1.png", 66.29, 11.36, 14.02, "0% 100%", "d"], ["ani-raif-d2.png", 71.59, 19.32, 17.05, "0% 100%", "d"], ["ani-raif-d3.png", 73.48, 31.06, 16.29, "0% 100%", "d"]]}};
+  var ANI_OF = { 'bn3d-fop.png': 'fop', 'bn3d-credit.png': 'credit', 'bn3d-safe.png': 'safe', 'gh3d-card100.png': 'card100', 'gh3d-raif.png': 'raif',
+    'nac3d-wallet.png': 'nwallet', 'nac3d-topup.png': 'ntopup', 'nac3d-first.png': 'nfirst', 'nac3d-mobile.png': 'nmobile' };
   function aniHTML(file, cls) {
     const a = ANI && ANI_OF && ANI[ANI_OF[file]];
     if (!a) return '<img class="' + cls + '" src="assets/' + file + '" alt="" draggable="false">';
@@ -2228,6 +2231,7 @@
         ? '<span class="a-clip" style="left:' + l[1] + '%;top:' + l[2] + '%;width:' + l[3] + '%;clip-path:polygon(' + l[6] + ')"><img class="a-' + l[5] + '" src="assets/' + l[0] + '" alt="" draggable="false"></span>'
         : '<img class="a-' + l[5] + '" src="assets/' + l[0] + '" alt="" draggable="false" style="left:' + l[1] + '%;top:' + l[2] + '%;width:' + l[3] + '%;transform-origin:' + l[4] + ';animation-delay:' + (l[5] === 'd' ? (d++) * 0.07 : 0) + 's">').join('') + '</span>';
   }
+  document.querySelectorAll('.su-tile[data-art]').forEach((t) => t.insertAdjacentHTML('beforeend', aniHTML(t.dataset.art, 'su-art')));
   // ---------- Offer banners carousel (same swipe mechanics as utilities) ----------
   const BANNERS = [
     { pill: 'Підвищений кешбек', t: 'Відкрити ФОП-рахунок', c: 'Отримайте до 400 ₴ кешбеку', ill: 'bn-briefcase.svg', art3d: 'bn3d-fop.png',
@@ -2892,15 +2896,33 @@
   let segV = bnQS.get('seg');
   if (!segV) { try { segV = localStorage.getItem('rbua2-seg'); } catch (e) {} }
   if (segV === 'nac' || segV === 'closed') setSeg(segV, true); else document.querySelector('#segSeg button[data-v="std"]').classList.add('on');
-  // NAC onboarding checklist: tap a step to mark it done (prototype), counter (n/4)
-  document.getElementById('suRail').addEventListener('click', (e) => {
-    const t = e.target.closest('.su-tile'); if (!t) return;
-    if (t.dataset.step === 'more') { toast('Усі кроки налаштування — наступний крок прототипу'); return; }
-    t.classList.toggle('done');
-    const n = document.querySelectorAll('#suRail .su-tile.done').length;
-    document.getElementById('suCount').textContent = '(' + n + '/4)';
-    if (t.classList.contains('done')) toast(n === 4 ? 'Налаштування завершено' : 'Крок виконано');
+  // NAC setup rail: native scroll on touch; with a mouse — drag to scroll, then snap to the nearest tile
+  const suRail = document.getElementById('suRail');
+  let suDrag = null, suMoved = false;
+  suRail.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button > 0) return; suDrag = { x: e.clientX, left: suRail.scrollLeft }; suMoved = false; });
+  suRail.addEventListener('pointermove', (e) => {
+    if (!suDrag) return;
+    const dx = e.clientX - suDrag.x;
+    if (!suMoved && Math.abs(dx) < 4) return;
+    if (!suMoved) { suMoved = true; suRail.classList.add('drag'); suRail.setPointerCapture(e.pointerId); }
+    suRail.scrollLeft = suDrag.left - dx;
   });
+  const suEnd = () => {
+    if (!suDrag) return;
+    suDrag = null;
+    if (!suMoved) return;
+    const tiles = Array.from(suRail.children), pad = 16;
+    const near = tiles.reduce((b, t) => (Math.abs(t.offsetLeft - pad - suRail.scrollLeft) < Math.abs(b.offsetLeft - pad - suRail.scrollLeft) ? t : b), tiles[0]);
+    suRail.scrollTo({ left: near.offsetLeft - pad, behavior: 'smooth' });
+    setTimeout(() => suRail.classList.remove('drag'), 350);
+  };
+  suRail.addEventListener('pointerup', suEnd);
+  suRail.addEventListener('pointercancel', suEnd);
+  suRail.addEventListener('click', (e) => {
+    if (suMoved) { suMoved = false; return; }
+    if (e.target.closest('.su-more')) toast('Усі кроки налаштування — наступний крок прототипу');
+  });
+  suRail.addEventListener('dragstart', (e) => e.preventDefault());
 
   // Live status-bar clock (iOS format H:MM, no leading zero), updates on the minute
   const tickClock = () => {

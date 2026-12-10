@@ -712,3 +712,11 @@ These only change the personal profile. ФОП is unchanged.
   - **Safe:** the top coin is a separate layer clipped at the slot line. It drops into the slot and pops back out. The slot behind it was rebuilt (`ani-safe-base.png`).
   - **Reduced motion:** with `prefers-reduced-motion` the art stays still.
 - **EUR Райфкарта background:** DS / RBI / Color / Secondary / Solid / Navy Blue / 45 (3-Strong). The value `#3C3DC1` was sampled from the token swatch; replace it with the exact hex if it differs.
+
+### Follow-up (review 2)
+- **NAC «Завершіть налаштування»:**
+  - **Carousel:** works with touch (native scroll with snap) and with a mouse (drag, then snap to the nearest tile).
+  - **Tiles:** informational only, not tappable. Title top-left, new 3D illustration (96 px) bottom-right: Apple Wallet, внесіть кошти, перша операція, поповніть мобільний. The splash strokes bounce, like on the banners.
+  - **«Показати більше»:** a tile with a yellow 48 px arrow button, the label and the caption «Усі кроки налаштування». It is the only tappable tile.
+- **Yellow card face:** one raster `card-raif-yellow.png`, from the supplied PNG, replaces the CSS yellow plus `card-graphic.svg` everywhere: home, details, currency cards and the ghost card. The ghost dimming now covers the whole face evenly. `mini-raif-ua.png` was regenerated from the same art.
+- **Райфкарта ghost banner:** the new 3D card illustration (`gh3d-raif.png`) with bouncing strokes.

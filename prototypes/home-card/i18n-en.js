@@ -129,7 +129,7 @@
     'Завершіть налаштування': 'Finish setting up', 'Виконайте кілька простих кроків, аби скористатися усіма можливостями MyRaif.': 'Complete a few simple steps to use everything MyRaif offers.',
     'Додайте картку в Apple\u00a0Wallet': 'Add your card to Apple Wallet', 'Додайте картку в Apple Wallet': 'Add your card to Apple Wallet',
     'Внесіть кошти на рахунок': 'Add money to your account', 'Зробіть першу операцію': 'Make your first transaction', 'Поповніть мобільний': 'Top up your mobile',
-    'Показати більше': 'Show more', 'Тут будуть показані ваші нещодавні операції.': 'Your recent transactions will appear here.',
+    'Показати більше': 'Show more', 'Усі кроки налаштування': 'All setup steps', 'Тут будуть показані ваші нещодавні операції.': 'Your recent transactions will appear here.',
     'Крок виконано': 'Step done', 'Налаштування завершено': 'Setup complete', 'Усі кроки налаштування — наступний крок прототипу': 'All setup steps — next prototype step',
     'Клієнт': 'Client', '(особистий профіль)': '(personal profile)', 'Звичайний': 'Regular', 'Закрив рахунки': 'Closed accounts',
     'Новий клієнт (NAC)': 'New client (NAC)', 'Клієнт закрив усі рахунки': 'Client closed all accounts', 'Звичайний клієнт': 'Regular client',
