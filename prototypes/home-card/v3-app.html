@@ -750,6 +750,37 @@
   .ani .a-clip img { position: static; width: 100%; }
   /* Safe: the coin drops into the slot and pops back out (clipped at the slot line, so it never shows a cut edge) */
   @keyframes ani-coin { 0%, 40%, 100% { transform: none; } 52% { transform: translateY(62%); } 60% { transform: translateY(70%); } 70% { transform: none; } 77% { transform: translateY(10%); } 84% { transform: none; } }
+  /* Each illustration has its own motion (base + strokes), so neighbours never move in sync:
+     fop / card100 — hop + splash · credit — rocking + strokes drawing out · safe — coin into the slot
+     nwallet — wiggle + strokes blinking in turn · ntopup — heartbeat pulse + strokes radiating out
+     nfirst — pendulum swing + strokes waving · nmobile — phone-ring buzz + strokes flashing
+     raif — slow levitation + strokes twinkling */
+  .ani-credit .a-base { transform-origin: 50% 85%; animation: ani-rock 3.6s ease-in-out infinite; }
+  .ani-credit .a-d { animation: ani-draw 3.6s cubic-bezier(.2,1.4,.4,1) infinite; }
+  .ani-card100 .a-base { animation-duration: 3s; }
+  .ani-card100 .a-d { animation-duration: 3s; }
+  .ani-nwallet .a-base { transform-origin: 50% 90%; animation: ani-wiggle 3.4s ease-in-out infinite; }
+  .ani-nwallet .a-d { animation: ani-blink 3.4s steps(1, end) infinite; }
+  .ani-ntopup .a-base { transform-origin: 50% 60%; animation: ani-pulse 2.8s ease-in-out infinite; }
+  .ani-ntopup .a-d { animation: ani-radiate 2.8s ease-out infinite; }
+  .ani-nfirst .a-base { transform-origin: 50% 8%; animation: ani-swing 4s ease-in-out infinite; }
+  .ani-nfirst .a-d { animation: ani-wave 4s ease-in-out infinite; }
+  .ani-nmobile .a-base { transform-origin: 50% 70%; animation: ani-buzz 3s linear infinite; }
+  .ani-nmobile .a-d { animation: ani-ring 3s ease-out infinite; }
+  .ani-raif .a-base { animation: ani-float 4.4s ease-in-out infinite; }
+  .ani-raif .a-d { animation: ani-twinkle 2.4s ease-in-out infinite; }
+  @keyframes ani-rock { 0%, 100% { transform: rotate(-3deg) translateX(-2%); } 50% { transform: rotate(3deg) translateX(2%); } }
+  @keyframes ani-draw { 0%, 50%, 100% { transform: scale(1); opacity: 1; } 56% { transform: scale(0, .4); opacity: 0; } 72% { transform: scale(1.15, 1); opacity: 1; } 82% { transform: scale(1); } }
+  @keyframes ani-wiggle { 0%, 55%, 100% { transform: none; } 62% { transform: rotate(-7deg); } 70% { transform: rotate(6deg); } 78% { transform: rotate(-3deg); } 86% { transform: rotate(1.5deg); } 92% { transform: none; } }
+  @keyframes ani-blink { 0%, 52% { opacity: 1; } 56% { opacity: 0; } 66% { opacity: 1; } 72% { opacity: 0; } 80%, 100% { opacity: 1; } }
+  @keyframes ani-pulse { 0%, 44%, 100% { transform: scale(1); } 52% { transform: scale(1.07); } 58% { transform: scale(.98); } 66% { transform: scale(1.05); } 76% { transform: scale(1); } }
+  @keyframes ani-radiate { 0%, 44% { transform: translate(0, 0); opacity: 1; } 52% { transform: translate(-30%, 30%) scale(.6); opacity: 0; } 54% { transform: translate(-30%, 30%) scale(.6); opacity: 0; } 70% { transform: translate(12%, -12%) scale(1.1); opacity: 1; } 84%, 100% { transform: translate(0, 0) scale(1); opacity: 1; } }
+  @keyframes ani-swing { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(5deg); } 45% { transform: rotate(-4deg); } 65% { transform: rotate(2deg); } 82% { transform: rotate(-.8deg); } }
+  @keyframes ani-wave { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-18deg); } 50% { transform: rotate(10deg); } 72% { transform: rotate(-5deg); } }
+  @keyframes ani-buzz { 0%, 56%, 100% { transform: none; } 58%, 62%, 66%, 70%, 74% { transform: rotate(-4deg) translateX(-1%); } 60%, 64%, 68%, 72%, 76% { transform: rotate(4deg) translateX(1%); } 78% { transform: none; } }
+  @keyframes ani-ring { 0%, 56% { transform: scale(1); opacity: 1; } 60% { transform: scale(1.3); opacity: 1; } 64% { transform: scale(.7); opacity: .4; } 68% { transform: scale(1.3); opacity: 1; } 72% { transform: scale(.7); opacity: .4; } 78%, 100% { transform: scale(1); opacity: 1; } }
+  @keyframes ani-float { 0%, 100% { transform: translateY(2%) rotate(-1.5deg); } 50% { transform: translateY(-4%) rotate(1.5deg); } }
+  @keyframes ani-twinkle { 0%, 100% { transform: scale(1); opacity: 1; } 40% { transform: scale(.55); opacity: .35; } 60% { transform: scale(1.12); opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .ani img { animation: none !important; } }
 
   /* ===== NAC (New Active Customer): empty history + «Завершіть налаштування» (Figma 896:56137, 878:149787) ===== */
@@ -763,13 +794,17 @@
   .setup h3 { margin: 0; padding: 0 16px; font-size: 20px; line-height: 26px; font-weight: 700; color: var(--tint-primary); }
   .setup h3 span { font-variant-numeric: tabular-nums; }
   .setup p { margin: 4px 0 0; padding: 0 16px; font-size: 12px; line-height: 20px; color: var(--tint-secondary); }
-  .su-rail { display: flex; gap: 8px; padding: 12px 16px 8px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding: 0 16px; }
-  .su-rail::-webkit-scrollbar { display: none; }
+  .su-rail { overflow: hidden; padding: 12px 0 8px; touch-action: pan-y; }
+  .su-track { display: flex; gap: 8px; padding: 0 16px; transition: transform .45s var(--ease); will-change: transform; }
+  .su-rail.drag .su-track { transition: none; }
+  .su-dots { display: flex; justify-content: center; gap: 6px; padding: 4px 0 4px; }
+  .su-dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(43,45,52,.2); transition: width .3s var(--ease), background .3s; }
+  .su-dots i.on { width: 16px; background: var(--tint-primary); }
   /* Setup tiles are informational (not tappable): title top-left, animated 3D art bottom-right */
   .su-rail { cursor: grab; -webkit-user-select: none; user-select: none; }
-  .su-rail.drag { cursor: grabbing; scroll-snap-type: none; }
+  .su-rail.drag { cursor: grabbing; }
   .su-tile { position: relative; flex: none; width: 170px; height: 145px; border-radius: 16px; background: var(--surface-baseline); box-shadow: var(--elevation-1);
-        overflow: hidden; text-align: left; scroll-snap-align: start; }
+        overflow: hidden; text-align: left; }
   .su-tile b { position: absolute; left: 16px; top: 16px; right: 16px; font-size: 14px; line-height: 18px; font-weight: 500; color: var(--tint-primary); }
   .su-tile .su-art { position: absolute; right: 2px; bottom: 0; width: 96px; height: 96px; }
   /* «Показати більше»: yellow arrow button, label and caption, centred */
@@ -1101,8 +1136,8 @@
   html.theme-dark .btn-info:active { background: #0E4F66; }
   /* Sticky / modal surfaces */
   html.theme-dark .toast { background: #FFFFFF; color: #2B2D33; }   /* snackbar stays light in the dark theme */
-  html.theme-dark .ut-dots i, html.theme-dark .bn-dots i { background: rgba(255,255,255,.24); }
-  html.theme-dark .ut-dots i.on, html.theme-dark .bn-dots i.on { background: var(--tint-primary); }
+  html.theme-dark .ut-dots i, html.theme-dark .bn-dots i, html.theme-dark .su-dots i { background: rgba(255,255,255,.24); }
+  html.theme-dark .ut-dots i.on, html.theme-dark .bn-dots i.on, html.theme-dark .su-dots i.on { background: var(--tint-primary); }
   html.theme-dark .tab-ind { background: rgba(255,255,255,.1); }
   html.theme-dark .tabbar { background: linear-gradient(180deg, rgba(64,66,72,.72) 0%, rgba(53,55,60,.6) 100%); border-color: rgba(255,255,255,.1);
     box-shadow: 0 0 0 .5px rgba(0,0,0,.4), inset 0 1px 1px rgba(255,255,255,.12), 0 10px 30px rgba(0,0,0,.4); }
@@ -1237,13 +1272,14 @@
       <section class="setup nac-only" id="setup" aria-label="Завершіть налаштування">
         <h3>Завершіть налаштування <span id="suCount">(0/4)</span></h3>
         <p>Виконайте кілька простих кроків, аби скористатися усіма можливостями MyRaif.</p>
-        <div class="su-rail" id="suRail">
+        <div class="su-rail" id="suRail"><div class="su-track" id="suTrack">
           <div class="su-tile" data-art="nac3d-wallet.png"><b>Додайте картку в Apple&nbsp;Wallet</b></div>
           <div class="su-tile" data-art="nac3d-topup.png"><b>Внесіть кошти на рахунок</b></div>
           <div class="su-tile" data-art="nac3d-first.png"><b>Зробіть першу операцію</b></div>
           <div class="su-tile" data-art="nac3d-mobile.png"><b>Поповніть мобільний</b></div>
           <button class="su-tile su-more" data-step="more"><span class="su-more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2D33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><b>Показати більше</b><span class="su-more-c">Усі кроки налаштування</span></button>
-        </div>
+        </div></div>
+        <div class="su-dots" id="suDots" aria-hidden="true"></div>
       </section>
 
       <div class="gh-wrap" id="ghostWrap" data-v="fig" data-pill="auto">
@@ -1716,7 +1752,7 @@
       extraEl.style.left = (35 + STEP * (i + 1)) + 'px';
       track.appendChild(extraEl);
     });
-    dotsWrap.innerHTML = list().map((c, i) => '<button aria-label="' + c.name + '"></button>').join('');
+    dotsWrap.innerHTML = list().length > 1 ? list().map((c) => '<button aria-label="' + c.name + '"></button>').join('') : '';
     Array.from(dotsWrap.children).forEach((d, i) => d.addEventListener('click', () => go(i)));
     wireCards();
   }
@@ -2254,17 +2290,19 @@
   utRail.addEventListener('pointercancel', utEnd);
 
   // Animated 3D art (DS 2026 banners): base image + separate splash strokes (bounce) + safe coin (hops into the slot)
-  var ANI = {"fop": {"base": "ani-fop-base.png", "ar": 1.0, "l": [["ani-fop-d1.png", 61.36, 9.47, 9.47, "0% 100%", "d"], ["ani-fop-d2.png", 66.67, 13.64, 13.26, "0% 100%", "d"], ["ani-fop-d3.png", 70.08, 22.35, 12.88, "0% 100%", "d"], ["ani-fop-d4.png", 79.17, 51.14, 8.33, "0% 0%", "d"], ["ani-fop-d5.png", 82.58, 56.44, 10.61, "0% 0%", "d"]]}, "credit": {"base": "ani-credit-base.png", "ar": 1.0, "l": [["ani-credit-d1.png", 68.94, 12.88, 10.98, "0% 100%", "d"], ["ani-credit-d2.png", 74.24, 17.8, 14.39, "0% 100%", "d"], ["ani-credit-d3.png", 77.65, 27.65, 13.26, "0% 100%", "d"]]}, "safe": {"base": "ani-safe-base.png", "ar": 1.0954, "l": [["ani-safe-d1.png", 60.61, 7.47, 12.12, "0% 100%", "d"], ["ani-safe-d2.png", 64.77, 14.52, 15.15, "0% 100%", "d"], ["ani-safe-d3.png", 67.05, 25.31, 14.77, "0% 100%", "d"], ["ani-safe-coin.png", 38.64, 14.11, 25.0, "50% 100%", "coin", "0 0, 100% 0, 100% 86.6%, 0 99.8%"]]}, "card100": {"base": "ani-card100-base.png", "ar": 1.0, "l": [["ani-card100-d1.png", 71.59, 8.33, 13.26, "0% 100%", "d"], ["ani-card100-d2.png", 77.65, 15.53, 17.05, "0% 100%", "d"], ["ani-card100-d3.png", 81.06, 27.27, 16.29, "0% 100%", "d"]]}, "nwallet": {"base": "ani-nwallet-base.png", "ar": 1.0, "l": [["ani-nwallet-d1.png", 58.33, 5.68, 11.36, "0% 100%", "d"], ["ani-nwallet-d2.png", 63.64, 13.26, 15.15, "0% 100%", "d"], ["ani-nwallet-d3.png", 65.53, 26.52, 13.26, "0% 100%", "d"]]}, "ntopup": {"base": "ani-ntopup-base.png", "ar": 1.0, "l": [["ani-ntopup-d1.png", 58.71, 5.68, 10.61, "0% 100%", "d"], ["ani-ntopup-d2.png", 63.64, 12.5, 14.02, "0% 100%", "d"], ["ani-ntopup-d3.png", 65.91, 24.24, 12.5, "0% 100%", "d"]]}, "nfirst": {"base": "ani-nfirst-base.png", "ar": 1.0, "l": [["ani-nfirst-d1.png", 54.92, 5.68, 11.36, "0% 100%", "d"], ["ani-nfirst-d2.png", 60.23, 13.26, 15.15, "0% 100%", "d"], ["ani-nfirst-d3.png", 62.12, 26.89, 13.64, "0% 100%", "d"]]}, "nmobile": {"base": "ani-nmobile-base.png", "ar": 1.0, "l": [["ani-nmobile-d1.png", 64.39, 6.44, 12.5, "0% 100%", "d"], ["ani-nmobile-d2.png", 69.32, 15.91, 17.42, "0% 100%", "d"], ["ani-nmobile-d3.png", 71.59, 30.68, 14.39, "0% 100%", "d"]]}, "raif": {"base": "ani-raif-base.png", "ar": 1.0, "l": [["ani-raif-d1.png", 66.29, 11.36, 14.02, "0% 100%", "d"], ["ani-raif-d2.png", 71.59, 19.32, 17.05, "0% 100%", "d"], ["ani-raif-d3.png", 73.48, 31.06, 16.29, "0% 100%", "d"]]}};
+  var ANI = {"fop": {"base": "ani-fop-base.png", "ar": 1.0, "l": [["ani-fop-d1.png", 61.36, 9.47, 9.47, "0% 100%", "d"], ["ani-fop-d2.png", 66.67, 13.64, 13.26, "0% 100%", "d"], ["ani-fop-d3.png", 70.08, 22.35, 12.88, "0% 100%", "d"], ["ani-fop-d4.png", 79.17, 51.14, 8.33, "0% 0%", "d"], ["ani-fop-d5.png", 82.58, 56.44, 10.61, "0% 0%", "d"]]}, "credit": {"base": "ani-credit-base.png", "ar": 1.0, "l": [["ani-credit-d1.png", 68.94, 12.88, 10.98, "0% 100%", "d"], ["ani-credit-d2.png", 74.24, 17.8, 14.39, "0% 100%", "d"], ["ani-credit-d3.png", 77.65, 27.65, 13.26, "0% 100%", "d"]]}, "safe": {"base": "ani-safe-base.png", "ar": 1.0954, "l": [["ani-safe-d1.png", 60.61, 7.47, 12.12, "0% 100%", "d"], ["ani-safe-d2.png", 64.77, 14.52, 15.15, "0% 100%", "d"], ["ani-safe-d3.png", 67.05, 25.31, 14.77, "0% 100%", "d"], ["ani-safe-coin.png", 38.64, 14.11, 25.0, "50% 100%", "coin", "0 0, 100% 0, 100% 86.6%, 0 99.8%"]]}, "card100": {"base": "ani-card100-base.png", "ar": 1.0, "l": [["ani-card100-d1.png", 71.59, 8.33, 13.26, "0% 100%", "d"], ["ani-card100-d2.png", 77.65, 15.53, 17.05, "0% 100%", "d"], ["ani-card100-d3.png", 81.06, 27.27, 16.29, "0% 100%", "d"]]}, "nwallet": {"base": "ani-nwallet-base.png", "ar": 1.0, "l": [["ani-nwallet-d1.png", 58.33, 5.68, 11.36, "0% 100%", "d"], ["ani-nwallet-d2.png", 63.64, 13.26, 15.15, "0% 100%", "d"], ["ani-nwallet-d3.png", 65.53, 26.52, 13.26, "0% 100%", "d"]]}, "ntopup": {"base": "ani-ntopup-base.png", "ar": 1.0, "l": [["ani-ntopup-d1.png", 58.71, 5.68, 10.61, "0% 100%", "d"], ["ani-ntopup-d2.png", 63.64, 12.5, 14.02, "0% 100%", "d"], ["ani-ntopup-d3.png", 65.91, 24.24, 12.5, "0% 100%", "d"]]}, "nfirst": {"base": "ani-nfirst-base.png", "ar": 1.0, "l": [["ani-nfirst-d1.png", 54.92, 5.68, 11.36, "0% 100%", "d"], ["ani-nfirst-d2.png", 60.23, 13.26, 15.15, "0% 100%", "d"], ["ani-nfirst-d3.png", 62.12, 26.89, 13.64, "0% 100%", "d"]]}, "nmobile": {"base": "ani-nmobile-base.png", "ar": 1.0, "l": [["ani-nmobile-d1.png", 64.39, 6.44, 12.5, "0% 100%", "d"], ["ani-nmobile-d2.png", 69.32, 15.91, 17.42, "0% 100%", "d"], ["ani-nmobile-d3.png", 71.59, 30.68, 14.39, "0% 100%", "d"]]}, "raif": {"base": "ani-raif-base.png", "ar": 1.0, "l": [["ani-raif-d1.png", 70.45, 8.33, 15.53, "0% 100%", "d"], ["ani-raif-d2.png", 76.52, 18.18, 19.7, "0% 100%", "d"], ["ani-raif-d3.png", 79.17, 32.2, 18.18, "0% 100%", "d"]]}};
   var ANI_OF = { 'bn3d-fop.png': 'fop', 'bn3d-credit.png': 'credit', 'bn3d-safe.png': 'safe', 'gh3d-card100.png': 'card100', 'gh3d-raif.png': 'raif',
     'nac3d-wallet.png': 'nwallet', 'nac3d-topup.png': 'ntopup', 'nac3d-first.png': 'nfirst', 'nac3d-mobile.png': 'nmobile' };
+  var ANI_STAGGER = { nwallet: .22, nmobile: .12, raif: .4, credit: .12, ntopup: 0 };
   function aniHTML(file, cls) {
     const a = ANI && ANI_OF && ANI[ANI_OF[file]];
+    const st = ANI_STAGGER[ANI_OF[file]] !== undefined ? ANI_STAGGER[ANI_OF[file]] : .07;
     if (!a) return '<img class="' + cls + '" src="assets/' + file + '" alt="" draggable="false">';
     let d = 0;
     return '<span class="' + cls + ' ani ani-' + ANI_OF[file] + '" style="aspect-ratio:' + a.ar + '"><img class="a-base" src="assets/' + a.base + '" alt="" draggable="false">' +
       a.l.map((l) => l[6]
         ? '<span class="a-clip" style="left:' + l[1] + '%;top:' + l[2] + '%;width:' + l[3] + '%;clip-path:polygon(' + l[6] + ')"><img class="a-' + l[5] + '" src="assets/' + l[0] + '" alt="" draggable="false"></span>'
-        : '<img class="a-' + l[5] + '" src="assets/' + l[0] + '" alt="" draggable="false" style="left:' + l[1] + '%;top:' + l[2] + '%;width:' + l[3] + '%;transform-origin:' + l[4] + ';animation-delay:' + (l[5] === 'd' ? (d++) * 0.07 : 0) + 's">').join('') + '</span>';
+        : '<img class="a-' + l[5] + '" src="assets/' + l[0] + '" alt="" draggable="false" style="left:' + l[1] + '%;top:' + l[2] + '%;width:' + l[3] + '%;transform-origin:' + l[4] + ';animation-delay:' + (l[5] === 'd' ? +((d++) * st).toFixed(2) : 0) + 's">').join('') + '</span>';
   }
   document.querySelectorAll('.su-tile[data-art]').forEach((t) => t.insertAdjacentHTML('beforeend', aniHTML(t.dataset.art, 'su-art')));
   // ---------- Offer banners carousel (same swipe mechanics as utilities) ----------
@@ -2931,32 +2969,65 @@
   let segV = bnQS.get('seg');
   if (!segV) { try { segV = localStorage.getItem('rbua3-seg'); } catch (e) {} }
   if (segV === 'nac' || segV === 'closed') setSeg(segV, true); else document.querySelector('#segSeg button[data-v="std"]').classList.add('on');
-  // NAC setup rail: native scroll on touch; with a mouse — drag to scroll, then snap to the nearest tile
-  const suRail = document.getElementById('suRail');
-  let suDrag = null, suMoved = false;
-  suRail.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button > 0) return; suDrag = { x: e.clientX, left: suRail.scrollLeft }; suMoved = false; });
+  // NAC setup rail: drag/swipe (touch and mouse) moves the track; on release it snaps to the nearest stop.
+  // Stops = each tile's left edge, clamped so the last tile ends at the right gutter; one dot per stop.
+  const suRail = document.getElementById('suRail'), suTrack = document.getElementById('suTrack'), suDots = document.getElementById('suDots');
+  const su = { idx: 0, stops: [0] };
+  function suMeasure() {
+    const tiles = Array.from(suTrack.children), last = tiles[tiles.length - 1];
+    if (!suRail.clientWidth) return;
+    const max = Math.max(0, last.offsetLeft + last.offsetWidth + 16 - suRail.clientWidth);
+    su.stops = tiles.map((t) => Math.min(t.offsetLeft - 16, max)).filter((x, i, a) => i === 0 || x > a[i - 1] + 1);
+    suDots.innerHTML = su.stops.length > 1 ? su.stops.map(() => '<i></i>').join('') : '';
+    suGo(Math.min(su.idx, su.stops.length - 1));
+  }
+  function suGo(i) {
+    su.idx = Math.max(0, Math.min(su.stops.length - 1, i));
+    suTrack.style.transform = 'translateX(' + (-su.stops[su.idx]) + 'px)';
+    Array.from(suDots.children).forEach((d, k) => d.classList.toggle('on', k === su.idx));
+  }
+  let suStart = null, suDX = 0, suMoved = false;
+  suRail.addEventListener('pointerdown', (e) => {
+    if (e.button > 0) return;
+    if (su.stops.length < 2) suMeasure();
+    suStart = [e.clientX, e.clientY, performance.now()]; suDX = 0; suMoved = false;
+  });
   suRail.addEventListener('pointermove', (e) => {
-    if (!suDrag) return;
-    const dx = e.clientX - suDrag.x;
-    if (!suMoved && Math.abs(dx) < 4) return;
-    if (!suMoved) { suMoved = true; suRail.classList.add('drag'); suRail.setPointerCapture(e.pointerId); }
-    suRail.scrollLeft = suDrag.left - dx;
+    if (!suStart) return;
+    const dx = e.clientX - suStart[0], dy = e.clientY - suStart[1];
+    if (!suMoved) {
+      if (Math.abs(dx) < 6) return;
+      if (Math.abs(dy) > Math.abs(dx)) { suStart = null; return; }      // vertical: let the page scroll
+      suMoved = true; suRail.classList.add('drag');
+      try { suRail.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    suDX = dx;
+    const max = su.stops[su.stops.length - 1];
+    let x = su.stops[su.idx] - dx;
+    if (x < 0) x *= .35; else if (x > max) x = max + (x - max) * .35;     // rubber band at the edges
+    suTrack.style.transform = 'translateX(' + (-x) + 'px)';
   });
   const suEnd = () => {
-    if (!suDrag) return;
-    suDrag = null;
+    if (!suStart && !suMoved) return;
+    const t0 = suStart ? suStart[2] : 0;
+    suStart = null; suRail.classList.remove('drag');
     if (!suMoved) return;
-    const tiles = Array.from(suRail.children), pad = 16;
-    const near = tiles.reduce((b, t) => (Math.abs(t.offsetLeft - pad - suRail.scrollLeft) < Math.abs(b.offsetLeft - pad - suRail.scrollLeft) ? t : b), tiles[0]);
-    suRail.scrollTo({ left: near.offsetLeft - pad, behavior: 'smooth' });
-    setTimeout(() => suRail.classList.remove('drag'), 350);
+    const x = su.stops[su.idx] - suDX;
+    let near = su.stops.reduce((b, v, i) => (Math.abs(v - x) < Math.abs(su.stops[b] - x) ? i : b), 0);
+    const fast = Math.abs(suDX) / Math.max(1, performance.now() - t0) > .35;
+    if (near === su.idx && (Math.abs(suDX) > 40 || (fast && Math.abs(suDX) > 16))) near += suDX < 0 ? 1 : -1;  // short flick still pages
+    suGo(near);
+    setTimeout(() => { suMoved = false; }, 0);
   };
   suRail.addEventListener('pointerup', suEnd);
   suRail.addEventListener('pointercancel', suEnd);
   suRail.addEventListener('click', (e) => {
-    if (suMoved) { suMoved = false; return; }
+    if (suMoved) return;
     if (e.target.closest('.su-more')) toast('Усі кроки налаштування — наступний крок прототипу');
   });
+  window.addEventListener('resize', suMeasure);
+  new MutationObserver(suMeasure).observe(phone, { attributes: true, attributeFilter: ['class'] });
+  requestAnimationFrame(suMeasure);
   suRail.addEventListener('dragstart', (e) => e.preventDefault());
 
   // Live status-bar clock (iOS format H:MM, no leading zero), updates on the minute

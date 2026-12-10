@@ -720,3 +720,25 @@ These only change the personal profile. ФОП is unchanged.
   - **«Показати більше»:** a tile with a yellow 48 px arrow button, the label and the caption «Усі кроки налаштування». It is the only tappable tile.
 - **Yellow card face:** one raster `card-raif-yellow.png`, from the supplied PNG, replaces the CSS yellow plus `card-graphic.svg` everywhere: home, details, currency cards and the ghost card. The ghost dimming now covers the whole face evenly. `mini-raif-ua.png` was regenerated from the same art.
 - **Райфкарта ghost banner:** the new 3D card illustration (`gh3d-raif.png`) with bouncing strokes.
+
+### Follow-up (review 3)
+
+- **Райфкарта ghost art:** `gh3d-raif.png` and its animation layers were re-cut from the source art at the same visual size as the credit-card art (content about 246 px wide on a 264 px canvas), so both ghost banners match.
+- **«Завершіть налаштування» carousel:**
+  - **Swipe:** the rail is now a transform track, like the banner and utilities carousels. It follows the finger or cursor, rubber-bands at the edges and snaps to the nearest stop. A short flick still moves one page.
+  - **Stops:** each tile's left edge, with the last stop clamped so the final tile ends at the right gutter. That gives 4 stops for 4 tiles plus «Показати більше».
+  - **Page indicator:** under the rail, in the same style as the banner dots: 6 px dots, with a 16 px pill for the active one.
+- **Card page indicator:** hidden when the dashboard has only one card (NAC).
+- **Distinct motion per illustration** (the loops use different durations, so tiles never move in sync):
+
+  | Illustration | Base motion | Stroke motion |
+  |---|---|---|
+  | ФОП | Hop | Splash |
+  | 100 днів | Hop | Splash |
+  | Credit banner | Rocking | Strokes drawing out |
+  | Safe | — | Coin drops into the slot |
+  | Apple Wallet | Wiggle | Strokes blink in turn |
+  | Внесіть кошти | Heartbeat pulse | Strokes radiate out |
+  | Перша операція | Pendulum swing | Strokes wave |
+  | Поповніть мобільний | Phone-ring buzz | Strokes flash |
+  | Райфкарта ghost | Slow levitation | Strokes twinkle |
