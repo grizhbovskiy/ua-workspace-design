@@ -701,3 +701,14 @@ These only change the personal profile. ФОП is unchanged.
 - `nac-wallet.png`, `nac-topup.png`, `nac-first.png`, `nac-mobile.png`: setup-tile illustrations at 3×.
 - `tx-empty.svg`: the empty-history icon.
 - `dt-*-w.svg`: white card-details glyphs.
+
+### Follow-up (review 1)
+- **NAC:** the empty transaction history now sits above «Завершіть налаштування».
+- **Closed accounts:** the yellow ghost card gets the same dimming as the ghost credit card (`shade`).
+- **Bigger, animated 3D art:**
+  - **Sizes:** banners 88 → 120 px, ghost banner 110 → 136 px; negative margins keep the banner at 130 px.
+  - **How the art is split:** each PNG is cut into a base and the separate splash strokes. Splitting is by connected components of the alpha channel; the files are `ani-*-base.png` and `ani-*-d*.png`.
+  - **Animation:** 3.2 s loop. The strokes burst with a bounce, staggered by 70 ms, from the side facing the object. The object does a small squash-and-hop.
+  - **Safe:** the top coin is a separate layer clipped at the slot line. It drops into the slot and pops back out. The slot behind it was rebuilt (`ani-safe-base.png`).
+  - **Reduced motion:** with `prefers-reduced-motion` the art stays still.
+- **EUR Райфкарта background:** DS / RBI / Color / Secondary / Solid / Navy Blue / 45 (3-Strong). The value `#3C3DC1` was sampled from the token swatch; replace it with the exact hex if it differs.
