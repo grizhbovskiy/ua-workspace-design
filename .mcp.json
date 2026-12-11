@@ -3,6 +3,10 @@
     "mobbin": {
       "type": "http",
       "url": "https://api.mobbin.com/mcp"
+    },
+    "scrn": {
+      "type": "http",
+      "url": "https://scrn.gallery/mcp"
     }
   }
 }
