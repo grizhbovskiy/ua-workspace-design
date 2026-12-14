@@ -464,7 +464,7 @@
   .aa-card .tx b { font-size: 16px; line-height: 24px; font-weight: 400; }
   .aa-card .tx span { font-size: 12px; line-height: 20px; color: var(--tint-secondary); }
   .aa-ribbon { display: inline-flex; margin-left: 16px; padding: 0 12px; background: #118DB8; color: #fff; font-size: 14px; line-height: 24px; border-radius: 0 0 8px 8px; }
-  .aa-ghost .aa-amt { color: var(--tint-tertiary); }
+  .aa-ghost .aa-amt { color: var(--tint-primary); }
   .bal-hidden .aa-amt:not(.keep) > .n, .bal-hidden .aa-amt:not(.keep) > .c { display: none; }
   .bal-hidden .aa-amt:not(.keep) > .emo { display: flex; font-size: 22px; line-height: 30px; gap: 2px; animation: flagPop .45s var(--spring); }
   .aa-ghost .aa-acc::before { display: none; }
@@ -839,35 +839,73 @@
   .controls .seg2.su-seg button.on { background: #007176; }
 
 
-  /* DS 4.0 Beta «Avatar» (UDS RB Mobile 4.0.0 Beta), Contents=Icon: circle, Extra Small 32 / icon 16, Small 44 / icon 20.
-     Tokens (DS Foundation Beta): Bg/Info, Bg/Success, Bg/Warning, Bg/Error, Bg/Mono (+ -Subtle), Surface/Accent/Primary.
-     Solid: token background + inverted glyph. Subtle: -Subtle background + glyph in the base token. Panel: «Іконки». */
+  /* DS 4.0 Beta «Squircle» (UDS RB Mobile 4.0.0 Beta), Shape = Rounded: Small 32 / icon 16, Large 44 / icon 20.
+     Appearance: Default, Accent 1–6, Danger, Info, Success, Warning, Interactive (no deprecated Infographic 01/05/07/10).
+     Tokens: DS Foundation (Beta) Bg/<Appearance>(-Subtle) + Fg/On <Appearance>(-Subtle); light = «Neutral», dark = «Accent Dark».
+     Interactive has no Subtle style in DS — stays Solid. Panel: «Іконки». */
   :root {
-    --ds-bg-mono: #2B2D33; --ds-bg-mono-subtle: rgba(43,45,51,.10); --ds-bg-info: #782BD3; --ds-bg-info-subtle: #E2D7FF;
-    --ds-bg-success: #2E7600; --ds-bg-success-subtle: #C1EDB3; --ds-bg-warning: #9E4500; --ds-bg-warning-subtle: #FFD6A8;
-    --ds-bg-error: #B41D34; --ds-bg-error-subtle: #FFD1D0; --ds-surface-accent: #FEE600; --ds-on-solid: #FFFFFF; --ds-on-accent: #2B2D33;
+    --sq-default: #2B2D33; --sq-default-f: #FFFFFF; --sq-default-s: rgba(43,45,51,.10); --sq-default-sf: #2B2D33;
+    --sq-a1: #9F422B; --sq-a1-f: #FFFFFF; --sq-a1-s: #FFD2C7; --sq-a1-sf: #752F1E;
+    --sq-a2: #2C7257; --sq-a2-f: #FFFFFF; --sq-a2-s: #B2EED2; --sq-a2-sf: #265240;
+    --sq-a3: #076B99; --sq-a3-f: #FFFFFF; --sq-a3-s: #BDE4FF; --sq-a3-sf: #134D6D;
+    --sq-a4: #464ED1; --sq-a4-f: #FFFFFF; --sq-a4-s: #D4DCFF; --sq-a4-sf: #31369E;
+    --sq-a5: #A42D6F; --sq-a5-f: #FFFFFF; --sq-a5-s: #FFCEE3; --sq-a5-sf: #791F50;
+    --sq-a6: #616368; --sq-a6-f: #FFFFFF; --sq-a6-s: #E4DDD3; --sq-a6-sf: #45474F;
+    --sq-danger: #B41D34; --sq-danger-f: rgba(255,255,255,.98); --sq-danger-s: rgba(240,76,89,.10); --sq-danger-sf: #B41D34;
+    --sq-info: #782BD3; --sq-info-f: #FFFFFF; --sq-info-s: #E2D7FF; --sq-info-sf: #562496;
+    --sq-success: #2E7600; --sq-success-f: #FFFFFF; --sq-success-s: #C1EDB3; --sq-success-sf: #2A541A;
+    --sq-warning: #9E4500; --sq-warning-f: #FFFFFF; --sq-warning-s: #FFD6A8; --sq-warning-sf: #6D3719;
+    --sq-interactive: #007176; --sq-interactive-f: rgba(255,255,255,.98); --sq-interactive-s: #007176; --sq-interactive-sf: rgba(255,255,255,.98);
   }
-  html.theme-dark {   /* «Accent Dark / Inverted» mode values */
-    --ds-bg-mono: #FFFFFF; --ds-bg-mono-subtle: rgba(255,255,255,.10); --ds-bg-info: #C7ADFF; --ds-bg-info-subtle: #43296D;
-    --ds-bg-success: #88D56D; --ds-bg-success-subtle: #244418; --ds-bg-warning: #FFA838; --ds-bg-warning-subtle: #5A2D13;
-    --ds-bg-error: #FF9F9F; --ds-bg-error-subtle: #691922; --ds-on-solid: #2B2D33;
+  html.theme-dark {
+    --sq-default: #FFFFFF; --sq-default-f: #2B2D33; --sq-default-s: rgba(255,255,255,.10); --sq-default-sf: rgba(255,255,255,.98);
+    --sq-a1: #FFA28A; --sq-a1-f: #2B2D33; --sq-a1-s: #5F2719; --sq-a1-sf: #FFD2C7;
+    --sq-a2: #67D6AA; --sq-a2-f: #2B2D33; --sq-a2-s: #234235; --sq-a2-sf: #B2EED2;
+    --sq-a3: #71C8FF; --sq-a3-f: #2B2D33; --sq-a3-s: #153E57; --sq-a3-sf: #BDE4FF;
+    --sq-a4: #A9B9FF; --sq-a4-f: #2B2D33; --sq-a4-s: #282E7D; --sq-a4-sf: #BECBFF;
+    --sq-a5: #FF98C8; --sq-a5-f: #2B2D33; --sq-a5-s: #631842; --sq-a5-sf: #FFCEE3;
+    --sq-a6: #C5BCB1; --sq-a6-f: #2B2D33; --sq-a6-s: #383A42; --sq-a6-sf: #E4DDD3;
+    --sq-danger: #B41D34; --sq-danger-f: rgba(255,255,255,.98); --sq-danger-s: rgba(240,76,89,.20); --sq-danger-sf: #FFD1D0;
+    --sq-info: #C7ADFF; --sq-info-f: #2B2D33; --sq-info-s: #43296D; --sq-info-sf: #E2D7FF;
+    --sq-success: #88D56D; --sq-success-f: #2B2D33; --sq-success-s: #244418; --sq-success-sf: #C1EDB3;
+    --sq-warning: #FFA838; --sq-warning-f: #2B2D33; --sq-warning-s: #5A2D13; --sq-warning-sf: #FFD6A8;
+    --sq-interactive: #32D6DE; --sq-interactive-f: #004347; --sq-interactive-s: #32D6DE; --sq-interactive-sf: #004347;
   }
-  .av { position: relative; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: var(--av-bg); }
-  .av > i { display: block; width: var(--av-ic); height: var(--av-ic); background: var(--av-fg); -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
-  .av.av-32 { width: 32px; height: 32px; --av-ic: 16px; }
-  .av.av-44 { width: 44px; height: 44px; --av-ic: 20px; }
-  .av[data-ap="default"] { --av-bg: var(--ds-bg-mono); --av-fg: var(--ds-on-solid); }
-  .av[data-ap="info"]    { --av-bg: var(--ds-bg-info); --av-fg: var(--ds-on-solid); }
-  .av[data-ap="success"] { --av-bg: var(--ds-bg-success); --av-fg: var(--ds-on-solid); }
-  .av[data-ap="warning"] { --av-bg: var(--ds-bg-warning); --av-fg: var(--ds-on-solid); }
-  .av[data-ap="danger"]  { --av-bg: var(--ds-bg-error); --av-fg: var(--ds-on-solid); }
-  .av[data-ap="accent"]  { --av-bg: var(--ds-surface-accent); --av-fg: var(--ds-on-accent); }
-  html[data-av="subtle"] .av[data-ap="default"] { --av-bg: var(--ds-bg-mono-subtle); --av-fg: var(--ds-bg-mono); }
-  html[data-av="subtle"] .av[data-ap="info"]    { --av-bg: var(--ds-bg-info-subtle); --av-fg: var(--ds-bg-info); }
-  html[data-av="subtle"] .av[data-ap="success"] { --av-bg: var(--ds-bg-success-subtle); --av-fg: var(--ds-bg-success); }
-  html[data-av="subtle"] .av[data-ap="warning"] { --av-bg: var(--ds-bg-warning-subtle); --av-fg: var(--ds-bg-warning); }
-  html[data-av="subtle"] .av[data-ap="danger"]  { --av-bg: var(--ds-bg-error-subtle); --av-fg: var(--ds-bg-error); }
-  .support .av { margin-bottom: -4px; }
+  .dsq { position: relative; flex: none; display: flex; align-items: center; justify-content: center; background: var(--b); border-radius: 0;
+    -webkit-mask: var(--shape) center / 100% 100% no-repeat; mask: var(--shape) center / 100% 100% no-repeat; }
+  .dsq > i { display: block; width: var(--ic); height: var(--ic); background: var(--f); -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+  html[data-av="subtle"] .dsq { background: var(--sb); }
+  html[data-av="subtle"] .dsq > i { background: var(--sf); }
+  .dsq.dsq-32 { width: 32px !important; height: 32px !important; --ic: 16px; --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 0C19.7197 0 21.5795 0.00036015 23.1055 0.40918C27.2466 1.51879 30.4812 4.75343 31.5908 8.89453C31.9996 10.4205 32 12.2803 32 16C32 19.7197 31.9996 21.5795 31.5908 23.1055C30.4812 27.2466 27.2466 30.4812 23.1055 31.5908C21.5795 31.9996 19.7197 32 16 32C12.2803 32 10.4205 31.9996 8.89453 31.5908C4.75343 30.4812 1.51879 27.2466 0.40918 23.1055C0.00036015 21.5795 0 19.7197 0 16C0 12.2803 0.00036015 10.4205 0.40918 8.89453C1.51879 4.75343 4.75343 1.51879 8.89453 0.40918C10.4205 0.00036015 12.2803 0 16 0Z'/%3E%3C/svg%3E"); }
+  .dsq.dsq-44 { width: 44px; height: 44px; --ic: 20px; --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M22 0C27.5821 0 30.3734 -0.000431234 32.6445 0.688477C37.7582 2.23968 41.7603 6.24185 43.3115 11.3555C44.0004 13.6266 44 16.4179 44 22C44 27.5821 44.0004 30.3734 43.3115 32.6445C41.7603 37.7582 37.7582 41.7603 32.6445 43.3115C30.3734 44.0004 27.5821 44 22 44C16.4179 44 13.6266 44.0004 11.3555 43.3115C6.24185 41.7603 2.23968 37.7582 0.688477 32.6445C-0.000431234 30.3734 0 27.5821 0 22C0 16.4179 -0.000431234 13.6266 0.688477 11.3555C2.23968 6.24185 6.24185 2.23968 11.3555 0.688477C13.6266 -0.000431234 16.4179 0 22 0Z'/%3E%3C/svg%3E"); }
+  .dsq[data-ap="default"] { --b: var(--sq-default); --f: var(--sq-default-f); --sb: var(--sq-default-s); --sf: var(--sq-default-sf); }
+  .dsq[data-ap="a1"] { --b: var(--sq-a1); --f: var(--sq-a1-f); --sb: var(--sq-a1-s); --sf: var(--sq-a1-sf); }
+  .dsq[data-ap="a2"] { --b: var(--sq-a2); --f: var(--sq-a2-f); --sb: var(--sq-a2-s); --sf: var(--sq-a2-sf); }
+  .dsq[data-ap="a3"] { --b: var(--sq-a3); --f: var(--sq-a3-f); --sb: var(--sq-a3-s); --sf: var(--sq-a3-sf); }
+  .dsq[data-ap="a4"] { --b: var(--sq-a4); --f: var(--sq-a4-f); --sb: var(--sq-a4-s); --sf: var(--sq-a4-sf); }
+  .dsq[data-ap="a5"] { --b: var(--sq-a5); --f: var(--sq-a5-f); --sb: var(--sq-a5-s); --sf: var(--sq-a5-sf); }
+  .dsq[data-ap="a6"] { --b: var(--sq-a6); --f: var(--sq-a6-f); --sb: var(--sq-a6-s); --sf: var(--sq-a6-sf); }
+  .dsq[data-ap="danger"] { --b: var(--sq-danger); --f: var(--sq-danger-f); --sb: var(--sq-danger-s); --sf: var(--sq-danger-sf); }
+  .dsq[data-ap="info"] { --b: var(--sq-info); --f: var(--sq-info-f); --sb: var(--sq-info-s); --sf: var(--sq-info-sf); }
+  .dsq[data-ap="success"] { --b: var(--sq-success); --f: var(--sq-success-f); --sb: var(--sq-success-s); --sf: var(--sq-success-sf); }
+  .dsq[data-ap="warning"] { --b: var(--sq-warning); --f: var(--sq-warning-f); --sb: var(--sq-warning-s); --sf: var(--sq-warning-sf); }
+  .dsq[data-ap="interactive"] { --b: var(--sq-interactive); --f: var(--sq-interactive-f); --sb: var(--sq-interactive-s); --sf: var(--sq-interactive-sf); }
+  .support .dsq { margin-bottom: -4px; }
+  /* Ghost product in «Усі рахунки» (variant B): not a banner — an account-shaped card on the DS 2026 offer gradient
+     (yellow → white, like the home offer banners), 3D card art on the right, action row at the bottom. No «Тільки для вас» ribbon. */
+  .aa-ghost .wr { background: linear-gradient(118deg, #FFF29C 0%, #FFFBE0 45%, #FFFFFF 100%); }
+  .aa-ghost .wr::before { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 1px solid rgba(43,45,51,.12); pointer-events: none; }
+  .aa-gh-top { display: flex; align-items: center; gap: 8px; padding: 12px 8px 12px 16px; min-height: 100px; }
+  .aa-gh-top .tx { flex: 1; min-width: 0; }
+  .aa-gh-top .cap { font-size: 12px; line-height: 20px; color: var(--tint-secondary); }
+  .aa-gh-top .cap + .cap { color: var(--tint-tertiary); }
+  .aa-gh-art { flex: 0 0 92px; width: 92px; margin: -6px 0 -8px; }
+  .aa-gh-act { position: relative; display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 16px; font-size: 16px; line-height: 24px; font-weight: 500; color: #007176; }
+  .aa-gh-act::before { content: ''; position: absolute; left: 16px; right: 0; top: 0; height: 1px; background: rgba(43,45,51,.10); }
+  html.theme-dark .aa-ghost .wr { background: linear-gradient(118deg, rgba(254,230,0,.24) 0%, rgba(254,230,0,.06) 50%, rgba(255,255,255,.03) 100%), var(--surface-baseline); }
+  html.theme-dark .aa-ghost .wr::before { border-color: rgba(255,255,255,.14); }
+  html.theme-dark .aa-gh-act { color: #32D6DE; }
+  html.theme-dark .aa-gh-act::before { background: rgba(255,255,255,.12); }
 
   /* Table cell (rates) */
   .trow { display: flex; align-items: center; min-height: 56px; }
@@ -1607,7 +1645,7 @@
   <div class="seg2" id="segSeg"><button data-v="std">Звичайний</button><button data-v="nac">NAC</button><button data-v="closed">Закрив рахунки</button></div>
   <span class="c-ttl" style="margin:0">Кроки налаштування NAC <small>(виконані)</small></span>
   <div class="seg2 su-seg" id="suSeg"><button data-k="wallet">Apple Wallet</button><button data-k="topup">Внести кошти</button><button data-k="first">Перша операція</button><button data-k="mobile">Мобільний</button></div>
-  <div class="sw-row"><span class="c-ttl" style="margin:0">Іконки <small>(DS 4.0 Avatar)</small></span><div class="seg2" id="avSeg" style="width:140px"><button data-v="solid">Solid</button><button data-v="subtle">Subtle</button></div></div>
+  <div class="sw-row"><span class="c-ttl" style="margin:0">Іконки <small>(DS 4.0 Squircle)</small></span><div class="seg2" id="avSeg" style="width:140px"><button data-v="solid">Solid</button><button data-v="subtle">Subtle</button></div></div>
   <div class="sw-row"><span class="c-ttl" style="margin:0">Тема</span><div class="seg2" id="themeSeg" style="width:140px"><button data-v="light">Світла</button><button data-v="dark">Темна</button></div></div>
   <label>Видима смуга <input id="peek" type="range" min="64" max="110" step="1" value="81"></label>
   <span class="c-ttl" style="margin:0">Прихований баланс (подвійний тап)</span>
@@ -1721,7 +1759,7 @@
         bg: '#616368', label: 'Пільговий період до 100 днів', value: 200000,
         title: 'Кредитна картка «100 днів»', iban: '',
         gh: { pill: 'Схвалено для вас', t: 'До 100 днів без відсотків', c: 'Ваш ліміт до 200&nbsp;000&nbsp;₴ уже схвалено', btn: 'Відкрити картку', art: 'ghost-card-100.png', art3d: 'gh3d-card100.png', alt: 'Кредитна картка «100 днів»', acc: true,
-          cta: 'Відкрити кредитну картку', flow: 'Оформлення кредитної картки «100 днів» — наступний крок', aaCap: 'Доступний кредитний ліміт', aaT: 'Відкрийте кредитну картку', aaS: '«100 днів» · пільговий період до 100 днів', mini: 'card-100.png', miniDim: true } }
+          cta: 'Відкрити кредитну картку', flow: 'Оформлення кредитної картки «100 днів» — наступний крок', aaCap: 'Кредитний ліміт уже схвалено', aaT: 'Відкрийте кредитну картку', aaS: '«100 днів» · до 100 днів без %', mini: 'card-100.png', miniDim: true } }
     ],
     business: [
       { key: 'fop', kind: 'account', skin: 'acct light', img: 'card-fop-account.png', name: 'ФОП рахунок', mask: 'UA12 •••• •••• 33556',
@@ -1746,11 +1784,11 @@
       { key: 'gyel', ghost: true, skin: 'yellow', shade: true, name: 'Райфкарта', pan: ['4149', '6093', '0000', '0000'], date: '12/31', cvv: '000',
         bg: '#076B99', label: 'Власні кошти', value: 0, title: 'Райфкарта', iban: '',
         gh: { pill: 'Безкоштовно', t: 'Відкрийте Райфкарту', c: 'Оформлення онлайн за кілька хвилин', btn: 'Відкрити картку', art: 'gh3d-raif.png', art3d: 'gh3d-raif.png', alt: 'Райфкарта', acc: true, g: '#D4DCFF', gd: '#282E7D',
-          cta: 'Відкрити картку', flow: 'Відкриття Райфкарти — наступний крок', aaCap: 'Власні кошти', aaT: 'Відкрийте Райфкарту', aaS: 'Дебетова картка · обслуговування 0 ₴', mini: 'mini-raif-ua.png', miniDim: true } },
+          cta: 'Відкрити картку', flow: 'Відкриття Райфкарти — наступний крок', aaCap: 'Відкриття онлайн за кілька хвилин', aaT: 'Відкрийте Райфкарту', aaS: 'Дебетова картка · обслуговування 0 ₴', mini: 'mini-raif-ua.png', miniDim: true } },
       { key: 'gcred', ghost: true, skin: 'by light', img: 'card-100.png', shade: true, name: '100 днів', pan: ['4149', '4997', '2210', '5731'], date: '11/29', cvv: '000',
         bg: '#616368', label: 'Пільговий період до 100 днів', value: 200000, title: 'Кредитна картка «100 днів»', iban: '',
         gh: { pill: 'Схвалено для вас', t: 'До 100 днів без відсотків', c: 'Ваш ліміт до 200&nbsp;000&nbsp;₴ уже схвалено', btn: 'Відкрити картку', art: 'ghost-card-100.png', art3d: 'gh3d-card100.png', alt: 'Кредитна картка «100 днів»', acc: true,
-          cta: 'Відкрити кредитну картку', flow: 'Оформлення кредитної картки «100 днів» — наступний крок', aaCap: 'Доступний кредитний ліміт', aaT: 'Відкрийте кредитну картку', aaS: '«100 днів» · пільговий період до 100 днів', mini: 'card-100.png', miniDim: true } }
+          cta: 'Відкрити кредитну картку', flow: 'Оформлення кредитної картки «100 днів» — наступний крок', aaCap: 'Кредитний ліміт уже схвалено', aaT: 'Відкрийте кредитну картку', aaS: '«100 днів» · до 100 днів без %', mini: 'card-100.png', miniDim: true } }
     ]
   };
 
@@ -2702,9 +2740,9 @@
   function accHTML(acc, i) {
     return [acc].map((acc) => {
       if (acc.ghost) {
-        return '<div class="aa-w aa-ghost"><div class="wr" data-ghost="1"><span class="aa-ribbon">Тільки для вас</span>' +
-          '<div class="aa-acc"><div class="tx">' + money(acc.value, '₴', true) + '<div class="cap">' + acc.gh.aaCap + '</div></div></div>' +
-          '<div class="sep"></div><div class="aa-card"><img class="mini" src="assets/' + acc.gh.mini + '" alt=""' + (acc.gh.miniDim ? ' style="filter:brightness(.55)"' : '') + '><span class="tx"><b>' + acc.gh.aaT + '</b><span>' + acc.gh.aaS + '</span></span><img src="assets/dt-go-right.svg" width="20" height="20" alt=""></div></div></div>';
+        return '<div class="aa-w aa-ghost"><div class="wr" data-ghost="1">' +
+          '<div class="aa-gh-top"><div class="tx">' + money(acc.value, '₴', true) + '<div class="cap">' + acc.gh.aaCap + '</div><div class="cap">' + acc.gh.aaS + '</div></div>' + aniHTML(acc.gh.art3d, 'aa-gh-art') + '</div>' +
+          '<div class="aa-gh-act"><span>' + acc.gh.cta + '</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div></div></div>';
       }
       const isAcct = acc.kind === 'account';
       // Account caption keeps the account's product name even after its main card is swapped
@@ -3132,31 +3170,43 @@
   suRail.addEventListener('dragstart', (e) => e.preventDefault());
 
 
-  // DS 4.0 «Avatar / Contents=Icon»: turn the legacy coloured squircles (details, services, support) into DS avatars.
-  // Old squircle colour -> DS Appearance (DS has no blue appearance: blue/grey/dark map to Default).
-  const AV_MAP = { 'sv-sq-purple.svg': 'info', 'sv-sq-green.svg': 'success', 'sv-sq-lime.svg': 'success', 'sv-sq-orange.svg': 'warning',
-    'sv-sq-brown.svg': 'warning', 'sv-sq-red.svg': 'danger', 'sv-sq-blue.svg': 'default', 'sv-sq-grey.svg': 'default',
-    'dt-sq-dark.svg': 'default', 'dt-sq-blue.svg': 'default', 'sv-sq-yellow.svg': 'accent' };
+  // DS 4.0 «Squircle», Shape = Rounded: every legacy coloured squircle (card details, services, profile, support) becomes a DS squircle.
+  // Appearance is assigned per action (by its glyph); unknown ones fall back by the old colour. Only non-deprecated appearances.
+  const SQ_BY_GLYPH = {
+    // Card details
+    'dt-invoice.svg': 'default', 'dt-premium-w.svg': 'a4', 'dt-apple-w.svg': 'a3', 'dt-locked-w.svg': 'a6', 'dt-card-settings-w.svg': 'a3',
+    'dt-card-pin-w.svg': 'interactive', 'dt-card-credit-w.svg': 'success', 'dt-card-add-w.svg': 'a3', 'dt-suitcase-w.svg': 'a6',
+    'dt-office-w.svg': 'a2', 'dt-bell-w.svg': 'warning', 'dt-mobile-w.svg': 'info', 'dt-branch.svg': 'default',
+    // Services
+    'sv-card-out.svg': 'a2', 'sv-invoice.svg': 'info', 'sv-mobile.svg': 'a1', 'sv-cur-transfer.svg': 'warning', 'sv-exchange.svg': 'a2',
+    'sv-money.svg': 'a3', 'sv-deposit.svg': 'a6', 'sv-insurance.svg': 'danger', 'sv-bank.svg': 'a4', 'sv-heart.svg': 'a5', 'sv-house.svg': 'warning',
+    // Profile
+    'pr-case.svg': 'a6', 'pr-man.svg': 'a2', 'pr-premium.svg': 'default', 'pr-people.svg': 'warning', 'pr-docs.svg': 'a5', 'pr-scheme.svg': 'info',
+    'pr-invoice-info.svg': 'success', 'pr-locked.svg': 'a1', 'pr-settings.svg': 'a3', 'pr-exit.svg': 'danger'
+  };
+  const SQ_BY_COLOUR = { purple: 'info', green: 'a2', lime: 'success', orange: 'warning', brown: 'a1', red: 'danger', blue: 'a3', grey: 'a6', yellow: 'warning', dark: 'default' };
   const SUP_AV = { 'sup-headphones.svg': ['info', 'sup-headphones-g.svg'], 'sup-faq.svg': ['default', 'sup-faq-g.svg'], 'sup-atm.svg': ['danger', 'sup-atm-g.svg'] };
-  const avIcon = (src) => '<i style="--m:url(' + src + ')"></i>';
-  function dsAvatars(root) {
-    root.querySelectorAll('.dl-row .sq32').forEach((el) => {
+  const fileOf = (s) => (s || '').split('/').pop();
+  const sqAp = (glyph, bg) => SQ_BY_GLYPH[fileOf(glyph)] || SQ_BY_COLOUR[(fileOf(bg).match(/sq-([a-z]+)/) || [])[1]] || 'default';
+  const sqIcon = (src) => '<i style="--m:url(' + src + ')"></i>';
+  function dsSquircles(root) {
+    root.querySelectorAll('.dl-row .sq32, #profile .sq').forEach((el) => {
       const imgs = el.querySelectorAll('img'); if (imgs.length < 2) return;
-      const ap = AV_MAP[imgs[0].getAttribute('src').split('/').pop()] || 'default';
-      el.className = 'sq32 av av-32'; el.dataset.ap = ap; el.innerHTML = avIcon(imgs[1].getAttribute('src'));
+      el.dataset.ap = sqAp(imgs[1].getAttribute('src'), imgs[0].getAttribute('src'));
+      el.className = el.className.replace(/\s*\bdsq\S*/g, '') + ' dsq dsq-32'; el.innerHTML = sqIcon(imgs[1].getAttribute('src'));
     });
     root.querySelectorAll('.sqs').forEach((el) => {
       const m = (el.getAttribute('style') || '').match(/url\(([^)]+)\)/), img = el.querySelector('img'); if (!m || !img) return;
-      el.className = 'sqs av av-32'; el.dataset.ap = AV_MAP[m[1].split('/').pop()] || 'default';
-      el.removeAttribute('style'); el.innerHTML = avIcon(img.getAttribute('src'));
+      el.className = 'sqs dsq dsq-32'; el.dataset.ap = sqAp(img.getAttribute('src'), m[1]);
+      el.removeAttribute('style'); el.innerHTML = sqIcon(img.getAttribute('src'));
     });
     root.querySelectorAll('.support button > img').forEach((img) => {
-      const k = SUP_AV[img.getAttribute('src').split('/').pop()]; if (!k) return;
-      img.outerHTML = '<span class="av av-44" data-ap="' + k[0] + '">' + avIcon('assets/' + k[1]) + '</span>';
+      const k = SUP_AV[fileOf(img.getAttribute('src'))]; if (!k) return;
+      img.outerHTML = '<span class="dsq dsq-44" data-ap="' + k[0] + '">' + sqIcon('assets/' + k[1]) + '</span>';
     });
   }
-  dsAvatars(document);
-  new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1 && n.querySelector && n.querySelector('.sqs[style], .sq32 img')) dsAvatars(n); })))
+  dsSquircles(document);
+  new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1 && n.querySelector && n.querySelector('.sqs[style], .sq32 img, #profile .sq img')) dsSquircles(n); })))
     .observe(document.body, { childList: true, subtree: true });
   function setAv(v, silent) {
     document.documentElement.dataset.av = v;

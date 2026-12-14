@@ -764,3 +764,12 @@ These only change the personal profile. ФОП is unchanged.
   - **Tokens:** DS Foundation Beta `Bg/Info`, `Bg/Success`, `Bg/Warning`, `Bg/Error`, `Bg/Mono` (each with its `-Subtle` pair) and `Surface/Accent/Primary`. The dark theme uses the «Accent Dark / Inverted» mode values.
   - **Old colour → appearance:** purple → Info; green and lime → Success; orange and brown → Warning; red → Danger; blue, grey and dark → Default (DS has no blue appearance); yellow → Accent.
   - **Panel «Іконки»:** Solid (token background, inverted glyph) or Subtle (`-Subtle` background, glyph in the base token). The choice persists and is also available as `?av=subtle`.
+
+### Follow-up (review 6)
+
+- **Icon squircles → DS 4.0 «Squircle», Shape = Rounded** (UDS RB Mobile 4.0.0 Beta): Small 32 / icon 16, Large 44 / icon 20, in card details, services, profile and the support widget.
+  Allowed appearances only: Default, Accent 1–6, Danger, Info, Success, Warning, Interactive (no deprecated Infographic 01/05/07/10).
+  Tokens from DS Foundation (Beta): `Bg/<Appearance>` + `Fg/On <Appearance>` (Solid), `Bg/<Appearance>-Subtle` + `Fg/On <Appearance>-Subtle` (Subtle); light = «Neutral», dark = «Accent Dark».
+  Card details: Рахунок — Default; Обслуговування пакету — Accent 4; Apple Pay — Accent 3; Заблокувати — Accent 6; Перевипустити — Accent 3; PIN — Interactive;
+  Додаткова картка — Accent 3; Заява на зарплату — Accent 6. Panel «Іконки (DS 4.0 Squircle)»: Solid / Subtle (Interactive has no Subtle — stays Solid).
+- **All accounts · ghost product (variant B)**: account-shaped card on the offer-banner gradient (yellow → white), 3D animated card art, «Кредитний ліміт уже схвалено», action row «Відкрити кредитну картку ›». No «Тільки для вас» ribbon.

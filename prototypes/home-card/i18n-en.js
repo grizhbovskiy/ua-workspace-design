@@ -61,7 +61,7 @@
     // All accounts
     'Назад': 'Back', 'Рахунки у гривні': 'Accounts in hryvnia', 'Рахунки у доларах США': 'Accounts in US dollars', 'Рахунки у євро': 'Accounts in euro',
     'Нова картка до рахунку': 'New card for the account', 'Відкрити новий рахунок': 'Open a new account', 'Тільки для вас': 'Just for you',
-    'Відкрийте кредитну картку': 'Open a credit card', '«100 днів» · пільговий період до 100 днів': '“100 Days” · grace period up to 100 days',
+    'Відкрийте кредитну картку': 'Open a credit card', 'Кредитний ліміт уже схвалено': 'Credit limit already approved', '«100 днів» · до 100 днів без %': '“100 Days” · up to 100 days interest-free', 'Відкриття онлайн за кілька хвилин': 'Open online in a few minutes', '(DS 4.0 Squircle)': '(DS 4.0 Squircle)', '«100 днів» · пільговий період до 100 днів': '“100 Days” · grace period up to 100 days',
     'Дії з рахунком': 'Account actions', 'Показувати на головній': 'Show on home', 'Показується на головній': 'Shown on home',
     'Приховано на головній': 'Hidden from home', 'Порядок карток на головній': 'Card order on home',
     // Context menu
