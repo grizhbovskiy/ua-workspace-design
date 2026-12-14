@@ -826,11 +826,13 @@
   .su-tile.done .su-cap { display: none; }
   .su-tile.done .su-ok { display: inline-flex; }
   /* «Показати більше»: yellow arrow button + label */
-  .su-more { width: 120px; gap: 8px; padding: 0 12px; cursor: pointer;
+  /* Same size as the step cards: 68 px icon zone (centred 48 px yellow button) + title and caption */
+  .su-more { gap: 10px; padding: 0 14px 0 8px; cursor: pointer;
         background: linear-gradient(160deg, var(--surface-baseline) 0%, color-mix(in srgb, var(--surface-accent) 14%, var(--surface-baseline)) 100%); transition: transform .2s var(--ease); }
   .su-more:active { transform: scale(.97); }
-  .su-more b { font-size: 14px; line-height: 18px; font-weight: 500; color: var(--tint-primary); }
-  .su-more-ic { flex: none; width: 40px; height: 40px; border-radius: 20px; background: var(--surface-accent); display: flex; align-items: center; justify-content: center;
+  .su-more-zone { flex: none; width: 68px; height: 68px; display: flex; align-items: center; justify-content: center; }
+  .su-more .su-tx b { margin-bottom: 2px; }
+  .su-more-ic { flex: none; width: 48px; height: 48px; border-radius: 24px; background: var(--surface-accent); display: flex; align-items: center; justify-content: center;
         box-shadow: 0 4px 10px -4px rgba(43,45,51,.35); transition: transform .3s var(--spring); }
   .su-more:hover .su-more-ic { transform: translateX(3px); }
   .controls .seg2.su-seg { display: grid; grid-template-columns: 1fr 1fr; }
@@ -1297,7 +1299,7 @@
           <div class="su-tile" data-k="topup" data-art="nac3d-topup.png"><div class="su-tx"><b>Внесіть кошти на рахунок</b><span class="su-cap">З картки будь-якого банку</span><span class="su-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Виконано</span></div></div>
           <div class="su-tile" data-k="first" data-art="nac3d-first.png"><div class="su-tx"><b>Зробіть першу операцію</b><span class="su-cap">Оплатіть покупку карткою</span><span class="su-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Виконано</span></div></div>
           <div class="su-tile" data-k="mobile" data-art="nac3d-mobile.png"><div class="su-tx"><b>Поповніть мобільний</b><span class="su-cap">Без комісії, за секунди</span><span class="su-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Виконано</span></div></div>
-          <button class="su-tile su-more" data-step="more"><span class="su-more-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B2D33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><b>Показати більше</b></button>
+          <button class="su-tile su-more" data-step="more"><span class="su-more-zone"><span class="su-more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2D33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></span><span class="su-tx"><b>Показати більше</b><span class="su-cap">Усі кроки налаштування</span></span></button>
         </div></div>
         <div class="su-dots" id="suDots" aria-hidden="true"></div>
       </section>

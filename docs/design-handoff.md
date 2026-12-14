@@ -751,6 +751,6 @@ These only change the personal profile. ФОП is unchanged.
   - Done segments use State=Accent, which is `DS/Color/Bg/Interactive` (#007176).
 - **Step cards:** horizontal, 262 × 84. The animated art (68 px) is on the left; the title and a short caption are on the right. The captions are placeholder copy until approved.
   - Apple Wallet uses the new stacked-cards art.
-  - «Показати більше» is a compact 120 px card.
+  - «Показати більше» is the same size as the step cards (262 × 84): a 48 px yellow arrow button in the 68 px art zone, plus the title and the caption «Усі кроки налаштування».
 - **Done steps:** a done card moves to the end of the rail, just before «Показати більше». Its art fades and stops animating, and the caption is replaced by «✓ Виконано» in the stepper colour. Undone steps always come first. Reordering animates with FLIP.
 - **Prototype panel:** «Кроки налаштування NAC (виконані)» has four toggles. Turning one on switches to NAC, marks the step done and scrolls the rail to that card. The state persists in localStorage and in `?done=wallet,topup,…`.
