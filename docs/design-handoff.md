@@ -770,6 +770,6 @@ These only change the personal profile. ФОП is unchanged.
 - **Icon squircles → DS 4.0 «Squircle», Shape = Rounded** (UDS RB Mobile 4.0.0 Beta): Small 32 / icon 16, Large 44 / icon 20, in card details, services, profile and the support widget.
   Allowed appearances only: Default, Accent 1–6, Danger, Info, Success, Warning, Interactive (no deprecated Infographic 01/05/07/10).
   Tokens from DS Foundation (Beta): `Bg/<Appearance>` + `Fg/On <Appearance>` (Solid), `Bg/<Appearance>-Subtle` + `Fg/On <Appearance>-Subtle` (Subtle); light = «Neutral», dark = «Accent Dark».
-  Card details: Рахунок — Default; Обслуговування пакету — Accent 4; Apple Pay — Accent 3; Заблокувати — Accent 6; Перевипустити — Accent 3; PIN — Interactive;
-  Додаткова картка — Accent 3; Заява на зарплату — Accent 6. Panel «Іконки (DS 4.0 Squircle)»: Solid / Subtle (Interactive has no Subtle — stays Solid).
+  Card details: Рахунок — Default; Обслуговування пакету — Accent 4; Apple Pay — Accent 1; Заблокувати — Danger; Перевипустити — Accent 3; PIN — Interactive;
+  Додаткова картка — Accent 5; Заява на зарплату — Accent 6 (no colour repeats inside a block). Panel «Іконки (DS 4.0 Squircle)»: Solid / Subtle (Interactive has no Subtle — stays Solid).
 - **All accounts · ghost product (variant B)**: account-shaped card on the offer-banner gradient (yellow → white), 3D animated card art, «Кредитний ліміт уже схвалено», action row «Відкрити кредитну картку ›». No «Тільки для вас» ribbon.
