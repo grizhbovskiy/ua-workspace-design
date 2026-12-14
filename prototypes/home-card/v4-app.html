@@ -838,6 +838,37 @@
   .controls .seg2.su-seg { display: grid; grid-template-columns: 1fr 1fr; }
   .controls .seg2.su-seg button.on { background: #007176; }
 
+
+  /* DS 4.0 Beta «Avatar» (UDS RB Mobile 4.0.0 Beta), Contents=Icon: circle, Extra Small 32 / icon 16, Small 44 / icon 20.
+     Tokens (DS Foundation Beta): Bg/Info, Bg/Success, Bg/Warning, Bg/Error, Bg/Mono (+ -Subtle), Surface/Accent/Primary.
+     Solid: token background + inverted glyph. Subtle: -Subtle background + glyph in the base token. Panel: «Іконки». */
+  :root {
+    --ds-bg-mono: #2B2D33; --ds-bg-mono-subtle: rgba(43,45,51,.10); --ds-bg-info: #782BD3; --ds-bg-info-subtle: #E2D7FF;
+    --ds-bg-success: #2E7600; --ds-bg-success-subtle: #C1EDB3; --ds-bg-warning: #9E4500; --ds-bg-warning-subtle: #FFD6A8;
+    --ds-bg-error: #B41D34; --ds-bg-error-subtle: #FFD1D0; --ds-surface-accent: #FEE600; --ds-on-solid: #FFFFFF; --ds-on-accent: #2B2D33;
+  }
+  html.theme-dark {   /* «Accent Dark / Inverted» mode values */
+    --ds-bg-mono: #FFFFFF; --ds-bg-mono-subtle: rgba(255,255,255,.10); --ds-bg-info: #C7ADFF; --ds-bg-info-subtle: #43296D;
+    --ds-bg-success: #88D56D; --ds-bg-success-subtle: #244418; --ds-bg-warning: #FFA838; --ds-bg-warning-subtle: #5A2D13;
+    --ds-bg-error: #FF9F9F; --ds-bg-error-subtle: #691922; --ds-on-solid: #2B2D33;
+  }
+  .av { position: relative; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: var(--av-bg); }
+  .av > i { display: block; width: var(--av-ic); height: var(--av-ic); background: var(--av-fg); -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+  .av.av-32 { width: 32px; height: 32px; --av-ic: 16px; }
+  .av.av-44 { width: 44px; height: 44px; --av-ic: 20px; }
+  .av[data-ap="default"] { --av-bg: var(--ds-bg-mono); --av-fg: var(--ds-on-solid); }
+  .av[data-ap="info"]    { --av-bg: var(--ds-bg-info); --av-fg: var(--ds-on-solid); }
+  .av[data-ap="success"] { --av-bg: var(--ds-bg-success); --av-fg: var(--ds-on-solid); }
+  .av[data-ap="warning"] { --av-bg: var(--ds-bg-warning); --av-fg: var(--ds-on-solid); }
+  .av[data-ap="danger"]  { --av-bg: var(--ds-bg-error); --av-fg: var(--ds-on-solid); }
+  .av[data-ap="accent"]  { --av-bg: var(--ds-surface-accent); --av-fg: var(--ds-on-accent); }
+  html[data-av="subtle"] .av[data-ap="default"] { --av-bg: var(--ds-bg-mono-subtle); --av-fg: var(--ds-bg-mono); }
+  html[data-av="subtle"] .av[data-ap="info"]    { --av-bg: var(--ds-bg-info-subtle); --av-fg: var(--ds-bg-info); }
+  html[data-av="subtle"] .av[data-ap="success"] { --av-bg: var(--ds-bg-success-subtle); --av-fg: var(--ds-bg-success); }
+  html[data-av="subtle"] .av[data-ap="warning"] { --av-bg: var(--ds-bg-warning-subtle); --av-fg: var(--ds-bg-warning); }
+  html[data-av="subtle"] .av[data-ap="danger"]  { --av-bg: var(--ds-bg-error-subtle); --av-fg: var(--ds-bg-error); }
+  .support .av { margin-bottom: -4px; }
+
   /* Table cell (rates) */
   .trow { display: flex; align-items: center; min-height: 56px; }
   .trow .flag { width: 32px; height: 20px; margin: 0 16px; flex: none; object-fit: cover; }
@@ -1334,7 +1365,6 @@
       <div class="widget"><div class="w-wrap">
         <div class="w-head">Підтримка</div>
         <div class="support">
-          <button><img src="assets/sup-chat.svg" width="40" height="40" alt=""><span class="lbl">Написати в чат</span></button>
           <button><img src="assets/sup-headphones.svg" width="40" height="40" alt=""><span class="lbl">Служба<br>підтримки</span></button>
           <button><img src="assets/sup-faq.svg" width="40" height="40" alt=""><span class="lbl">Поширені<br>запитання</span></button>
           <button><img src="assets/sup-atm.svg" width="40" height="40" alt=""><span class="lbl">Мапа банкоматів</span></button>
@@ -1577,6 +1607,7 @@
   <div class="seg2" id="segSeg"><button data-v="std">Звичайний</button><button data-v="nac">NAC</button><button data-v="closed">Закрив рахунки</button></div>
   <span class="c-ttl" style="margin:0">Кроки налаштування NAC <small>(виконані)</small></span>
   <div class="seg2 su-seg" id="suSeg"><button data-k="wallet">Apple Wallet</button><button data-k="topup">Внести кошти</button><button data-k="first">Перша операція</button><button data-k="mobile">Мобільний</button></div>
+  <div class="sw-row"><span class="c-ttl" style="margin:0">Іконки <small>(DS 4.0 Avatar)</small></span><div class="seg2" id="avSeg" style="width:140px"><button data-v="solid">Solid</button><button data-v="subtle">Subtle</button></div></div>
   <div class="sw-row"><span class="c-ttl" style="margin:0">Тема</span><div class="seg2" id="themeSeg" style="width:140px"><button data-v="light">Світла</button><button data-v="dark">Темна</button></div></div>
   <label>Видима смуга <input id="peek" type="range" min="64" max="110" step="1" value="81"></label>
   <span class="c-ttl" style="margin:0">Прихований баланс (подвійний тап)</span>
@@ -2915,11 +2946,11 @@
     document.querySelectorAll('#bnColors button').forEach((b) => b.classList.toggle('on', b.dataset.c === id));
     document.querySelector('#bnColors span').textContent = c.n;
     drawStyleButtons(document.querySelector('.bn-styles[data-target="other"]'), c);
-    try { localStorage.setItem('rbua4-banner-color-other', id); } catch (e) {}
+    try { localStorage.setItem('rbua4-banner-color-other-26', id); } catch (e) {}
   }
   const BN_TARGETS = {
     home:  { rails: () => [bnRail], key: 'rbua4-banner-style-26', param: 'banner', def: 'fig' },
-    other: { rails: () => [aaBn], key: 'rbua4-banner-style-other', param: 'banner2', def: 'l1' },
+    other: { rails: () => [aaBn], key: 'rbua4-banner-style-other-26', param: 'banner2', def: 'fig' },
     ghost: { rails: () => [ghostWrap], key: 'rbua4-ghost-style-26', param: 'ghost', def: 'fig' }
   };
   // Colour sets for the ghost product banner
@@ -2957,8 +2988,8 @@
   bnColors.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setBannerColor(b.dataset.c); });
   const bnQS = new URLSearchParams(location.search);
   let bnC = bnQS.get('color2');
-  if (!bnC) { try { bnC = localStorage.getItem('rbua4-banner-color-other'); } catch (e) {} }
-  setBannerColor(BN_COLORS.some((x) => x.id === bnC) ? bnC : 'a3');
+  if (!bnC) { try { bnC = localStorage.getItem('rbua4-banner-color-other-26'); } catch (e) {} }
+  setBannerColor(BN_COLORS.some((x) => x.id === bnC) ? bnC : 'a4');   // same as the home FOP banner
   const ghColors = document.getElementById('ghColors');
   ghColors.innerHTML = GH_COLORS.map((c) => '<button data-c="' + c.id + '" title="' + c.n + '" aria-label="' + c.n + '" style="background:linear-gradient(135deg,' + c.d[0] + ',' + c.d[2] + ')"></button>').join('') + '<span></span>';
   ghColors.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setGhostColor(b.dataset.c); });
@@ -3099,6 +3130,45 @@
   new MutationObserver(suMeasure).observe(phone, { attributes: true, attributeFilter: ['class'] });
   requestAnimationFrame(suMeasure);
   suRail.addEventListener('dragstart', (e) => e.preventDefault());
+
+
+  // DS 4.0 «Avatar / Contents=Icon»: turn the legacy coloured squircles (details, services, support) into DS avatars.
+  // Old squircle colour -> DS Appearance (DS has no blue appearance: blue/grey/dark map to Default).
+  const AV_MAP = { 'sv-sq-purple.svg': 'info', 'sv-sq-green.svg': 'success', 'sv-sq-lime.svg': 'success', 'sv-sq-orange.svg': 'warning',
+    'sv-sq-brown.svg': 'warning', 'sv-sq-red.svg': 'danger', 'sv-sq-blue.svg': 'default', 'sv-sq-grey.svg': 'default',
+    'dt-sq-dark.svg': 'default', 'dt-sq-blue.svg': 'default', 'sv-sq-yellow.svg': 'accent' };
+  const SUP_AV = { 'sup-headphones.svg': ['info', 'sup-headphones-g.svg'], 'sup-faq.svg': ['default', 'sup-faq-g.svg'], 'sup-atm.svg': ['danger', 'sup-atm-g.svg'] };
+  const avIcon = (src) => '<i style="--m:url(' + src + ')"></i>';
+  function dsAvatars(root) {
+    root.querySelectorAll('.dl-row .sq32').forEach((el) => {
+      const imgs = el.querySelectorAll('img'); if (imgs.length < 2) return;
+      const ap = AV_MAP[imgs[0].getAttribute('src').split('/').pop()] || 'default';
+      el.className = 'sq32 av av-32'; el.dataset.ap = ap; el.innerHTML = avIcon(imgs[1].getAttribute('src'));
+    });
+    root.querySelectorAll('.sqs').forEach((el) => {
+      const m = (el.getAttribute('style') || '').match(/url\(([^)]+)\)/), img = el.querySelector('img'); if (!m || !img) return;
+      el.className = 'sqs av av-32'; el.dataset.ap = AV_MAP[m[1].split('/').pop()] || 'default';
+      el.removeAttribute('style'); el.innerHTML = avIcon(img.getAttribute('src'));
+    });
+    root.querySelectorAll('.support button > img').forEach((img) => {
+      const k = SUP_AV[img.getAttribute('src').split('/').pop()]; if (!k) return;
+      img.outerHTML = '<span class="av av-44" data-ap="' + k[0] + '">' + avIcon('assets/' + k[1]) + '</span>';
+    });
+  }
+  dsAvatars(document);
+  new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1 && n.querySelector && n.querySelector('.sqs[style], .sq32 img')) dsAvatars(n); })))
+    .observe(document.body, { childList: true, subtree: true });
+  function setAv(v, silent) {
+    document.documentElement.dataset.av = v;
+    document.querySelectorAll('#avSeg button').forEach((b) => b.classList.toggle('on', b.dataset.v === v));
+    try { localStorage.setItem('rbua4-av', v); } catch (e) {}
+  }
+  document.querySelectorAll('#avSeg button').forEach((b) => b.addEventListener('click', () => setAv(b.dataset.v)));
+  {
+    let v = new URLSearchParams(location.search).get('av');
+    if (!v) { try { v = localStorage.getItem('rbua4-av'); } catch (e) {} }
+    setAv(v === 'subtle' ? 'subtle' : 'solid', true);
+  }
 
   // Live status-bar clock (iOS format H:MM, no leading zero), updates on the minute
   const tickClock = () => {

@@ -754,3 +754,13 @@ These only change the personal profile. ФОП is unchanged.
   - «Показати більше» is the same size as the step cards (262 × 84): a 48 px yellow arrow button in the 68 px art zone, plus the title and the caption «Усі кроки налаштування».
 - **Done steps:** a done card moves to the end of the rail, just before «Показати більше». Its art fades and stops animating, and the caption is replaced by «✓ Виконано» in the stepper colour. Undone steps always come first. Reordering animates with FLIP.
 - **Prototype panel:** «Кроки налаштування NAC (виконані)» has four toggles. Turning one on switches to NAC, marks the step done and scrolls the rail to that card. The state persists in localStorage and in `?done=wallet,topup,…`.
+
+### Follow-up (review 5)
+
+- **Усі рахунки banner:** the default style is now DS 2026 (`fig`), the same banner as on home: FOP 3D art, pill and the Accent 4-Subtle colour. The storage keys were bumped, so old saved L1 or blue choices do not override it.
+- **Підтримка widget:** «Написати в чат» was removed. Three actions remain: Служба підтримки, Поширені запитання, Мапа банкоматів.
+- **Icons on DS 4.0 «Avatar» (Contents=Icon)** in card details, Послуги (tiles, list cells, utilities) and Підтримка:
+  - **Shape and size:** a circle. Extra Small is 32 px with a 16 px glyph; Small (Підтримка) is 44 px with a 20 px glyph.
+  - **Tokens:** DS Foundation Beta `Bg/Info`, `Bg/Success`, `Bg/Warning`, `Bg/Error`, `Bg/Mono` (each with its `-Subtle` pair) and `Surface/Accent/Primary`. The dark theme uses the «Accent Dark / Inverted» mode values.
+  - **Old colour → appearance:** purple → Info; green and lime → Success; orange and brown → Warning; red → Danger; blue, grey and dark → Default (DS has no blue appearance); yellow → Accent.
+  - **Panel «Іконки»:** Solid (token background, inverted glyph) or Subtle (`-Subtle` background, glyph in the base token). The choice persists and is also available as `?av=subtle`.
