@@ -129,7 +129,7 @@
     'Завершіть налаштування': 'Finish setting up', 'Виконайте кілька простих кроків, аби скористатися усіма можливостями MyRaif.': 'Complete a few simple steps to use everything MyRaif offers.',
     'Додайте картку в Apple\u00a0Wallet': 'Add your card to Apple Wallet', 'Додайте картку в Apple Wallet': 'Add your card to Apple Wallet',
     'Внесіть кошти на рахунок': 'Add money to your account', 'Зробіть першу операцію': 'Make your first transaction', 'Поповніть мобільний': 'Top up your mobile',
-    'Показати більше': 'Show more', 'Усі кроки налаштування': 'All setup steps', 'Тут будуть показані ваші нещодавні операції.': 'Your recent transactions will appear here.',
+    'Показати більше': 'Show more', 'Платіть телефоном на касі': 'Pay by phone at the till', 'З картки будь-якого банку': 'From any bank card', 'Оплатіть покупку карткою': 'Pay for a purchase by card', 'Без комісії, за секунди': 'No fee, in seconds', 'Виконано': 'Done', 'Кроки налаштування NAC': 'NAC setup steps', '(виконані)': '(done)', 'Внести кошти': 'Add money', 'Перша операція': 'First payment', 'Мобільний': 'Mobile', 'Усі кроки налаштування': 'All setup steps', 'Тут будуть показані ваші нещодавні операції.': 'Your recent transactions will appear here.',
     'Крок виконано': 'Step done', 'Налаштування завершено': 'Setup complete', 'Усі кроки налаштування — наступний крок прототипу': 'All setup steps — next prototype step',
     'Клієнт': 'Client', '(особистий профіль)': '(personal profile)', 'Звичайний': 'Regular', 'Закрив рахунки': 'Closed accounts',
     'Новий клієнт (NAC)': 'New client (NAC)', 'Клієнт закрив усі рахунки': 'Client closed all accounts', 'Звичайний клієнт': 'Regular client',
@@ -149,6 +149,7 @@
     'Surface / Accent — як у v2': 'Surface / Accent — as in v2', 'Нейтральна плитка + жовті деталі (рекомендую)': 'Neutral tile + yellow details (recommended)', 'Плитка в кольорі рахунку': 'Tile in the account colour', 'Прозора плитка з тонким контуром': 'Transparent tile with a hairline border', 'Використано': 'Used', 'Оплатити': 'Pay', 'США': 'USA', 'ЄС': 'EU', 'Бізнес-профіль': 'Business profile'
   };
   const PAT = [
+    [/^(\d) з (\d)$/, (m) => m[1] + ' of ' + m[2]],
     [/^«(.+)» приховано на головній$/, (m) => '“' + t1(m[1]) + '” is hidden from home'],
     [/^«(.+)» знову на головній$/, (m) => '“' + t1(m[1]) + '” is back on home'],
     [/^«(.+)» тепер перша на головній$/, (m) => '“' + t1(m[1]) + '” is now first on home'],

@@ -800,22 +800,41 @@
   .su-dots { display: flex; justify-content: center; gap: 6px; padding: 4px 0 4px; }
   .su-dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(43,45,52,.2); transition: width .3s var(--ease), background .3s; }
   .su-dots i.on { width: 16px; background: var(--tint-primary); }
-  /* Setup tiles are informational (not tappable): title top-left, animated 3D art bottom-right */
+  /* «Завершіть налаштування» (variant B2): DS 4.0 Beta «Stepper Bar v2 / Progress» (Amount=4, Gap=Default) + counter,
+     horizontal informational step cards (art left, title + caption right). Done steps move to the end of the rail,
+     fade and show «✓ Виконано». */
+  .setup { --st-off: rgba(43,45,51,.10); /* DS/Color/Bg/Mono-Subtle */ --st-on: #007176; /* DS/Color/Bg/Interactive (State=Accent) */ }
+  html.theme-dark .setup { --st-off: rgba(255,255,255,.16); --st-on: #3BA9AD; }
+  .su-prog { display: flex; align-items: center; gap: 12px; padding: 0 16px; margin-top: 12px; }
+  .su-stepper { flex: 1; display: flex; gap: 8px; }
+  .su-stepper i { flex: 1; height: 4px; border-radius: 999px; background: var(--st-off); transition: background .4s var(--ease); }
+  .su-stepper i.on { background: var(--st-on); }
+  .su-cnt { font-size: 14px; line-height: 20px; color: var(--tint-secondary); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .su-rail { cursor: grab; -webkit-user-select: none; user-select: none; }
   .su-rail.drag { cursor: grabbing; }
-  .su-tile { position: relative; flex: none; width: 170px; height: 145px; border-radius: 16px; background: var(--surface-baseline); box-shadow: var(--elevation-1);
-        overflow: hidden; text-align: left; }
-  .su-tile b { position: absolute; left: 16px; top: 16px; right: 16px; font-size: 14px; line-height: 18px; font-weight: 500; color: var(--tint-primary); }
-  .su-tile .su-art { position: absolute; right: 2px; bottom: 0; width: 96px; height: 96px; }
-  /* «Показати більше»: yellow arrow button, label and caption, centred */
-  .su-more { width: 136px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; cursor: pointer;
+  .su-tile { position: relative; flex: none; width: 262px; height: 84px; display: flex; align-items: center; gap: 10px; padding: 0 14px 0 8px; border-radius: 16px;
+        background: var(--surface-baseline); box-shadow: var(--elevation-1); overflow: hidden; text-align: left; transition: background .3s, box-shadow .3s; }
+  .su-tile .su-art { position: relative; flex: none; width: 68px; height: 68px; transition: opacity .3s, filter .3s; }
+  .su-tx { min-width: 0; }
+  .su-tx b { display: block; margin-bottom: 2px; font-size: 14px; line-height: 18px; font-weight: 500; color: var(--tint-primary); transition: color .3s; }
+  .su-cap { display: block; font-size: 12px; line-height: 16px; color: var(--tint-secondary); }
+  .su-ok { display: none; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--st-on); }
+  .su-tile.done { background: color-mix(in srgb, var(--surface-baseline) 45%, var(--surface-background)); box-shadow: inset 0 0 0 1px var(--border-regular); }
+  .su-tile.done .su-art { opacity: .5; filter: saturate(.7); }
+  .su-tile.done .ani img { animation: none; }
+  .su-tile.done b { color: var(--tint-secondary); }
+  .su-tile.done .su-cap { display: none; }
+  .su-tile.done .su-ok { display: inline-flex; }
+  /* «Показати більше»: yellow arrow button + label */
+  .su-more { width: 120px; gap: 8px; padding: 0 12px; cursor: pointer;
         background: linear-gradient(160deg, var(--surface-baseline) 0%, color-mix(in srgb, var(--surface-accent) 14%, var(--surface-baseline)) 100%); transition: transform .2s var(--ease); }
   .su-more:active { transform: scale(.97); }
-  .su-more b { position: static; margin-top: 8px; font-size: 14px; line-height: 18px; }
-  .su-more-c { font-size: 12px; line-height: 16px; color: var(--tint-secondary); padding: 0 12px; }
-  .su-more-ic { width: 48px; height: 48px; border-radius: 24px; background: var(--surface-accent); display: flex; align-items: center; justify-content: center;
+  .su-more b { font-size: 14px; line-height: 18px; font-weight: 500; color: var(--tint-primary); }
+  .su-more-ic { flex: none; width: 40px; height: 40px; border-radius: 20px; background: var(--surface-accent); display: flex; align-items: center; justify-content: center;
         box-shadow: 0 4px 10px -4px rgba(43,45,51,.35); transition: transform .3s var(--spring); }
   .su-more:hover .su-more-ic { transform: translateX(3px); }
+  .controls .seg2.su-seg { display: grid; grid-template-columns: 1fr 1fr; }
+  .controls .seg2.su-seg button.on { background: #007176; }
 
   /* Table cell (rates) */
   .trow { display: flex; align-items: center; min-height: 56px; }
@@ -1249,14 +1268,15 @@
       </div></div>
 
       <section class="setup nac-only" id="setup" aria-label="Завершіть налаштування">
-        <h3>Завершіть налаштування <span id="suCount">(0/4)</span></h3>
+        <h3>Завершіть налаштування</h3>
         <p>Виконайте кілька простих кроків, аби скористатися усіма можливостями MyRaif.</p>
+        <div class="su-prog"><div class="su-stepper" id="suStepper" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="su-cnt" id="suCount">0 з 4</span></div>
         <div class="su-rail" id="suRail"><div class="su-track" id="suTrack">
-          <div class="su-tile" data-art="nac3d-wallet.png"><b>Додайте картку в Apple&nbsp;Wallet</b></div>
-          <div class="su-tile" data-art="nac3d-topup.png"><b>Внесіть кошти на рахунок</b></div>
-          <div class="su-tile" data-art="nac3d-first.png"><b>Зробіть першу операцію</b></div>
-          <div class="su-tile" data-art="nac3d-mobile.png"><b>Поповніть мобільний</b></div>
-          <button class="su-tile su-more" data-step="more"><span class="su-more-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2D33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><b>Показати більше</b><span class="su-more-c">Усі кроки налаштування</span></button>
+          <div class="su-tile" data-k="wallet" data-art="nac3d-wallet.png"><div class="su-tx"><b>Додайте картку в Apple&nbsp;Wallet</b><span class="su-cap">Платіть телефоном на касі</span><span class="su-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Виконано</span></div></div>
+          <div class="su-tile" data-k="topup" data-art="nac3d-topup.png"><div class="su-tx"><b>Внесіть кошти на рахунок</b><span class="su-cap">З картки будь-якого банку</span><span class="su-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Виконано</span></div></div>
+          <div class="su-tile" data-k="first" data-art="nac3d-first.png"><div class="su-tx"><b>Зробіть першу операцію</b><span class="su-cap">Оплатіть покупку карткою</span><span class="su-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Виконано</span></div></div>
+          <div class="su-tile" data-k="mobile" data-art="nac3d-mobile.png"><div class="su-tx"><b>Поповніть мобільний</b><span class="su-cap">Без комісії, за секунди</span><span class="su-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Виконано</span></div></div>
+          <button class="su-tile su-more" data-step="more"><span class="su-more-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B2D33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><b>Показати більше</b></button>
         </div></div>
         <div class="su-dots" id="suDots" aria-hidden="true"></div>
       </section>
@@ -1524,6 +1544,8 @@
   <div class="sw-row"><span class="c-ttl" style="margin:0">Мова</span><div class="seg2" id="langSeg" style="width:140px"><button data-v="uk">UA</button><button data-v="en">EN</button></div></div>
   <span class="c-ttl" style="margin:0">Клієнт <small>(особистий профіль)</small></span>
   <div class="seg2" id="segSeg"><button data-v="std">Звичайний</button><button data-v="nac">NAC</button><button data-v="closed">Закрив рахунки</button></div>
+  <span class="c-ttl" style="margin:0">Кроки налаштування NAC <small>(виконані)</small></span>
+  <div class="seg2 su-seg" id="suSeg"><button data-k="wallet">Apple Wallet</button><button data-k="topup">Внести кошти</button><button data-k="first">Перша операція</button><button data-k="mobile">Мобільний</button></div>
   <div class="sw-row"><span class="c-ttl" style="margin:0">Тема</span><div class="seg2" id="themeSeg" style="width:140px"><button data-v="light">Світла</button><button data-v="dark">Темна</button></div></div>
   <label>Видима смуга <input id="peek" type="range" min="64" max="110" step="1" value="81"></label>
   <span class="c-ttl" style="margin:0">Прихований баланс (подвійний тап)</span>
@@ -2255,7 +2277,7 @@
   utRail.addEventListener('pointercancel', utEnd);
 
   // Animated 3D art (DS 2026 banners): base image + separate splash strokes (bounce) + safe coin (hops into the slot)
-  var ANI = {"fop": {"base": "ani-fop-base.png", "ar": 1.0, "l": [["ani-fop-d1.png", 61.36, 9.47, 9.47, "0% 100%", "d"], ["ani-fop-d2.png", 66.67, 13.64, 13.26, "0% 100%", "d"], ["ani-fop-d3.png", 70.08, 22.35, 12.88, "0% 100%", "d"], ["ani-fop-d4.png", 79.17, 51.14, 8.33, "0% 0%", "d"], ["ani-fop-d5.png", 82.58, 56.44, 10.61, "0% 0%", "d"]]}, "credit": {"base": "ani-credit-base.png", "ar": 1.0, "l": [["ani-credit-d1.png", 68.94, 12.88, 10.98, "0% 100%", "d"], ["ani-credit-d2.png", 74.24, 17.8, 14.39, "0% 100%", "d"], ["ani-credit-d3.png", 77.65, 27.65, 13.26, "0% 100%", "d"]]}, "safe": {"base": "ani-safe-base.png", "ar": 1.0954, "l": [["ani-safe-d1.png", 60.61, 7.47, 12.12, "0% 100%", "d"], ["ani-safe-d2.png", 64.77, 14.52, 15.15, "0% 100%", "d"], ["ani-safe-d3.png", 67.05, 25.31, 14.77, "0% 100%", "d"], ["ani-safe-coin.png", 38.64, 14.11, 25.0, "50% 100%", "coin", "0 0, 100% 0, 100% 86.6%, 0 99.8%"]]}, "card100": {"base": "ani-card100-base.png", "ar": 1.0, "l": [["ani-card100-d1.png", 71.59, 8.33, 13.26, "0% 100%", "d"], ["ani-card100-d2.png", 77.65, 15.53, 17.05, "0% 100%", "d"], ["ani-card100-d3.png", 81.06, 27.27, 16.29, "0% 100%", "d"]]}, "nwallet": {"base": "ani-nwallet-base.png", "ar": 1.0, "l": [["ani-nwallet-d1.png", 58.33, 5.68, 11.36, "0% 100%", "d"], ["ani-nwallet-d2.png", 63.64, 13.26, 15.15, "0% 100%", "d"], ["ani-nwallet-d3.png", 65.53, 26.52, 13.26, "0% 100%", "d"]]}, "ntopup": {"base": "ani-ntopup-base.png", "ar": 1.0, "l": [["ani-ntopup-d1.png", 58.71, 5.68, 10.61, "0% 100%", "d"], ["ani-ntopup-d2.png", 63.64, 12.5, 14.02, "0% 100%", "d"], ["ani-ntopup-d3.png", 65.91, 24.24, 12.5, "0% 100%", "d"]]}, "nfirst": {"base": "ani-nfirst-base.png", "ar": 1.0, "l": [["ani-nfirst-d1.png", 54.92, 5.68, 11.36, "0% 100%", "d"], ["ani-nfirst-d2.png", 60.23, 13.26, 15.15, "0% 100%", "d"], ["ani-nfirst-d3.png", 62.12, 26.89, 13.64, "0% 100%", "d"]]}, "nmobile": {"base": "ani-nmobile-base.png", "ar": 1.0, "l": [["ani-nmobile-d1.png", 64.39, 6.44, 12.5, "0% 100%", "d"], ["ani-nmobile-d2.png", 69.32, 15.91, 17.42, "0% 100%", "d"], ["ani-nmobile-d3.png", 71.59, 30.68, 14.39, "0% 100%", "d"]]}, "raif": {"base": "ani-raif-base.png", "ar": 1.0, "l": [["ani-raif-d1.png", 70.45, 8.33, 15.53, "0% 100%", "d"], ["ani-raif-d2.png", 76.52, 18.18, 19.7, "0% 100%", "d"], ["ani-raif-d3.png", 79.17, 32.2, 18.18, "0% 100%", "d"]]}};
+  var ANI = {"fop": {"base": "ani-fop-base.png", "ar": 1.0, "l": [["ani-fop-d1.png", 61.36, 9.47, 9.47, "0% 100%", "d"], ["ani-fop-d2.png", 66.67, 13.64, 13.26, "0% 100%", "d"], ["ani-fop-d3.png", 70.08, 22.35, 12.88, "0% 100%", "d"], ["ani-fop-d4.png", 79.17, 51.14, 8.33, "0% 0%", "d"], ["ani-fop-d5.png", 82.58, 56.44, 10.61, "0% 0%", "d"]]}, "credit": {"base": "ani-credit-base.png", "ar": 1.0, "l": [["ani-credit-d1.png", 68.94, 12.88, 10.98, "0% 100%", "d"], ["ani-credit-d2.png", 74.24, 17.8, 14.39, "0% 100%", "d"], ["ani-credit-d3.png", 77.65, 27.65, 13.26, "0% 100%", "d"]]}, "safe": {"base": "ani-safe-base.png", "ar": 1.0954, "l": [["ani-safe-d1.png", 60.61, 7.47, 12.12, "0% 100%", "d"], ["ani-safe-d2.png", 64.77, 14.52, 15.15, "0% 100%", "d"], ["ani-safe-d3.png", 67.05, 25.31, 14.77, "0% 100%", "d"], ["ani-safe-coin.png", 38.64, 14.11, 25.0, "50% 100%", "coin", "0 0, 100% 0, 100% 86.6%, 0 99.8%"]]}, "card100": {"base": "ani-card100-base.png", "ar": 1.0, "l": [["ani-card100-d1.png", 71.59, 8.33, 13.26, "0% 100%", "d"], ["ani-card100-d2.png", 77.65, 15.53, 17.05, "0% 100%", "d"], ["ani-card100-d3.png", 81.06, 27.27, 16.29, "0% 100%", "d"]]}, "nwallet": {"base": "ani-nwallet-base.png", "ar": 1.0, "l": [["ani-nwallet-d1.png", 64.77, 6.06, 14.77, "0% 100%", "d"], ["ani-nwallet-d2.png", 70.45, 15.15, 18.94, "0% 100%", "d"], ["ani-nwallet-d3.png", 73.11, 28.79, 17.05, "0% 100%", "d"]]}, "ntopup": {"base": "ani-ntopup-base.png", "ar": 1.0, "l": [["ani-ntopup-d1.png", 58.71, 5.68, 10.61, "0% 100%", "d"], ["ani-ntopup-d2.png", 63.64, 12.5, 14.02, "0% 100%", "d"], ["ani-ntopup-d3.png", 65.91, 24.24, 12.5, "0% 100%", "d"]]}, "nfirst": {"base": "ani-nfirst-base.png", "ar": 1.0, "l": [["ani-nfirst-d1.png", 54.92, 5.68, 11.36, "0% 100%", "d"], ["ani-nfirst-d2.png", 60.23, 13.26, 15.15, "0% 100%", "d"], ["ani-nfirst-d3.png", 62.12, 26.89, 13.64, "0% 100%", "d"]]}, "nmobile": {"base": "ani-nmobile-base.png", "ar": 1.0, "l": [["ani-nmobile-d1.png", 64.39, 6.44, 12.5, "0% 100%", "d"], ["ani-nmobile-d2.png", 69.32, 15.91, 17.42, "0% 100%", "d"], ["ani-nmobile-d3.png", 71.59, 30.68, 14.39, "0% 100%", "d"]]}, "raif": {"base": "ani-raif-base.png", "ar": 1.0, "l": [["ani-raif-d1.png", 70.45, 8.33, 15.53, "0% 100%", "d"], ["ani-raif-d2.png", 76.52, 18.18, 19.7, "0% 100%", "d"], ["ani-raif-d3.png", 79.17, 32.2, 18.18, "0% 100%", "d"]]}};
   var ANI_OF = { 'bn3d-fop.png': 'fop', 'bn3d-credit.png': 'credit', 'bn3d-safe.png': 'safe', 'gh3d-card100.png': 'card100', 'gh3d-raif.png': 'raif',
     'nac3d-wallet.png': 'nwallet', 'nac3d-topup.png': 'ntopup', 'nac3d-first.png': 'nfirst', 'nac3d-mobile.png': 'nmobile' };
   var ANI_STAGGER = { nwallet: .22, nmobile: .12, raif: .4, credit: .12, ntopup: 0 };
@@ -2269,7 +2291,7 @@
         ? '<span class="a-clip" style="left:' + l[1] + '%;top:' + l[2] + '%;width:' + l[3] + '%;clip-path:polygon(' + l[6] + ')"><img class="a-' + l[5] + '" src="assets/' + l[0] + '" alt="" draggable="false"></span>'
         : '<img class="a-' + l[5] + '" src="assets/' + l[0] + '" alt="" draggable="false" style="left:' + l[1] + '%;top:' + l[2] + '%;width:' + l[3] + '%;transform-origin:' + l[4] + ';animation-delay:' + (l[5] === 'd' ? +((d++) * st).toFixed(2) : 0) + 's">').join('') + '</span>';
   }
-  document.querySelectorAll('.su-tile[data-art]').forEach((t) => t.insertAdjacentHTML('beforeend', aniHTML(t.dataset.art, 'su-art')));
+  document.querySelectorAll('.su-tile[data-art]').forEach((t) => t.insertAdjacentHTML('afterbegin', aniHTML(t.dataset.art, 'su-art')));
   // ---------- Offer banners carousel (same swipe mechanics as utilities) ----------
   const BANNERS = [
     { pill: 'Підвищений кешбек', t: 'Відкрити ФОП-рахунок', c: 'Отримайте до 400 ₴ кешбеку', ill: 'bn-briefcase.svg', art3d: 'bn3d-fop.png',
@@ -2991,6 +3013,47 @@
     if (e.target.closest('.su-more')) toast('Усі кроки налаштування — наступний крок прототипу');
   });
   window.addEventListener('resize', suMeasure);
+  // Done steps (panel «Кроки налаштування NAC»): undone first, done at the end (before «Показати більше»)
+  const SU_KEYS = ['wallet', 'topup', 'first', 'mobile'];
+  const suDone = new Set();
+  function suApply(focusKey) {
+    const tiles = SU_KEYS.map((k) => suTrack.querySelector('.su-tile[data-k="' + k + '"]'));
+    const visible = suRail.clientWidth > 0;
+    const before = visible ? new Map(tiles.map((t) => [t, t.offsetLeft])) : null;
+    const more = suTrack.querySelector('.su-more');
+    tiles.filter((t) => !suDone.has(t.dataset.k)).concat(tiles.filter((t) => suDone.has(t.dataset.k)))
+      .forEach((t) => { t.classList.toggle('done', suDone.has(t.dataset.k)); suTrack.insertBefore(t, more); });
+    document.querySelectorAll('#suStepper i').forEach((el, i) => el.classList.toggle('on', i < suDone.size));
+    document.getElementById('suCount').textContent = suDone.size + ' з 4';
+    document.querySelectorAll('#suSeg button').forEach((b) => b.classList.toggle('on', suDone.has(b.dataset.k)));
+    if (before) tiles.forEach((t) => {
+      const dx = before.get(t) - t.offsetLeft;
+      if (dx) t.animate([{ transform: 'translateX(' + dx + 'px)' }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    });
+    suMeasure();
+    const ft = focusKey && suTrack.querySelector('.su-tile[data-k="' + focusKey + '"]');
+    if (ft && su.stops.length > 1) suGo(su.stops.reduce((bi, v, i) => (Math.abs(v - (ft.offsetLeft - 16)) < Math.abs(su.stops[bi] - (ft.offsetLeft - 16)) ? i : bi), 0));
+  }
+  function suSave() {
+    const v = SU_KEYS.filter((k) => suDone.has(k)).join(',');
+    try { localStorage.setItem('rbua2-su-done', v); } catch (e) {}
+    const q = new URLSearchParams(location.search);
+    if (v) q.set('done', v); else q.delete('done');
+    const qs = q.toString().replace(/%2C/g, ','); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+  }
+  document.querySelectorAll('#suSeg button').forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.k;
+    if (suDone.has(k)) suDone.delete(k); else suDone.add(k);
+    suSave();
+    if (state.seg !== 'nac' || state.profile !== 'personal') { setSeg('nac'); requestAnimationFrame(() => suApply(k)); }
+    else suApply(k);
+  }));
+  {
+    let dv = bnQS.get('done');
+    if (dv === null) { try { dv = localStorage.getItem('rbua2-su-done'); } catch (e) {} }
+    (dv || '').split(',').forEach((k) => { if (SU_KEYS.includes(k)) suDone.add(k); });
+    suApply();
+  }
   new MutationObserver(suMeasure).observe(phone, { attributes: true, attributeFilter: ['class'] });
   requestAnimationFrame(suMeasure);
   suRail.addEventListener('dragstart', (e) => e.preventDefault());

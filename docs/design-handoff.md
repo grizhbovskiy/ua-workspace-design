@@ -742,3 +742,15 @@ These only change the personal profile. ФОП is unchanged.
   | Перша операція | Pendulum swing | Strokes wave |
   | Поповніть мобільний | Phone-ring buzz | Strokes flash |
   | Райфкарта ghost | Slow levitation | Strokes twinkle |
+
+### Follow-up (review 4): «Завершіть налаштування», variant B2
+
+- **Progress:** under the subtitle sits DS 4.0 Beta «Stepper Bar v2 / Progress» (Amount=4, Gap=Default), with the counter «N з 4» to its right. «(0/4)» was removed from the title.
+  - Segments are 4 px high with an 8 px gap and full radius.
+  - Inactive segments use `DS/Color/Bg/Mono-Subtle` (#2B2D33 at 10 %).
+  - Done segments use State=Accent, which is `DS/Color/Bg/Interactive` (#007176).
+- **Step cards:** horizontal, 262 × 84. The animated art (68 px) is on the left; the title and a short caption are on the right. The captions are placeholder copy until approved.
+  - Apple Wallet uses the new stacked-cards art.
+  - «Показати більше» is a compact 120 px card.
+- **Done steps:** a done card moves to the end of the rail, just before «Показати більше». Its art fades and stops animating, and the caption is replaced by «✓ Виконано» in the stepper colour. Undone steps always come first. Reordering animates with FLIP.
+- **Prototype panel:** «Кроки налаштування NAC (виконані)» has four toggles. Turning one on switches to NAC, marks the step done and scrolls the rail to that card. The state persists in localStorage and in `?done=wallet,topup,…`.
