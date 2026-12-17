@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyRaif research</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 15px/20px -apple-system, system-ui, sans-serif; color: #505258; background: #F8F6F2; }
+  @media (prefers-color-scheme: dark) { body { color: #D5D5D6; background: #2B2D34; } }
+</style>
+</head>
+<body>
+<p>Відкриваю збірку дизайнів…</p>
+<script>
+  // Launcher: githack caches branch URLs for a long time, commit URLs are always fresh.
+  // Resolve the branch head through the GitHub API and open the matching *-app.html at that commit.
+  (function () {
+    var REPO = 'grizhbovskiy/ua-workspace-design', BRANCH = 'claude/gifted-edison-e55i9e', DIR = 'prototypes/research/';
+    var app = (location.pathname.split('/').pop() || '').replace(/\.html$/, '') + '-app.html';
+    var tail = location.search + location.hash;
+    function go(ref) { location.replace('https://raw.githack.com/' + REPO + '/' + ref + '/' + DIR + app + tail); }
+    fetch('https://api.github.com/repos/' + REPO + '/commits/' + BRANCH, { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (j) { go(j.sha || BRANCH); })
+      .catch(function () { go(BRANCH); });
+  })();
+</script>
+</body>
+</html>
