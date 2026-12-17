@@ -1093,7 +1093,23 @@
            padding: 10px 20px 10px 12px; gap: 10px; font-size: 15px; line-height: 20px; font-weight: 500; box-shadow: 0 10px 28px rgba(43,45,51,.18), 0 1px 3px rgba(43,45,51,.1); }
   .toast .ok { width: 22px; height: 22px; border-radius: 11px; background: #2DBE60; display: flex; align-items: center; justify-content: center; flex: none; }
 
-  .controls { max-height: calc(100vh - 32px); overflow-y: auto; overscroll-behavior: contain; position: fixed; right: 16px; bottom: 16px; background: #fff; border-radius: 16px; padding: 12px 14px; font-size: 13px; box-shadow: 0 8px 24px rgba(0,0,0,.12); display: flex; flex-direction: column; gap: 8px; max-width: 250px; }
+  .controls { max-height: calc(100vh - 32px); overflow-y: auto; overscroll-behavior: contain; position: fixed; right: 16px; bottom: 16px; background: #fff; border-radius: 16px; padding: 12px 14px; font-size: 13px; box-shadow: 0 8px 24px rgba(0,0,0,.12); display: flex; flex-direction: column; gap: 10px; width: 380px; }
+  /* Controls are grouped into blocks so it is clear what each setting changes */
+  .controls .cg { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 12px; border-radius: 12px; background: #F6F5F1; }
+  .controls .cg > h4 { margin: 0 0 2px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--tint-primary); }
+  .controls .cg > h4 small { font-weight: 400; font-size: 12px; color: var(--tint-tertiary); }
+  .controls .cg[data-g="help"] { background: none; padding: 0 2px; }
+  .controls .cg[data-g="help"] > h4 { display: none; }
+  .controls .tx-edit { display: flex; flex-direction: column; gap: 6px; }
+  .controls .tx-b { background: #fff; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(156,150,127,.28); }
+  .controls .tx-b > summary { cursor: pointer; padding: 8px 10px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .controls .tx-b > summary span { font-weight: 400; color: var(--tint-secondary); }
+  .controls .tx-b[open] > summary { border-bottom: 1px solid rgba(156,150,127,.2); }
+  .controls .tx-f { display: flex; flex-direction: column; align-items: stretch; gap: 3px; padding: 6px 10px 0; font-size: 12px; color: var(--tint-secondary); }
+  .controls .tx-f:last-child { padding-bottom: 10px; }
+  .controls .tx-f input { width: 100%; font: inherit; font-size: 13px; line-height: 18px; padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(156,150,127,.4); color: var(--tint-primary); background: #fff; }
+  .controls .tx-f input:focus, .controls .tx-f textarea:focus { outline: 2px solid var(--tint-action); outline-offset: -1px; }
+  .controls .tx-none { margin: 0; font-size: 12px; color: var(--tint-tertiary); }
   .controls label { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
   .controls p { margin: 0; color: var(--tint-secondary); line-height: 1.4; }
   .controls .c-ttl { font-weight: 500; margin-top: 4px; }
@@ -1631,42 +1647,56 @@
 </div>
 
 <div class="controls" aria-label="Налаштування прототипу">
-  <div class="sw-row"><span class="c-ttl" style="margin:0">Платформа</span><div class="seg2" id="platSeg" style="width:140px"><button data-v="ios">iOS</button><button data-v="android">Android</button></div></div>
-  <span class="c-ttl" style="margin:0">Швидкі дії · темна тема</span>
+  <section class="cg" data-g="look"><h4>Вигляд</h4>
+    <div class="sw-row"><span class="c-ttl" style="margin:0">Платформа</span><div class="seg2" id="platSeg" style="width:140px"><button data-v="ios">iOS</button><button data-v="android">Android</button></div></div>
+    <span class="c-ttl" style="margin:0">Швидкі дії · темна тема</span>
   <div class="seg2" id="qaSeg"><button data-v="yellow">Жовті</button><button data-v="tonal">Тональні</button><button data-v="account">Колір рахунку</button><button data-v="outline">Контур</button></div>
-  <p class="qa-note" id="qaNote"></p>
-  <div class="sw-row"><span class="c-ttl" style="margin:0">Мова</span><div class="seg2" id="langSeg" style="width:140px"><button data-v="uk">UA</button><button data-v="en">EN</button></div></div>
-  <span class="c-ttl" style="margin:0">Клієнт <small>(особистий профіль)</small></span>
+    <p class="qa-note" id="qaNote"></p>
+    <div class="sw-row"><span class="c-ttl" style="margin:0">Мова</span><div class="seg2" id="langSeg" style="width:140px"><button data-v="uk">UA</button><button data-v="en">EN</button></div></div>
+    <div class="sw-row"><span class="c-ttl" style="margin:0">Іконки <small>(DS 4.0 Squircle)</small></span><div class="seg2" id="avSeg" style="width:140px"><button data-v="solid">Solid</button><button data-v="subtle">Subtle</button></div></div>
+    <div class="sw-row"><span class="c-ttl" style="margin:0">Тема</span><div class="seg2" id="themeSeg" style="width:140px"><button data-v="light">Світла</button><button data-v="dark">Темна</button></div></div>
+  </section>
+  <section class="cg" data-g="client"><h4>Клієнт <small>(особистий профіль)</small></h4>
   <div class="seg2" id="segSeg"><button data-v="std">Звичайний</button><button data-v="nac">NAC</button><button data-v="closed">Закрив рахунки</button></div>
-  <span class="c-ttl" style="margin:0">Кроки налаштування NAC <small>(виконані)</small></span>
+    <span class="c-ttl" style="margin:0">Кроки налаштування NAC <small>(виконані)</small></span>
   <div class="seg2 su-seg" id="suSeg"><button data-k="wallet">Apple Wallet</button><button data-k="topup">Внести кошти</button><button data-k="first">Перша операція</button><button data-k="mobile">Мобільний</button></div>
-  <div class="sw-row"><span class="c-ttl" style="margin:0">Іконки <small>(DS 4.0 Squircle)</small></span><div class="seg2" id="avSeg" style="width:140px"><button data-v="solid">Solid</button><button data-v="subtle">Subtle</button></div></div>
-  <div class="sw-row"><span class="c-ttl" style="margin:0">Тема</span><div class="seg2" id="themeSeg" style="width:140px"><button data-v="light">Світла</button><button data-v="dark">Темна</button></div></div>
-  <label>Видима смуга <input id="peek" type="range" min="64" max="110" step="1" value="81"></label>
-  <span class="c-ttl" style="margin:0">Прихований баланс (подвійний тап)</span>
+  </section>
+  <section class="cg" data-g="cards"><h4>Картки й баланс</h4>
+    <label>Видима смуга <input id="peek" type="range" min="64" max="110" step="1" value="81"></label>
+    <span class="c-ttl" style="margin:0">Прихований баланс (подвійний тап)</span>
   <div class="emo-sets" id="emoSets"></div>
-  <div class="sw-row"><span class="c-ttl" style="margin:0">FAB-кнопка Реї</span><button class="tgl" id="fabToggle" role="switch" aria-checked="false" aria-label="FAB-кнопка"></button></div>
-  <div class="fab-opts" id="fabOpts" hidden>
+    <label>Ширина картки позаду <input id="stackW" type="range" min="200" max="320" step="2" value="278"></label>
+    <div class="c-val" id="stackWVal">278 px</div>
+    <label>Відстань між картками <input id="cardGap" type="range" min="4" max="40" step="1" value="16"></label>
+    <div class="c-val" id="cardGapVal">16 px</div>
+  </section>
+  <section class="cg" data-g="rea"><h4>Рея</h4>
+    <div class="sw-row"><span class="c-ttl" style="margin:0">FAB-кнопка Реї</span><button class="tgl" id="fabToggle" role="switch" aria-checked="false" aria-label="FAB-кнопка"></button></div>
+    <div class="fab-opts" id="fabOpts" hidden>
     <div class="seg2" id="fabState"><button data-v="collapsed">Згорнута</button><button data-v="expanded">Розгорнута</button><button data-v="auto">Авто</button></div>
     <textarea id="fabTextIn" rows="3" aria-label="Текст розгорнутої кнопки"></textarea>
     <div class="sw-row"><span>Бейдж</span><button class="tgl" id="fabBadgeToggle" role="switch" aria-checked="false" aria-label="Бейдж"></button></div>
   </div>
-  <label>Ширина картки позаду <input id="stackW" type="range" min="200" max="320" step="2" value="278"></label>
-  <div class="c-val" id="stackWVal">278 px</div>
-  <label>Відстань між картками <input id="cardGap" type="range" min="4" max="40" step="1" value="16"></label>
-  <div class="c-val" id="cardGapVal">16 px</div>
-  <button class="c-link" id="reaReset">Чат Реї: показати інтро знову</button>
-  <div class="c-ttl">Банери на головній</div>
-  <div class="bn-styles" data-target="home"></div>
-  <div class="sw-row pill-row"><span>Пілюля</span><div class="seg2" id="pillSeg"><button data-v="auto">Як у Figma</button><button data-v="y">Жовта</button><button data-v="k">Чорна</button></div></div>
-  <p class="bn-note" id="pillNote"></p>
-  <div class="c-ttl">Банери в інших розділах <small>(Усі рахунки)</small></div>
-  <div class="bn-colors" id="bnColors"></div>
-  <div class="bn-styles" data-target="other"></div>
-  <div class="c-ttl">Гост-продукт <small>(«100 днів»; колір — для кредитки)</small></div>
-  <div class="bn-colors" id="ghColors"></div>
-  <div class="bn-styles" data-target="ghost"></div>
-  <p>Свайп або точки — гортати картки. Тап по картці — відкрити; у «Райфкарти» до рахунку є ще «Фішка». Аватар — профіль і перемикання на ФОП. «CVV» — перевернути. Утримуйте картку на головній або номер у деталях — скопіювати. Esc — назад.</p>
+    <button class="c-link" id="reaReset">Чат Реї: показати інтро знову</button>
+  </section>
+  <section class="cg" data-g="bnhome"><h4>Банери на головній</h4>
+    <div class="bn-styles" data-target="home"></div>
+    <div class="sw-row pill-row"><span>Пілюля</span><div class="seg2" id="pillSeg"><button data-v="auto">Як у Figma</button><button data-v="y">Жовта</button><button data-v="k">Чорна</button></div></div>
+    <p class="bn-note" id="pillNote"></p>
+    <div class="tx-edit" id="bnTexts"></div>
+  </section>
+  <section class="cg" data-g="bnother"><h4>Банери в інших розділах <small>(Усі рахунки)</small></h4>
+    <div class="bn-colors" id="bnColors"></div>
+    <div class="bn-styles" data-target="other"></div>
+  </section>
+  <section class="cg" data-g="ghost"><h4>Гост-продукт <small>(«100 днів», Райфкарта)</small></h4>
+    <div class="bn-colors" id="ghColors"></div>
+    <div class="bn-styles" data-target="ghost"></div>
+    <div class="tx-edit" id="ghTexts"></div>
+  </section>
+  <section class="cg" data-g="help"><h4>Підказки</h4>
+    <p>Свайп або точки — гортати картки. Тап по картці — відкрити; у «Райфкарти» до рахунку є ще «Фішка». Аватар — профіль і перемикання на ФОП. «CVV» — перевернути. Утримуйте картку на головній або номер у деталях — скопіювати. Esc — назад.</p>
+  </section>
 </div>
 
 <script>
@@ -2079,8 +2109,18 @@
   };
   const ghostFlow = () => toast(cur().gh ? cur().gh.flow : 'Відкриття продукту — наступний крок');
   // Ghost product banner content comes from the ghost item (c.gh); colours: own (c.gh.g) or the panel's ghost colour
+  function txtOv(key) { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { return {}; } }
+  function txtSave(key, o) { try { localStorage.setItem(key, JSON.stringify(o)); } catch (e) {} }
+  function escT(v) { return String(v).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch])); }
+  function decT(h) { const t = document.createElement('textarea'); t.innerHTML = h; return t.value; }
+  // Ghost texts are kept per ghost variant (keyed by its default title)
+  function ghTexts(gh) {
+    const o = txtOv('rbua2-ghost-texts-26')[decT(gh.t)] || {}, r = {};
+    ['pill', 't', 'c', 'btn'].forEach((f) => { if (o[f] != null) r[f] = escT(o[f]); });
+    return r;
+  }
   function renderGhost(c) {
-    const g = c.gh, el = document.getElementById('ghost'), wrap = document.getElementById('ghostWrap');
+    const g = c.gh && Object.assign({}, c.gh, ghTexts(c.gh)), el = document.getElementById('ghost'), wrap = document.getElementById('ghostWrap');
     if (!g || !el) return;
     if (el.dataset.key !== c.key) {
       el.dataset.key = c.key;
@@ -2431,6 +2471,14 @@
     document.getElementById('bnDots').innerHTML = bn.n > 1 ? BANNERS.map(() => '<i></i>').join('') : '';
     bnGo(0);
   }
+  // ---------- Editable banner texts (controls panel): pill, title, description; saved in this browser ----------
+  const BN_DEF = BANNERS.map((b) => ({ pill: b.pill, t: b.t, c: b.c }));
+  const BN_TX_KEY = 'rbua2-banner-texts-26', GH_TX_KEY = 'rbua2-ghost-texts-26';
+  function applyBnTexts() {
+    const ov = txtOv(BN_TX_KEY);
+    BANNERS.forEach((b, k) => { const o = ov[k] || {}; ['pill', 't', 'c'].forEach((f) => { b[f] = o[f] != null ? escT(o[f]) : BN_DEF[k][f]; }); });
+  }
+  applyBnTexts();
   renderBanners();
   // Ghost product banner: tap / button start the opening flow, × hides the offer
   const ghostWrap = document.getElementById('ghostWrap');
@@ -2447,6 +2495,55 @@
   // All accounts: the FOP banner (first offer) sits above all content
   const aaBn = document.getElementById('aaBn');
   aaBn.innerHTML = bnRail.querySelector('.bn').outerHTML;
+  // Banner texts editor: home offer banners (also the FOP banner in «Усі рахунки») and ghost product banners
+  (function bannerTextsUI() {
+    const box = document.getElementById('bnTexts'), gbox = document.getElementById('ghTexts');
+    if (!box || !gbox) return;
+    const LBL = { pill: 'Пілюля', t: 'Заголовок (title)', c: 'Опис (description)', btn: 'Кнопка' };
+    const field = (grp, k, f, v) => '<label class="tx-f"><span>' + LBL[f] + '</span>' +
+      (f === 'c' ? '<textarea rows="2" data-g="' + grp + '" data-k="' + escT(k) + '" data-f="' + f + '">' + escT(v) + '</textarea>'
+                 : '<input type="text" data-g="' + grp + '" data-k="' + escT(k) + '" data-f="' + f + '" value="' + escT(v) + '">') + '</label>';
+    // Ghost variants from all profiles, one per default title
+    const GH = [];
+    Object.values(PROFILES).forEach((arr) => arr.forEach((c) => { if (c.gh && !GH.some((x) => x.t === c.gh.t)) GH.push(c.gh); }));
+    function build() {
+      box.innerHTML = BANNERS.map((b, k) => '<details class="tx-b"' + (k === 0 ? ' open' : '') + '><summary>Банер ' + (k + 1) + ' · <span>' + escT(decT(b.t)) + '</span></summary>' +
+        ['pill', 't', 'c'].map((f) => field('bn', k, f, decT(b[f]))).join('') + '</details>').join('') +
+        '<button class="c-link" data-reset="bn">Скинути тексти банерів</button>';
+      const gov = txtOv(GH_TX_KEY);
+      gbox.innerHTML = GH.map((g, i) => { const id = decT(g.t), o = gov[id] || {};
+        return '<details class="tx-b"' + (i === 0 ? ' open' : '') + '><summary>' + escT(id) + '</summary>' +
+          ['pill', 't', 'c', 'btn'].map((f) => field('gh', id, f, o[f] != null ? o[f] : decT(g[f] || ''))).join('') + '</details>'; }).join('') +
+        '<p class="tx-none">Райфкарта — у клієнта «Закрив рахунки».</p><button class="c-link" data-reset="gh">Скинути тексти гост-продукту</button>';
+    }
+    function paintBanners() {
+      document.querySelectorAll('#bnRail .bn, #aaBn .bn').forEach((el) => {
+        const b = BANNERS[+el.dataset.k]; if (!b) return;
+        const set = (sel, v) => { const n = el.querySelector(sel); if (n) n.innerHTML = v; };
+        set('.bn-pill', b.pill); set('.bn-ttl', b.t); set('.bn-cap', b.c);
+      });
+    }
+    function paintGhost() { const el = document.getElementById('ghost'); if (el) el.dataset.key = ''; if (cur().ghost) renderGhost(cur()); }
+    function onInput(e) {
+      const t = e.target; if (!t.dataset || !t.dataset.g) return;
+      if (t.dataset.g === 'bn') {
+        const ov = txtOv(BN_TX_KEY), k = t.dataset.k; ov[k] = ov[k] || {}; ov[k][t.dataset.f] = t.value; txtSave(BN_TX_KEY, ov);
+        applyBnTexts(); paintBanners();
+        if (t.dataset.f === 't') t.closest('details').querySelector('summary span').textContent = t.value;
+      } else {
+        const ov = txtOv(GH_TX_KEY), k = t.dataset.k; ov[k] = ov[k] || {}; ov[k][t.dataset.f] = t.value; txtSave(GH_TX_KEY, ov);
+        paintGhost();
+      }
+    }
+    function onReset(e) {
+      const r = e.target.closest('[data-reset]'); if (!r) return;
+      try { localStorage.removeItem(r.dataset.reset === 'bn' ? BN_TX_KEY : GH_TX_KEY); } catch (err) {}
+      applyBnTexts(); paintBanners(); paintGhost(); build();
+      toast('Тексти скинуто');
+    }
+    [box, gbox].forEach((el) => { el.addEventListener('input', onInput); el.addEventListener('click', onReset); });
+    build();
+  })();
   aaBn.addEventListener('click', (e) => {
     const card = e.target.closest('.bn'); if (!card) return;
     if (e.target.closest('.bn-x')) {
