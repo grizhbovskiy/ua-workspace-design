@@ -14,3 +14,7 @@ Read `memory/current.md` and `illustrations/AGENTS.md`. Classify the task (new P
 ## Acceptance and release
 
 PNG approval → vector reconstruction → one independent visual and structural inspection → at most one targeted correction/recheck. If still REVISE, stop and show the concrete defect. User visual acceptance and actual Figma/native verification are distinct from local QA. Record status and SHA, publish only the agreed files, and never label unverified assets production-ready.
+
+## SVG size gate
+
+Target ≤30,000 bytes; hard default maximum 50,000 bytes per actual uncompressed editable `.svg`, including each variant. Build efficiently from the beginning, run deterministic optimization without an AI agent, measure bytes and verify appearance against the approved PNG. Above the limit: REVISE, not final, unless Andrew approves an explicit per-file exception. Full policy: `illustrations/AGENTS.md`.

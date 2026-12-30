@@ -11,3 +11,7 @@ Reconstruct an explicitly approved PNG as a clean editable vector without embedd
 - For local corrections, change only the requested region; compare against the previous version and check regressions.
 - Render 44/88/176/880 px (and native PNG size when available) on white and graphite. Compare equal-scale PNG/SVG side by side. Pass structural preflight and provide SHA-256, named groups and known differences. Structural validity or similarity metrics alone cannot establish visual fidelity.
 - Do not silently substitute the PNG with an SVG render or claim perfect equivalence. If meaningful differences remain, mark REVISE rather than final.
+
+## SVG size gate
+
+Target ≤30,000 bytes; hard default maximum 50,000 bytes per actual uncompressed editable `.svg`, including each variant. Build efficiently from the beginning, run deterministic optimization without an AI agent, measure bytes and verify appearance against the approved PNG. Above the limit: REVISE, not final, unless Andrew approves an explicit per-file exception. Full policy: `illustrations/AGENTS.md`.

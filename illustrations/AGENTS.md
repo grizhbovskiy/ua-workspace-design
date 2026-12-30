@@ -13,3 +13,10 @@ Treat the approved PNG as visual ground truth. Reproduce geometry, materials, so
 ## Storage
 
 Daily work and QA: `output/YYYY-MM-DD/`. User-approved PNG masters: `output/PNG final/`. Latest reviewed SVG variants: `output/SVG final/`; record review status there. Release to `production/svg/` and update its index only after approval and QA. Keep register and memory up to date after meaningful changes. See role files under `agents/`.
+
+## SVG file-size gate — 50 KB
+
+- Target ≤30,000 bytes; hard default maximum **50,000 bytes** per standalone, uncompressed `.svg` file (UTF-8 bytes on disk; not gzip, archive or delivery size). This limit applies to new and revised SVGs, including each state/theme variant.
+- Design for the budget from the first vector pass: reuse gradients where safe, avoid redundant paths, masks and excessive control points; preserve editable vector geometry, smooth 3D shading, proportions, alpha and faithful appearance of the approved PNG. No embedded raster, lossy shortcuts or replacement of the approved PNG.
+- Before QA, run deterministic, renderer-safe SVG optimization (e.g. SVGO with a conservative configuration if available), without a separate AI agent. Measure actual bytes (`wc -c` / file stat); compare before/after renders at the required sizes and backgrounds; check Figma/native compatibility when available. Do not silently flatten or remove visual detail to pass the limit.
+- Inspector records original/final byte sizes, optimization result, visual QA and size PASS/FAIL. Over 50,000 bytes is REVISE, not final or publishable, unless Andrew explicitly approves a per-file size exception after seeing the measured size and trade-off. Stop after the agreed correction budget; no automatic expensive rebuilds. Existing published assets are unchanged until an approved revision.
