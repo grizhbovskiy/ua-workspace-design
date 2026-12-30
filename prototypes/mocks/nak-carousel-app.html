@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Накопичення · карусель продуктів</title>
+<style>
+  :root {
+    --bg: #F8F6F2; --w: #fff; --t1: #2B2D34; --t2: #505258; --t3: #808185;
+    --line: rgba(156,150,127,.24); --up: #2E7600; --page: #DCD9D2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--t1); font-family: Amalia, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  header.pg { max-width: 1200px; margin: 0 auto; padding: 32px 16px 8px; }
+  header.pg h1 { margin: 0 0 8px; font-size: 28px; line-height: 34px; }
+  header.pg p { margin: 0 0 6px; font-size: 15px; line-height: 22px; color: #5d5a52; max-width: 820px; }
+  h2.set { max-width: 1200px; margin: 28px auto 4px; padding: 0 16px; font-size: 20px; line-height: 26px; }
+  h2.set small { font-weight: 400; color: #6c6759; font-size: 14px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 32px 28px; padding: 16px; justify-content: center; }
+  .col { width: 375px; max-width: 100%; }
+  .lbl { font: 700 13px/16px sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #6c6759; margin: 0 4px 4px; }
+  .lbl2 { font: 13px/18px sans-serif; color: #6c6759; margin: 0 4px 10px; min-height: 54px; }
+  .rec { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 99px; background: #FEE600; color: #2B2D34; font-size: 11px; letter-spacing: 0; }
+
+  /* phone */
+  .ph { position: relative; width: 375px; max-width: 100%; min-height: 780px; padding-bottom: 92px; background: var(--bg); border-radius: 36px; overflow: hidden; box-shadow: 0 0 0 8px #1d1e21; }
+  .sb { height: 44px; display: flex; justify-content: space-between; align-items: center; padding: 0 28px 0 32px; font-size: 15px; font-weight: 600; }
+  .sb i { display: inline-block; width: 26px; height: 12px; border: 1.5px solid var(--t1); border-radius: 3px; position: relative; }
+  .sb i::after { content: ''; position: absolute; inset: 1.5px 6px 1.5px 1.5px; background: var(--t1); border-radius: 1px; }
+  .lt { margin: 4px 16px 12px; font-size: 28px; line-height: 34px; font-weight: 700; }
+  .sh { display: flex; justify-content: space-between; align-items: baseline; margin: 22px 16px 8px; }
+  .sh b { font-size: 18px; line-height: 24px; font-weight: 700; }
+  .tbb { position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: rgba(248,246,242,.96); border-top: 1px solid var(--line); display: flex; justify-content: space-around; padding: 8px 6px 0; }
+  .tbb div { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: var(--t3); width: 72px; }
+  .tbb img { width: 24px; height: 24px; opacity: .45; }
+  .tbb .on { color: var(--t1); font-weight: 600; } .tbb .on img { opacity: 1; }
+
+  /* summary widget */
+  .card { margin: 0 16px; background: var(--w); border-radius: 16px; box-shadow: 0 1px 1px rgba(43,45,52,.2); padding: 16px; }
+  .c { font-size: 13px; line-height: 18px; color: var(--t2); }
+  .v { font-size: 28px; line-height: 34px; font-weight: 700; white-space: nowrap; }
+  .v small { font-size: 18px; }
+  .kv { display: flex; gap: 12px; margin-top: 12px; } .kv div { flex: 1; } .kv b { display: block; font-size: 15px; line-height: 20px; font-weight: 600; white-space: nowrap; }
+  .up { color: var(--up); }
+  .bar { display: flex; gap: 3px; height: 8px; margin-top: 14px; } .bar i { border-radius: 4px; }
+  .lg { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font-size: 13px; color: var(--t2); } .lg i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; }
+  .k-met { background: #E5C800; } .k-ovd { background: #1C6FA0; } .k-dep { background: #2E7600; } .k-skr { background: #E07800; }
+  .pw { margin: 10px 16px 0; background: var(--w); border-radius: 16px; box-shadow: 0 1px 1px rgba(43,45,52,.2); padding: 14px 16px; }
+  .pw .hd { display: flex; align-items: center; gap: 12px; }
+  .pw .sq { width: 36px; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .pw .sq img { width: 18px; height: 18px; }
+  .pw .n { flex: 1; } .pw .n b { display: block; font-size: 16px; line-height: 20px; font-weight: 600; } .pw .n span { font-size: 13px; line-height: 16px; color: var(--t2); }
+  .pw .chev { color: #b5b2a8; font-size: 22px; }
+  .pw .big { font-size: 28px; line-height: 34px; font-weight: 700; color: var(--up); white-space: nowrap; margin-top: 2px; }
+  .pw .sm { font-size: 14px; line-height: 20px; color: var(--t2); } .pw .sm b { color: var(--t1); font-weight: 600; }
+  .pw .inc { margin-top: 12px; }
+  .empty .s { font-size: 14px; line-height: 20px; color: var(--t2); margin-top: 4px; }
+  .dots { display: flex; justify-content: center; gap: 6px; padding: 10px 0 0; } .dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(43,45,52,.2); } .dots i.on { width: 16px; background: #2B2D33; }
+
+  /* illustration with a «3D» placeholder underneath; the image covers it once the file exists */
+  .ill { position: relative; flex: none; display: block; }
+  .ill::before { content: '3D'; position: absolute; inset: 6%; border: 1.5px dashed #c9c4b6; border-radius: 22%; display: flex; align-items: center; justify-content: center; font: 600 13px/1 sans-serif; color: #a8a294; background: #fbfaf7; }
+  .ill img { position: relative; width: 100%; height: 100%; object-fit: contain; display: block; }
+
+  /* set 1: plates and tiles with a caption */
+  .rail { display: flex; gap: 12px; padding: 0 16px; overflow: hidden; }
+  .pl { flex: none; width: 300px; min-height: 96px; display: flex; align-items: center; gap: 14px; background: var(--w); border-radius: 20px; box-shadow: 0 1px 2px rgba(43,45,51,.16); padding: 14px 16px 14px 12px; }
+  .pl .ill { width: 76px; height: 76px; }
+  .pl b { display: block; font-size: 17px; line-height: 22px; font-weight: 500; }
+  .pl span { display: block; font-size: 14px; line-height: 19px; color: var(--t2); margin-top: 3px; } .pl em { font-style: normal; color: var(--up); font-weight: 500; }
+  .tl { flex: none; width: 148px; height: 148px; background: var(--w); border-radius: 20px; box-shadow: 0 1px 2px rgba(43,45,51,.16); padding: 12px 14px 14px; display: flex; flex-direction: column; position: relative; }
+  .tl .ill { width: 68px; height: 68px; margin: -2px 0 0 -4px; }
+  .tl b { margin-top: auto; font-size: 15px; line-height: 19px; font-weight: 600; } .tl span { font-size: 13px; line-height: 17px; color: var(--t2); margin-top: 2px; }
+  .tl.big2 { width: 164px; height: 164px; } .tl.big2 .ill { position: absolute; right: 8px; top: 8px; width: 84px; height: 84px; margin: 0; }
+
+  /* set 2: title only */
+  .w { flex: none; background: var(--w); border-radius: 20px; box-shadow: 0 1px 2px rgba(43,45,51,.16); position: relative; }
+  .w b { font-size: 16px; line-height: 20px; font-weight: 600; white-space: nowrap; }
+  .wa { width: 140px; height: 140px; display: flex; flex-direction: column; align-items: center; padding: 12px 8px 14px; } .wa .ill { width: 80px; height: 80px; } .wa b { margin-top: auto; }
+  .wb { width: 148px; height: 148px; } .wb .ill { position: absolute; right: 6px; top: 6px; width: 92px; height: 92px; } .wb b { position: absolute; left: 14px; bottom: 14px; }
+  .rc { gap: 8px; justify-content: space-between; }
+  .wc { flex: none; width: 78px; } .wc .w { width: 78px; height: 78px; display: flex; align-items: center; justify-content: center; } .wc .ill { width: 62px; height: 62px; }
+  .wc > b { display: block; text-align: center; font-size: 13px; line-height: 16px; font-weight: 500; margin-top: 6px; }
+  .wd { width: 164px; height: 72px; display: flex; align-items: center; gap: 10px; padding: 0 14px 0 8px; } .wd .ill { width: 58px; height: 58px; }
+  .re { padding-top: 26px; }
+  .we { width: 120px; height: 112px; display: flex; align-items: flex-end; padding: 0 14px 14px; } .we .ill { position: absolute; left: 50%; top: -26px; width: 96px; height: 96px; transform: translateX(-50%); } .we b { width: 100%; text-align: center; }
+  .wf { width: 132px; height: 168px; padding: 0 14px 14px; display: flex; flex-direction: column; } .wf .ill { width: 116px; height: 116px; margin: 6px auto 0; } .wf b { margin-top: auto; }
+  @media (max-width: 420px) { .grid { padding: 16px 8px; } }
+</style>
+</head>
+<body>
+<header class="pg">
+  <h1>Накопичення · карусель продуктів</h1>
+  <p>Макети каруселі продуктів на вкладці «Накопичення». Карусель стоїть угорі екрана, над загальним віджетом і продуктами.</p>
+  <p><b>Набір 2 — актуальний напрям:</b> на плитці лише назва продукту, без опису. Набір 1 — попередня ітерація з описами, для історії.</p>
+  <p>Ілюстрації — 3D від дизайнера (сейф, скриня, документ із тризубом, злитки). Поки файлів немає в <code>prototypes/mocks/ill/</code>, на їхньому місці плейсхолдер «3D».</p>
+</header>
+<main id="app"></main>
+<script>
+  const A = '../home-card/assets/';
+  const nb = (s) => s.replace(/(\d) (?=\d)/g, '$1\u00a0').replace(/ ₴/g, '\u00a0₴');
+  const ILL = (k) => '<span class="ill"><img src="ill/' + k + '.png" alt="" onerror="this.remove()"></span>';
+  const SB = '<div class="sb"><span>9:41</span><i></i></div>';
+  const TAB = '<div class="tbb">' + [['tab-home.svg', 'Головна'], ['sv-card-out.svg', 'Кредити'], ['tab-safe.png', 'Накопичення', 1], ['tab-gift.png', 'Кешбек+']]
+    .map(([i, t, on]) => '<div' + (on ? ' class="on"' : '') + '><img src="' + A + i + '" alt="">' + t + '</div>').join('') + '</div>';
+  const col = (l, d, body, rec) => '<div class="col"><div class="lbl">' + l + (rec ? '<span class="rec">рекомендую</span>' : '') + '</div><div class="lbl2">' + d + '</div><div class="ph">' + SB + body + TAB + '</div></div>';
+  const DOTS = (n) => '<div class="dots">' + Array.from({ length: n }, (_, i) => '<i' + (i ? '' : ' class="on"') + '></i>').join('') + '</div>';
+
+  // products: one name everywhere
+  const P = [
+    { i: 'safe', t: 'Відкрийте депозит', c: 'Фіксований дохід <em>до 15%</em> річних', tt: 'Депозит', tc: 'До 15% річних' },
+    { i: 'chest', t: 'Створіть скриню', c: 'Відкладайте на мету з будь-якої суми', tt: 'Скриня', tc: 'Відкладайте на мету' },
+    { i: 'ovdp', t: 'Купіть військові ОВДП', c: 'Без податку, від 1 000 ₴', tt: 'ОВДП', tc: 'Без податку' },
+    { i: 'gold', t: 'Купіть золото', c: 'Та інші банківські метали', tt: 'Метали', tc: 'Золото, срібло й інші' }];
+
+  // dashboard parts (client with products)
+  const CAT = [['met', 'Метали', 50.05], ['ovd', 'ОВДП', 23.44], ['dep', 'Депозити', 22.18], ['skr', 'Скрині', 4.33]];
+  const TOTAL = '<div class="card"><div class="c">Усього накопичено</div><div class="v">177 710,07 <small>₴</small></div>' +
+    '<div class="kv"><div><div class="c">Вкладено</div><b>174 972,20 ₴</b></div><div><div class="c">Дохід</div><b class="up">▲ 2 737,87 ₴</b></div></div>' +
+    '<div class="bar">' + CAT.map((c) => '<i class="k-' + c[0] + '" style="flex:' + c[2] + '"></i>').join('') + '</div>' +
+    '<div class="lg">' + CAT.map((c) => '<span><i class="k-' + c[0] + '"></i>' + c[1] + ' ' + Math.round(c[2]) + '%</span>').join('') + '</div></div>';
+  const PW = (icon, bg, n, m, cap, inc, inv) => '<div class="pw"><div class="hd"><span class="sq" style="background:' + bg + '"><img src="' + A + icon + '" alt=""></span><div class="n"><b>' + n + '</b><span>' + m + '</span></div><span class="chev">›</span></div>' +
+    '<div class="inc"><div class="c">' + cap + '</div><div class="big">' + inc + '</div><div class="sm">Вкладено <b>' + inv + '</b></div></div></div>';
+  const DASH = TOTAL + PW('sv-chart.svg', '#FFE9A8', 'Банківські метали', '2 метали', 'Ви заробили · за ціною продажу', '+674,80 ₴', '88 272,20 ₴') +
+    PW('sv-insurance.svg', '#D4DCFF', 'Військові ОВДП', '4 випуски', 'Ви заробили', '+1 648,00 ₴', '40 000,00 ₴');
+  const EMPTY = '<div class="card empty"><div class="c">Усього накопичено</div><div class="v">0,00 ₴</div><div class="s">Тут з’явиться все, що ви відкладаєте й на чому заробляєте</div></div>';
+
+  const PL = (a) => '<div class="rail">' + a.map((p) => '<div class="pl">' + ILL(p.i) + '<div><b>' + p.t + '</b><span>' + p.c + '</span></div></div>').join('') + '</div>' + DOTS(a.length);
+  const TL = (a, big) => '<div class="rail" style="gap:10px">' + a.map((p) => '<div class="tl' + (big ? ' big2' : '') + '">' + ILL(p.i) + '<b>' + p.tt + '</b><span>' + p.tc + '</span></div>').join('') + '</div>';
+  const R = (cls, rcls, f) => '<div class="rail ' + (rcls || '') + '" style="gap:10px">' + P.map(f || ((p) => '<div class="w ' + cls + '">' + ILL(p.i) + '<b>' + p.tt + '</b></div>')).join('') + '</div>';
+  const SCR = (car) => '<div class="lt">Накопичення</div>' + car + '<div class="sh"><b>Ваші накопичення</b></div>' + DASH;
+  const NEW = (car) => '<div class="lt">Накопичення</div><div class="sh" style="margin-top:6px"><b>Почніть накопичувати</b></div>' + car + '<div class="sh"><b>Ваші накопичення</b></div>' + EMPTY;
+
+  let h = '';
+  h += '<h2 class="set">Набір 2 · лише назва <small>— актуальний напрям, клієнт із продуктами</small></h2><div class="grid">';
+  h += col('A · Плитка, ілюстрація по центру', '140×140. Ілюстрація по центру, назва знизу по центру. Видно 2 плитки й половину третьої — зрозуміло, що можна гортати.', SCR(R('wa')), 1);
+  h += col('B · Плитка, ілюстрація в куті', '148×148. Велика ілюстрація праворуч угорі, назва знизу ліворуч.', SCR(R('wb')));
+  h += col('C · 4 в ряд, без гортання', 'Чотири плитки 78×78 вміщаються повністю, назва під плиткою. Не карусель — усе видно одразу.', SCR(R('', 'rc', (p) => '<div class="wc"><div class="w">' + ILL(p.i) + '</div><b>' + p.tt + '</b></div>')), 1);
+  h += col('D · Компактні плашки', '164×72. Ілюстрація ліворуч, лише назва. Займає найменше висоти.', SCR(R('wd') + DOTS(4)));
+  h += col('E · Ілюстрація виходить за край', '120×112. 3D-предмет «вистрибує» з плитки — найоб’ємніше й найграйливіше.', SCR(R('we', 're')));
+  h += col('F · Висока картка', '132×168. Ілюстрація на всю ширину згори, назва знизу. Найбільший акцент на 3D.', SCR(R('wf')));
+  h += '</div>';
+
+  h += '<h2 class="set">Набір 1 · з описом <small>— попередня ітерація</small></h2><div class="grid">';
+  h += col('1 · Плашки · новий клієнт', 'Нічого не відкрито. Білі плашки як у «Завершіть налаштування»: ілюстрація ліворуч, дія й вигода.', NEW(PL(P)));
+  h += col('2 · Плашки · клієнт з продуктами', 'Депозит, скриню, ОВДП чи метал можна відкрити ще раз, тож показуємо всі 4 продукти.', '<div class="lt">Накопичення</div>' + PL([P[1], P[0], P[2], P[3]]) + '<div class="sh"><b>Ваші накопичення</b></div>' + DASH);
+  h += col('3 · Квадратні плитки · новий клієнт', 'Плитки 148×148: ілюстрація зверху, назва й коротка вигода знизу.', NEW(TL(P)));
+  h += col('4 · Більші плитки · з продуктами', 'Плитки 164×164: ілюстрація праворуч угорі, текст знизу ліворуч.', '<div class="lt">Накопичення</div>' + TL([P[1], P[0], P[2], P[3]], 1) + '<div class="sh"><b>Ваші накопичення</b></div>' + DASH);
+  h += '</div>';
+  document.getElementById('app').innerHTML = nb(h);
+</script>
+</body>
+</html>
